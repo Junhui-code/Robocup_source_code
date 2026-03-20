@@ -1,0 +1,30 @@
+<launch>
+
+  <arg name="input_pointcloud_topic" default="/Front_D435/depth_registered/points" />
+
+  <node name="re_perceive_depth_server" pkg="re_perceive_depth" type="re_perceive_depth_server" output="screen">
+    <remap from="input_point_cloud" to="$(arg input_pointcloud_topic)" />
+    <rosparam command="load" file="$(find open_manipulator_joints)/config/arm_trajectory.yaml" />
+    <rosparam>
+      rate: 20
+      default_height: 0.503
+      shelf_default_height: 0.579
+      angle_deviation: 0.349
+      cam_end_eff_dist_x: 0.035
+      shelf_left_corner_x: 43
+      shelf_left_corner_y: 233
+      shelf_right_corner_x: 389
+      shelf_right_corner_y: 232
+      voxel_leaf_size: 0.01
+      voxel_filter_field_name: z
+      sac_max_iterations: 1000
+      sac_distance_threshold: 0.02
+      sac_optimize_coefficients: true
+      enable_passthrough_filter: true
+      passthrough_filter_field_name: x
+      normal_radius_search: 0.03
+      use_omp: true
+    </rosparam>
+  </node>
+
+</launch>

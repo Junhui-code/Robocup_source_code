@@ -1,0 +1,48 @@
+<launch>
+  <arg name="serial_no_camera1"    			default="242322075782"/> 			<!-- Note: Replace with actual serial number: 935422072207 -->
+  <arg name="serial_no_camera2"    			default="935422072207"/> 			<!-- Note: Replace with actual serial number 827112070368 -->
+  <arg name="serial_no_camera3"    			default=""/> 			<!-- Note: Replace with actual serial number -->
+  <arg name="camera1"              			default="camera"/>
+  <!-- <arg name="camera1"              			default="Front_D435"/> -->
+  <!-- <remap from="/Front_D435" to="/camera"/> -->
+  		<!-- Note: Replace with first part of the topic name, for example if
+                                                                       topic name is '/Front_D435/color/image_raw', take the name between
+                                                                       the first two '/', which is Front_D435-->
+  <arg name="camera2"              			default="camera_rear"/>		<!-- Note: Replace with first part of the topic name, for example if
+                                                                       topic name is '/Rear_D435/color/image_raw', take the name between
+                                                                       the first two '/', which is Rear_D435-->
+  <arg name="camera3"              			default="camera3"/>		<!-- Note: Replace with camera name -->
+  <arg name="tf_prefix_camera1"         default="$(arg camera1)"/>
+  <arg name="tf_prefix_camera2"         default="$(arg camera2)"/>
+  <arg name="tf_prefix_camera3"         default="$(arg camera3)"/>
+  <arg name="initial_reset"             default="false"/>
+
+  <arg name="color_width"         default="640"/>
+  <arg name="color_height"        default="480"/>
+  <arg name="enable_color"        default="true"/>
+
+  <arg name="depth_width"         default="640"/>
+  <arg name="depth_height"        default="480"/>
+  <arg name="enable_depth"        default="true"/>
+
+  <group ns="$(arg camera1)">
+    <include file="$(find realsense2_camera)/launch/includes/nodelet.launch.xml">
+      <arg name="serial_no"             value="$(arg serial_no_camera1)"/>
+      <arg name="tf_prefix"         		value="$(arg tf_prefix_camera1)"/>
+      <arg name="initial_reset"         value="$(arg initial_reset)"/>
+
+      <arg name="color_width"              value="$(arg color_width)"/>
+      <arg name="color_height"             value="$(arg color_height)"/>
+      <arg name="color_fps"                value="15"/>
+      <arg name="enable_color"             value="$(arg enable_color)"/>
+    </include>
+  </group>
+
+  <!-- <group ns="$(arg camera2)">
+    <include file="$(find realsense2_camera)/launch/includes/nodelet.launch.xml">
+      <arg name="serial_no"             value="$(arg serial_no_camera2)"/>
+      <arg name="tf_prefix"		          value="$(arg tf_prefix_camera2)"/>
+      <arg name="initial_reset"         value="$(arg initial_reset)"/>
+    </include>
+  </group> -->
+</launch>

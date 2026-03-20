@@ -1,0 +1,17 @@
+### allows for more or less frequent checks for obstacles during in-place rotation ###
+sim_granularity: 0.01 #recommended range of values: 0.01 - 0.05 radians
+
+### balances between sending frequent velocity commands and roboclaw control system ###
+frequency: 2.0 #range: 10.0 - 30.0 Hz
+
+### determines allowed deviation from the desired yaw angle for goal achievement ###
+yaw_goal_tolerance: 0.1 #range: 0.01 - 0.1 radians
+
+### set the rotational acceleration limit ###
+acc_lim_th: 0.6 #range: 2.0 - 5.0 radians/sec^2 #default value set by us: 3.2
+
+### define maximum rotational velocity allowed for the base ###
+max_rotational_vel: 0.5 #range: 0.5 - 2.0 radians/sec
+
+### minimum rotational velocity during in-place rotations, balancing the agility and stability of robot ###
+min_in_place_rotational_vel: 0.2 #range: 0.2 - 0.6 radians/sec #default value set by us: 0.4

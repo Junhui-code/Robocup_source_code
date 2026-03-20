@@ -1,0 +1,62 @@
+<launch>
+  <!-- <arg name="detected_objects" default="/aricc_2d_detection/container/output" /> -->
+  <arg name="detected_objects" default="/re_dl_detection/YOLOv8RotateContainerDetection/dl_output" />
+  <arg name="empty_space_topic" default="/re_dl_detection/YOLOv8RotateEmptySpaceDetection/dl_output" />
+  <arg name="empty_space_event" default="/re_empty_space_detection/event_out" />
+  <arg name="laser_topic" default="/aricc_laser_pipeline/GetBeamDist/output" />
+
+  <node name="re_place_object_server" pkg="re_place_object" type="re_place_object_server" output="screen">
+    <!-- <rosparam command="load" file="$(find open_manipulator_joints)/config/arm_trajectory.yaml" />
+    <rosparam command="load" file="$(find open_manipulator_joints)/config/gripper_position.yaml" /> -->
+    <rosparam command="load" file="$(find re_pick_object)/config/stations.yaml" />
+    <rosparam command="load" file="$(find aricc_rcwork_task)/config/location.yaml" />
+    <remap from="object" to="$(arg detected_objects)" />
+    <remap from="empty_space" to="$(arg empty_space_topic)" />
+    <remap from="event_out" to="$(arg empty_space_event)" />
+    <remap from="laser" to="$(arg laser_topic)" />
+    <rosparam>
+      rate: 20.0
+      gripper_length: 0.20
+      gripper_pitch_angle: 1.0472   
+    </rosparam>
+    <param name="container_1_param_namespace" type="string" value="/aricc_2d_detection/container_1_detect_RotatedRectFinder/"/>
+    <param name="container_2_param_namespace" type="string" value="/aricc_2d_detection/container_2_detect_RotatedRectFinder/"/>
+    <param name="container_3_param_namespace" type="string" value="/aricc_2d_detection/container_3_detect_RotatedRectFinder/"/>
+    <param name="param_name" type="string" value="z"/>
+
+    <!-- <param name="basePoseLeftY" type="double" value="0.18"/> default value: 0.12 -->
+    <!-- <param name="basePoseRightY" type="double" value="-0.20"/> default value: -0.26 -->
+
+    <param name="basePoseLeftY" type="double" value="0.12"/> <!--default value: 0.12-->
+    <param name="basePoseRightY" type="double" value="-0.16"/> <!--default value: -0.28-->
+    <param name="normal" type="double" value="1.0"/> <!--default value: -0.28-->
+    <param name="reduced" type="double" value="0.8"/> <!--default value: -0.28-->
+    <param name="stop" type="double" value="0.0"/> <!--default value: -0.28-->
+    
+
+    <param name="basePoseRecoverLeftY" type="double" value="0.14"/> <!--default value: 0.14-->
+    <param name="basePoseRecoverRightY" type="double" value="-0.12"/> <!--default value: -0.12-->
+
+    <param name="lowlimitx" type="double" value="-0.01"/> <!--default value: 0.01-->
+    <param name="highlimitx" type="double" value="0.20"/> <!--default value: 0.20-->
+
+    <param name="preunload_timestate" type="double" value="4.0"/> <!--default value: 4.0-->
+
+    <param name="arm_roll_angle" type ="double" value="0.0"/> <!--0.785-->
+
+    <param name="container_offset" type ="double" value="0.08"/> 
+   
+    <param name="en_empty_space" type="bool" value="false" />
+
+    <param name="limit_low_y_h0" type="double" value="-0.23" />
+    <param name="limit_low_y_h05" type="double" value="-0.21" />
+    <param name="limit_low_y_h10" type="double" value="-0.21" />
+    <param name="limit_low_y_h15" type="double" value="-0.19" />
+
+    <param name="limit_high_y_h0" type="double" value="0.20" />
+    <param name="limit_high_y_h05" type="double" value="0.20" />
+    <param name="limit_high_y_h10" type="double" value="0.20" />
+    <param name="limit_high_y_h15" type="double" value="0.20" />
+ 
+  </node>
+</launch>

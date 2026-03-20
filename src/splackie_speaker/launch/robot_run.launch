@@ -1,0 +1,37 @@
+<launch>
+  <!-- Optional: include your full robot bringup here -->
+  <!-- <include file="$(find robo_bringup)/launch/bringup.launch"/> -->
+
+  <!-- Speaker (plays MP3s from the package) -->
+  <node pkg="splackie_speaker" type="splackie_player.py" name="splackie_player" output="screen">
+    <param name="audio_dir" value="$(find splackie_speaker)/audio"/>
+    <param name="player"    value="mpg123"/>
+
+    <!-- Simple topics the speaker listens to -->
+    <param name="vision_detecting_topic" value="/vision/detecting"/>
+    <param name="empty_space_topic"      value="/vision/empty_space"/>
+    <param name="pick_start_topic"       value="/arm/pick/start"/>
+    <param name="place_start_topic"      value="/arm/place/start"/>
+    <param name="task_end_bool_topic"    value="/task/end_bool"/>
+    <param name="task_end_str_topic"     value="/task/end"/>
+    <param name="nav_status_str_topic"   value="/nav/status_str"/>
+  <!-- </node> -->
+
+  <!-- Router: adapt real topics -> simple topics above -->
+  <!-- <node pkg="splackie_speaker" type="speaker_router.py" name="speaker_router" output="screen"> -->
+    <!-- Vision detections (ARICC ObjectArray -> String) -->
+    <param name="input_objects" value="/re_dl_detection/YOLOv8RotateObjectDetection/dl_output"/>
+
+    <!-- Empty space (ARICC ObjectArray -> Bool). Use the one that exists in your graph -->
+    <param name="input_empty"   value="/re_dl_detection/YOLOv8RotateEmptySpaceDetection/dl_output"/>
+    <!-- If you actually use the Jetson pipeline instead, swap to: -->
+    <!-- <param name="input_empty" value="/jetson_empty_space/output/YOLOv9SAM"/> -->
+
+    <!-- Arm pick/place state (String), from your pipeline -->
+    <param name="input_pick"    value="/pick_object/state"/>
+    <param name="input_place"   value="/place_object/state"/>
+
+    <!-- Restrict number of audios in the queue -->
+    <param name="queue_max" type="int" value="20"/>
+  </node>
+</launch>

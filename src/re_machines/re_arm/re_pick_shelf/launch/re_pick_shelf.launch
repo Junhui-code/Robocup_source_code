@@ -1,0 +1,36 @@
+<launch>
+
+  <!-- <arg name="detected_objects" default="/aricc_dl_detection/dlObjectDetection/dl_output" /> -->
+  <arg name="detected_objects" default="/re_dl_detection/YOLOv8RotateObjectDetection/dl_output" />
+  <arg name="laser_topic" default="/aricc_laser_pipeline/GetBeamDist/output" />
+
+
+  <node name="re_pick_shelf_server" pkg="re_pick_shelf" type="re_pick_shelf_server" output="screen">
+    <remap from="object" to="$(arg detected_objects)" />
+    <remap from="laser" to="$(arg laser_topic)" />
+    <!-- <rosparam command="load" file="$(find open_manipulator_joints)/config/arm_trajectory.yaml" />
+    <rosparam command="load" file="$(find open_manipulator_joints)/config/gripper_position.yaml" /> -->
+    <rosparam command="load" file="$(find re_pick_object)/config/stations.yaml" />
+    <rosparam>
+      rate: 20.0
+      gripper_length: 0.185
+      diff_arm_x: 0.086
+      gripper_pitch_angle: 1.0772
+      base_move_x: 0.07
+    </rosparam>
+    <!-- <param name="table_param_namespace" type="string" value="/aricc_dl_detection/dlRotatedRectFinder/"/> -->
+    <param name="param_name" type="string" value="z"/>
+
+    <param name="basePoseLeftY" type="double" value="0.13"/> <!--default current value: 0.13-->
+    <param name="basePoseRightY" type="double" value="-0.26"/> <!--default current value: -0.26-->
+
+    <param name="basePoseRecoverLeftY" type="double" value="0.13"/> <!--default value: 0.13-->
+    <param name="basePoseRecoverRightY" type="double" value="-0.13"/> <!--default value: -0.13-->
+    
+    <param name="X_offset" type="double" value="0"/> <!--default value: 0.14-->
+    <param name="Y_offset" type="double" value="0"/> <!--default value: -0.12-->
+    <param name="Z_offset" type="double" value="0"/> <!--default value: -0.12-->
+
+  </node>
+
+</launch>

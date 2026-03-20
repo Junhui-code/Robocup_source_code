@@ -1,0 +1,114 @@
+<?xml version="1.0"?>
+<robot xmlns:controller="http://playerstage.sourceforge.net/gazebo/xmlschema/#controller"
+  xmlns:interface="http://playerstage.sourceforge.net/gazebo/xmlschema/#interface"
+  xmlns:sensor="http://playerstage.sourceforge.net/gazebo/xmlschema/#sensor"
+  xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="sick_scan_laser" params="name parent *origin ros_topic update_rate min_angle max_angle">
+
+    <joint name="${name}_sick_tim_laser_joint" type="fixed">
+      <axis xyz="0 1 0" />
+      <xacro:insert_block name="origin" />
+      <parent link="${parent}_link"/>
+      <child link="${name}_link"/>
+    </joint>
+
+    <link name="${name}_link" type="laser">
+      <inertial>
+        <mass value="0.2" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <inertia ixx="0.000001" ixy="0.0" ixz="0.0" iyy="0.000001" iyz="0.0" izz="0.000001" />
+      </inertial>
+
+      <visual>
+      	<origin xyz="0 0 0" rpy="0 0 0" />
+      	<geometry>
+      		<mesh filename="package://robo_description/meshes/sensors/sick_tim_5xx.stl" />
+      	</geometry>
+      	<material name="DarkGrey" />
+      </visual>
+
+      <collision>
+    		<origin xyz="0 0 0" rpy="0 0 0" />
+    		<geometry>
+  			  <mesh filename="package://robo_description/meshes/sensors/sick_tim_5xx.stl" />
+    		</geometry>
+    	</collision>
+    </link>
+    <!-- gazebo extensions -->
+    <!--xacro:hokuyo_urg04_laser_gazebo name="${name}" ros_topic="${ros_topic}" update_rate="${update_rate}" min_angle="${min_angle}" max_angle="${max_angle}" /-->
+  <!-- </xacro:macro> -->
+
+  <!-- hokuyo -->
+  <gazebo reference="base_laser_front_link">
+    <material>Gazebo/Grey</material>
+    <sensor type="ray" name="lds_lfcd_sensor">
+      <pose>0 0 0 0 0 0</pose>
+      <visualize>false</visualize>
+      <update_rate>150</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>720</samples>
+            <resolution>1</resolution>
+            <min_angle>-1.74533</min_angle>
+            <max_angle>1.74533</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.10</min>
+          <max>50.0</max>
+          <resolution>0.01</resolution>
+        </range>
+        <noise>
+          <type>gaussian</type>
+          <!-- Noise parameters based on published spec for Hokuyo laser
+               achieving "+-30mm" accuracy at range < 10m.  A mean of 0.0m and
+               stddev of 0.01m will put 99.7% of samples within 0.03m of the true
+               reading. -->
+          <mean>0.0</mean>
+          <stddev>0.01</stddev>
+        </noise>
+      </ray>
+      <plugin name="gazebo_ros_lds_lfcd_controller" filename="libgazebo_ros_laser.so">
+        <topicName>scan</topicName>
+        <frameName>base_laser_front_link</frameName>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="base_laser_rear_link">
+    <material>Gazebo/Grey</material>
+    <sensor type="ray" name="lds_lfcd_sensor">
+      <pose>0 0 0 0 0 0.785</pose>
+      <visualize>false</visualize>
+      <update_rate>150</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>720</samples>
+            <resolution>1</resolution>
+            <min_angle>1.74533</min_angle>
+            <max_angle>-1.74533</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.1</min>
+          <max>50</max>
+          <resolution>0.015</resolution>
+        </range>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.01</stddev>
+        </noise>
+      </ray>
+      <plugin name="gazebo_ros_lds_lfcd_controller" filename="libgazebo_ros_laser.so">
+        <topicName>scan_rear</topicName>
+        <frameName>base_laser_rear_link</frameName>
+      </plugin>
+    </sensor>
+  </gazebo>
+</xacro:macro>
+
+</robot>

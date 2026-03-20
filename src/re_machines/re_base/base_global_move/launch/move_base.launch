@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<launch>
+
+  <!-- Run Planner -->
+  <include file="$(find base_global_move)/launch/move_base_global.launch" />
+
+  <!-- Run map server -->
+  <include file="$(find base_global_move)/launch/mapserver.launch" />
+
+  <!-- Run AMCL -->
+  <include file="$(find base_global_move)/launch/amcl.launch" />
+
+  <!-- <include file="$(find mas_navigation_tools)/ros/launch/pose_array_to_path_converter.launch" /> -->
+
+</launch>

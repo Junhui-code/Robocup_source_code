@@ -1,0 +1,28 @@
+<launch>
+  <node name="map" pkg="map" type="map" output="screen">
+    <param name="map_file" value="$(find map)/src/map.pgm" />
+    <param name="resolution" value="0.025" />
+    <param name="origin_x" value="-5.000000" />
+    <param name="origin_y" value="-5.000000" />
+    <param name="wall_height" value="1.0" />
+    <param name="wall_color_r" value="0" />
+    <param name="wall_color_g" value="0" />
+    <param name="wall_color_b" value="0" />
+    <param name="extrude_z_min" value="0.0" />
+    <param name="extrude_z_max" value="1.5" />
+    <param name="extrude_z_step" value="0.01" />
+  </node>
+  <node name="octomap_server_node" pkg="octomap_server" type="octomap_server_node" output="screen">
+    <!-- Set the map frame and resolution parameters -->
+    <param name="frame_id" value="map" />
+    <param name="resolution" value="0.025" />
+    <param name="sensor_model/max_range" value="100.0" />
+    <param name="sensor_model/min_range" value="0.0" />
+    <!-- Remap the input cloud topic to the one published by your node -->
+    <remap from="cloud_in" to="/map/extruded_wall" />
+  </node>
+  <node pkg="map" type="planning_scene" name="planning_scene">
+    
+  </node>
+
+</launch>

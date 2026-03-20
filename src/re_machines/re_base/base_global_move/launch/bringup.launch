@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<launch>
+  <include file="$(find base_global_move)/launch/move_base.launch" />
+  <node pkg="base_global_move" type="base_global_move_server" name="base_global_move_server" output="screen">
+    <rosparam command="load" file="$(find aricc_rcwork_task)/config/location.yaml" />
+  </node>
+</launch>

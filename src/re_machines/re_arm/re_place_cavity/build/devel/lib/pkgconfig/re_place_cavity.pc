@@ -1,0 +1,8 @@
+prefix=/home/splackie/catkin_ws_qt/src/re_machines/re_arm/re_place_cavity/build/devel
+
+Name: re_place_cavity
+Description: Description of re_place_cavity
+Version: 0.0.0
+Cflags: -I/home/splackie/catkin_ws_qt/src/re_machines/re_arm/re_place_cavity/build/devel/include -I/home/splackie/catkin_ws_qt/src/re_machines/re_arm/re_place_cavity/include
+Libs: -L${prefix}/lib 
+Requires: actionlib_msgs message_runtime gripper_controls pick_and_place_control

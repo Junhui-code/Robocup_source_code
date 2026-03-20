@@ -1,0 +1,6 @@
+reset_distance: 5.0 #0.3
+invert_area_to_clear: true
+layer_names:
+  - "obstacle_layer"
+  - "barrier_tape_layer"
+

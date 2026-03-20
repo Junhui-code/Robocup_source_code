@@ -1,0 +1,33 @@
+<launch>
+ 
+ <!--  <include file="$(find open_manipulator_joints)/launch/open_manipulator_joints.launch" />
+
+  <include file="$(find open_manipulator_ik)/launch/open_manipulator_ik.launch" /> 
+
+  <include file="$(find re_perceive_depth)/launch/re_perceive_depth.launch" /> -->
+
+  <include file="$(find re_pick_object)/launch/re_pick_object.launch" />
+
+  <include file="$(find re_place_object)/launch/re_place_object.launch" />
+
+  <include file="$(find re_place_cavity)/launch/re_place_cavity.launch" />
+
+  <include file="$(find re_pick_rtt)/launch/re_pick_rtt.launch" />
+
+  <include file="$(find re_pick_shelf)/launch/re_pick_shelf.launch" />
+
+  <include file="$(find re_place_shelf)/launch/re_place_shelf.launch" />
+
+  <include file="$(find cot_pick)/launch/cot_pick.launch" />
+
+  <!-- <include file="$(find oct_pick)/launch/oct_pick.launch" /> -->
+
+<!--  <node pkg="rosserial_python" type="serial_node.py" name="serial_node">
+    <param name="_port" value="//dev/serial/by-id/usb-1a86_USB_Serial-if00-port0" />
+    <param name="_baud" value="115200" />
+  </node> --> 
+
+  <!-- <include file="$(find re_place_container)/launch/re_place_container.launch" /> -->
+  <!-- <include file="$(find re_succeeded)/launch/re_succeeded.launch"/> -->
+
+</launch>

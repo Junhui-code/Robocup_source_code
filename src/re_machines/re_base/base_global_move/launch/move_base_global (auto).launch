@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+
+  <node pkg="move_base" type="move_base" respawn="false" name="move_base_node" output="screen">
+
+      <rosparam file="$(find base_global_move)/config/config_automapping/move_base_params.yaml" command="load" />
+      
+      <rosparam file="$(find base_global_move)/config/config_automapping/global_costmap_common_params.yaml" command="load" ns="global_costmap" />
+      <rosparam file="$(find base_global_move)/config/config_automapping/local_costmap_common_params.yaml" command="load" ns="local_costmap" />
+      <!-- <rosparam file="$(find base_global_move)/config/config_rcap/costmap_common_params.yaml" command="load" ns="global_costmap" />
+      <rosparam file="$(find base_global_move)/config/config_rcap/costmap_common_params.yaml" command="load" ns="local_costmap" /> -->
+
+      <rosparam file="$(find base_global_move)/config/config_automapping/local_costmap_params.yaml" command="load" />
+      <rosparam file="$(find base_global_move)/config/config_automapping/global_costmap_params.yaml" command="load" />
+
+      <!-- <rosparam file="$(find base_global_move)/config/config_teb/teb_local_planner_params.yaml" command="load" />
+      <rosparam file="$(find base_global_move)/config/config_teb/costmap_converter_params.yaml" command="load" /> -->
+      <rosparam file="$(find base_global_move)/config/config_automapping/dwa_local_planner_params.yaml" command="load" />
+
+      <!-- Upload recovery behavior parameters-->
+      <!-- <rosparam file="$(find base_global_move)/config/config_automapping/recovery_behaviors/conservative_reset.yaml" command="load" ns="conservative_reset"/>
+      <rosparam file="$(find base_global_move)/config/config_automapping/recovery_behaviors/force_field_recovery.yaml" command="load" ns="force_field_recovery"/>
+      <rosparam file="$(find base_global_move)/config/config_automapping/recovery_behaviors/aggressive_reset.yaml" command="load" ns="aggressive_reset"/>
+      <rosparam file="$(find base_global_move)/config/config_automapping/recovery_behaviors/move_slow_and_clear.yaml" command="load" ns="move_slow_and_clear"/>
+      <rosparam file="$(find base_global_move)/config/config_automapping/recovery_behaviors/rotate_recovery.yaml" command="load" ns="rotate_recovery"/>
+      <rosparam file="$(find base_global_move)/config/config_automapping/recovery_behaviors/stepback_and_steerturn_recovery.yaml" command="load" ns="stepback_and_steerturn_recovery"/>
+      <rosparam file="$(find base_global_move)/config/config_automapping/recovery_behaviors/complete_reset.yaml" command="load" ns="complete_reset"/> -->
+
+      <remap from="cmd_vel" to="/cmd_vel_move_base"/>
+      <remap from="~force_field_recovery/cmd_vel" to="/cmd_vel_move_base"/>
+
+  </node>
+
+</launch>

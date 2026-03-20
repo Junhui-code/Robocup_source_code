@@ -1,0 +1,7 @@
+#goal
+diagnostic_msgs/KeyValue[] parameters
+---
+#result
+string waypoint
+---
+#feedback

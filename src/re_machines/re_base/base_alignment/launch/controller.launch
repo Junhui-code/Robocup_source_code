@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<launch>
+
+  <node pkg="base_alignment" type="base_alignment_controller" name="base_alignment_controller" output="screen">
+    <param name="align_dist" type="double" value="0.075"/>
+  </node>
+
+  <!--node pkg="rqt_gui" type="rqt_gui" name="rqt_gui" /-->
+
+</launch>

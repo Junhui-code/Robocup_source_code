@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>re_arm_utils</name>
+  <version>0.0.0</version>
+  <description>The re_arm_utils package</description>
+
+  <maintainer email="ariccspstk@gmail.com">ariccspstk</maintainer>
+
+  <license>TODO</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <build_depend>re_states</build_depend>
+  <build_depend>dynamic_reconfigure</build_depend>
+  <build_depend>geometry_msgs</build_depend>
+  <build_depend>aricc_vision_msgs</build_depend>
+  <build_depend>aricc_laser_pipeline</build_depend>
+
+  <!-- <build_export_depend>robotis_manipulator</build_export_depend> -->
+
+  <exec_depend>re_states</exec_depend>
+  <exec_depend>dynamic_reconfigure</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>aricc_vision_msgs</exec_depend>
+  <exec_depend>aricc_laser_pipeline</exec_depend>
+
+
+  <depend>roscpp</depend>
+  <!-- <depend>robotis_manipulator</depend> -->
+
+  <!-- The export tag contains other, unspecified, tags -->
+  <export>
+    <!-- Other tools can request additional information be placed here -->
+
+  </export>
+</package>

@@ -1,0 +1,55 @@
+#####
+##### RECOVERY BEHAVIOR NOT BEING USED, MOVEMENT TOO STATIC TO AVOID OBSTACLES #####
+#####
+
+
+
+#### If you want the robot to perform just one turn, set this parameter to true. 
+# Otherwise, set it to false to allow multiple turns. ###
+only_single_steering: false
+
+### number of times the step back and steer turn maneuver will be executed ###
+trial_times: 5 #recommended value: 3
+
+### how close robot can be to an obstacle before considering it a collision and triggering recovery behavior ###
+obstacle_patience: 0.3 #recommended value: 0.3 (metres)
+
+### frequency at which the recovery behavior checks for obstacles during the recovery process ###
+obstacle_check_frequency: 5.0 #recommended value: 5.0 (Hz)
+
+### resolution of the angle in radians to check the costmap for obstacle detection during simulation. 
+#Decreasing this parameter can reduce the number of accesses to the costmap for computational efficiency. ###
+sim_angle_resolution: 0.1 #recommended value: 0.1 (radians)
+
+### how often the simulation is performed to check for obstacles. Decreasing this parameter can reduce the number of accesses to the costmap for computational efficiency ###
+simulation_frequency: 5.0 #recommended value: 5.0 (Hz)
+
+
+# back movement tuning parameters
+### how fast the robot moves backward during the recovery behavior ###
+linear_vel_back: -0.1 #recommended value: -0.3 (metres/s, negative value indicates backward motion) 
+
+### distance the robot moves backward during the recovery behavior ###
+step_back_length: 0.10 #recommended value: 1.0 (metres)
+
+### how long the robot should attempt to step back before considering it a failed recovery ### 
+step_back_timeout: 15.0 #recommended value: 15 (secs)
+
+
+# steer movement tuning parameters
+### speed at which the robot moves forward while executing the steer turn ###
+linear_vel_steer: 0.1 #recommended value: 0.3 (metres/s)
+
+### how fast the robot rotates while executing the steer turn ###
+angular_speed_steer: 0.3 #recommended value: 0.3 (radians/s)
+
+### how long the robot should attempt the steer turn before considering it a failed recovery ###
+steering_timeout: 15.0 #recommended value: 15 (secs)
+
+
+# forward movement tuning parameters
+### specifies the linear velocity after the first turning maneuver ###
+linear_vel_forward: 0.1 #recommended value: 0.3 (metres/s)
+
+### how long the robot should attempt the proceeding recovery before considering it a failed recovery ###
+step_forward_timeout: 15.0 #(secs)

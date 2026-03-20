@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<launch>
+  <include file="$(find robo_bringup)/launch/bringup.launch"/>
+
+  <node name="wp_task_gui" pkg="wp_task_gui" type="wp_task_gui" output="screen">
+    <rosparam command="load" file="$(find aricc_rcwork_task)/config/location.yaml"/>
+  </node>
+</launch>

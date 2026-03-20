@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+
+    <!-- Camera topic and weights, config and classes files -->
+    <arg name="image_topic_table"	    default="/aricc_2d_detection/Medium/output/dl"/>
+    <arg name="image_topic_rtt"	    	    default="/aricc_2d_detection/Medium/output/dl_rtt"/>
+    <arg name="weights_path"	            default="$(find nuc_yolov5_detection)/weights/robocupv2.pt"/>
+
+    <!-- Published topics -->
+    <arg name="publish_image"	            default="true"/>
+    <arg name="detected_objects_topic"      default="jetson_yolov5_detection/detected_objects"/>
+    <arg name="detections_image_topic"      default="jetson_yolov5_detection/image"/>
+
+    <!-- Detection confidence -->
+    <arg name="confidence"                  default="0.6"/>
+
+    <arg name="pl_1"			    default="dl"/>
+    <arg name="pl_2"			    default="dl_rtt"/>
+
+    <node name="yolov5_detect_$(arg pl_1)" pkg="nuc_yolov5_detection" type="detect.py" output="screen" respawn="true">
+        <param name="image_topic"               value="$(arg image_topic_table)"/>
+        <param name="frame_id"                  value="camera"/>
+        <param name="weights_path"              value="$(arg weights_path)"/>
+        <param name="publish_image"             value="$(arg publish_image)/$(arg pl_1)"/>
+        <param name="detected_objects_topic"    value="$(arg detected_objects_topic)/$(arg pl_1)"/>
+        <param name="detections_image_topic"    value="$(arg detections_image_topic)/$(arg pl_1)"/>
+        <param name="confidence"                value="$(arg confidence)"/>
+	<param name="splackie_topic"		value="/jetson_yolov5_detection/output/$(arg pl_1)"/>
+    </node>
+
+    <node name="yolov5_detect_$(arg pl_2)" pkg="nuc_yolov5_detection" type="detect.py" output="screen" respawn="true">
+        <param name="image_topic"               value="$(arg image_topic_rtt)"/>
+        <param name="frame_id"                  value="camera"/>
+        <param name="weights_path"              value="$(arg weights_path)"/>
+        <param name="publish_image"             value="$(arg publish_image)/$(arg pl_2)"/>
+        <param name="detected_objects_topic"    value="$(arg detected_objects_topic)/$(arg pl_2)"/>
+        <param name="detections_image_topic"    value="$(arg detections_image_topic)/$(arg pl_2)"/>
+        <param name="confidence"                value="$(arg confidence)"/>
+	<param name="splackie_topic"		value="/jetson_yolov5_detection/output/$(arg pl_2)"/>
+    </node>
+
+</launch>

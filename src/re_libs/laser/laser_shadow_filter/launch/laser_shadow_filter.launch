@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+
+<launch>
+  <node pkg="laser_shadow_filter"  type="laser_shadow_filter_node" name="laser_shadow_filter_node" output="screen">
+
+    <param name="enable_debug"  value="true"/>
+    
+    <!-- control parameters -->
+    <param name="topic_pub_scan"      value="/laserscan/sick_back/shadow_filtered"/>
+    <param name="topic_sub_scan"      value="/laserscan/sick_back/filtered"/>
+
+  </node>
+</launch>

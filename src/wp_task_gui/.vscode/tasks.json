@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "type": "shell",
+      "command": "g++",
+      "args": [
+        "-g",
+        "${wp_task_gui}/src/main.cpp",  // Replace with the correct path to your source file
+        "-o",
+        "${workspaceFolder}/path/to/your/executable"   // Replace with the correct path to your executable
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}
+

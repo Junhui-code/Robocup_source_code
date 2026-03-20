@@ -1,0 +1,156 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="nodelet_manager"   default="aricc_nodelet_manager"/>
+  <!-- <arg name="rgb_image_dl"      default="/aricc_2d_detection/Medium/output/dl"/> -->
+  <arg name="rgb_image_dl"      default="/camera/color/image_raw"/>
+  <arg name="rgb_image_rtt"     default="/aricc_2d_detection/Medium/output/dl_rtt"/>
+  <arg name="depth_image"       default="/camera/depth/image_rect_raw"/>
+  <arg name="rgb_camera_info"   default="/camera/color/camera_info"/>
+  <arg name="depth_camera_info" default="/camera/depth/camera_info"/>
+  <arg name="yolov8_detection"  default="/jetson_rotate_yolov8/output"/>
+  <arg name="cavity"  default="/jetson_cavity/output"/>
+  <arg name="container"  default="/jetson_container/output"/>
+  <arg name="empty_space"  default="/jetson_empty_space/output"/>
+<arg name="cot"  default="/jetson_cot/output"/>
+
+  <!-- <arg name="yolov5_detection"  default="/jetson_rotate_yolov5/output"/> -->
+
+  <!-- <arg name="pl_1"              default="dlRotate"/>
+  <arg name="pl_2"              default="RTTRotate"/>
+  <arg name="pl_3"              default="NewObjectRotate"/> -->
+  <arg name="pl_1"              default="YOLOv8Rotate"/>
+  <arg name="pl_2"              default="YOLORotate"/>
+  <arg name="pl_3"              default="YOLOv9SAM"/>
+
+
+
+  <arg name="group_name"        default="re_dl_detection"/>
+
+  <group ns="$(arg group_name)">
+
+    <node pkg="nodelet" type="nodelet" name="$(arg nodelet_manager)" args="manager" output="screen"/>
+
+
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_1)ObjectDetection" args="load aricc_2d_vision/RotateObjectDetection $(arg nodelet_manager)">
+      <remap from="~input/image" to="$(arg rgb_image_dl)" />
+      <remap from="~input/image_info" to="$(arg rgb_camera_info)" />
+      <remap from="~input/dl" to="$(arg yolov8_detection)/$(arg pl_1)" />
+      <rosparam>
+        center_tolerance: 0.03
+        approximate_sync: true
+        print_info: false
+        debug: true
+        enable_depth: true
+        static_depth: 0.408
+      </rosparam>
+    </node>
+
+<!--RTT -->
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_2)ObjectDetection" args="load aricc_2d_vision/RotateObjectDetection $(arg nodelet_manager)">
+      <remap from="~input/image" to="$(arg rgb_image_rtt)" />
+      <remap from="~input/image_info" to="$(arg rgb_camera_info)" />
+      <remap from="~input/dl" to="$(arg yolov8_detection)/$(arg pl_2)" />
+      <rosparam>
+        center_tolerance: 0.03
+        approximate_sync: true
+        print_info: false
+        debug: true
+        enable_depth: true
+        static_depth: 0.408
+      </rosparam>
+    </node>
+
+    <!-- PP -->
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_1)CavityDetection" args="load aricc_2d_vision/RotateObjectDetection $(arg nodelet_manager)">
+      <remap from="~input/image" to="$(arg rgb_image_dl)" />
+      <remap from="~input/image_info" to="$(arg rgb_camera_info)" />
+      <remap from="~input/dl" to="$(arg cavity)/$(arg pl_1)" />
+      <rosparam>
+        center_tolerance: 0.03
+        approximate_sync: true
+        print_info: false
+        debug: true
+        enable_depth: true
+        static_depth: 0.47
+      </rosparam>
+    </node>
+
+    <!-- Container -->
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_1)ContainerDetection" args="load aricc_2d_vision/RotateObjectDetection $(arg nodelet_manager)">
+      <remap from="~input/image" to="$(arg rgb_image_dl)" />
+      <remap from="~input/image_info" to="$(arg rgb_camera_info)" />
+      <remap from="~input/dl" to="$(arg container)/$(arg pl_1)" />
+      <rosparam>
+        center_tolerance: 0.03
+        approximate_sync: true
+        print_info: false
+        debug: true
+        enable_depth: true
+        static_depth: 0.408
+      </rosparam>
+    </node>
+
+    <!-- Empty Space -->
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_1)EmptySpaceDetection" args="load aricc_2d_vision/RotateObjectDetection $(arg nodelet_manager)">
+     <remap from="~input/image" to="$(arg rgb_image_dl)" />
+     <remap from="~input/image_info" to="$(arg rgb_camera_info)" />
+     <remap from="~input/dl" to="$(arg empty_space)/$(arg pl_3)" />
+     <rosparam>
+       center_tolerance: 0.03
+       approximate_sync: true
+       print_info: false
+       debug: true
+       enable_depth: false
+       static_depth: 0.408
+     </rosparam>
+   </node>
+
+<!-- cot -->
+   <node pkg="nodelet" type="nodelet" name="$(arg pl_1)COTDetection" args="load aricc_2d_vision/RotateObjectDetection $(arg nodelet_manager)">
+     <remap from="~input/image" to="$(arg rgb_image_dl)" />
+     <remap from="~input/image_info" to="$(arg rgb_camera_info)" />
+     <remap from="~input/dl" to="$(arg cot)/$(arg pl_1)" />
+     <rosparam>
+       center_tolerance: 0.03
+       approximate_sync: true
+       print_info: false
+       debug: true
+       enable_depth: false
+       static_depth: 0.408
+     </rosparam>
+   </node>
+
+
+
+
+<!--Default dlRotate -->
+    <!-- <node pkg="nodelet" type="nodelet" name="$(arg pl_1)ObjectDetection" args="load aricc_2d_vision/RotateObjectDetection $(arg nodelet_manager)">
+      <remap from="~input/image" to="$(arg rgb_image_dl)" />
+      <remap from="~input/image_info" to="$(arg rgb_camera_info)" />
+      <remap from="~input/dl" to="$(arg yolov5_detection)/$(arg pl_1)" />
+      <rosparam>
+        center_tolerance: 0.03
+        approximate_sync: true
+        print_info: false
+        debug: true
+      </rosparam>
+    </node> -->
+
+<!--RTT -->
+ <!-- <node pkg="nodelet" type="nodelet" name="$(arg pl_2)ObjectDetection" args="load aricc_2d_vision/RotateObjectDetection $(arg nodelet_manager)">
+      <remap from="~input/image" to="$(arg rgb_image_rtt)" />
+      <remap from="~input/image_info" to="$(arg rgb_camera_info)" />
+      <remap from="~input/dl" to="$(arg yolov8_detection)/$(arg pl_2)" />
+      <rosparam>
+        center_tolerance: 0.03
+        approximate_sync: true
+        print_info: false
+        debug: true
+      </rosparam>
+    </node>  -->
+
+
+
+  </group>
+
+</launch>

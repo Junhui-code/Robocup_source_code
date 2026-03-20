@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+
+<launch>
+    <include file="$(find robot_bringup)/launch/rs_multiple_devices.launch" />
+    <include file="$(find yolov8_segmentation)/launch/nuc_yolov8_segmentation.launch" />
+    <include file="$(find yolov8_segmentation)/launch/segupload.launch" />
+    <include file="$(find aricc_2d_vision)/launch/aricc_dl.launch" />
+
+</launch>

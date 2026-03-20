@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="explorer" default="RRT"/>
+  <!-- <param name = "use_sim_time" value="true"/> -->
+  <!-- ##################Device Drivers############### -->
+
+  <!--Bring up youbot driver for motion control-->
+  <!--include file="$(find youbot_driver_ros_interface)/launch/youbot_driver.launch"/-->
+  <include file="$(find robo_base)/launch/roboclaw_base.launch"/>
+
+  <!--Bring up youbot gripper-->
+  <!--include file="$(find youbot_gripper)/launch/bringup.launch"/-->
+
+  <!--Bring up youbot joint state for TF-->
+  <include file="$(find robo_bringup)/launch/roboclaw_joint_state_publisher.launch"/>
+
+  <!-- twist mixer to select control source-->
+  <include file="$(find robo_bringup)/launch/twist_mixer.launch"/>
+
+  <!-- joystick tele operation-->
+  <!--include file="$(find youbot_teleop)/launch/bringup.launch"/-->
+  <include file="$(find robo_teleop)/launch/bringup.launch"/>
+
+
+
+  <!-- laser driver including front and rear -->
+  <!--include file="$(find youbot_bringup)/launch/hokuyo.launch"/-->
+  <include file="$(find robo_bringup)/launch/sick_tim551_2050001_combined.launch"/>
+  <!--include file="$(find open_manipulator_p_controller)/launch/open_manipulator_p_controller.launch"/-->
+  <!--include file="$(find robo_bringup)/launch/laser_pipeline.launch"/--> <!--added by Frentzen, feel like this is the thing to make base link align to map link while mapping-->
+  <!--include file="$(find hector_mapping)/launch/mapping_default.launch"/-->
+  <!--<include file="$(find base_global_move)/launch/move_base_global.launch"/>
+  <include file="$(find base_local_move)/launch/bringup.launch"/>
+
+  node pkg="rviz" type="rviz" name="rviz" /-->
+  <include file="$(find base_global_move)/launch/gmapping360.launch"/>
+
+  <include file="$(find ira_laser_tools)/launch/laserscan_multi_merger.launch"/>
+
+  <!-- move_base -->
+  <include file="$(find base_local_move)/launch/bringup.launch"/>
+  <!-- <include file="$(find base_global_move)/launch/move_base.launch"/> -->
+  <!-- Run Planner -->
+  <include file="$(find base_global_move)/launch/move_base_global (auto).launch" />
+
+  <!-- Run map server -->
+  <include file="$(find base_global_move)/launch/mapserver.launch" />
+
+  <!-- Run AMCL -->
+  <!-- <include file="$(find base_global_move)/launch/amcl.launch" /> -->
+
+  <!-- <include file="$(find base_global_move)/launch/bringup.launch"/> -->
+  <include file="$(find base_alignment)/launch/bringup.launch"/>
+
+  <!-- Autonomous Explorer Node -->
+  <include file="$(find ros_autonomous_slam)/launch/$(arg explorer).launch"/>
+
+  <node name="rviz" pkg="rviz" type="rviz" args="-d /home/splackie/catkin_ws/src/automap.rviz"/>
+
+</launch>

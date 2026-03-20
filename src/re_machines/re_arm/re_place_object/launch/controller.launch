@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<launch>
+
+  <node pkg="re_place_object" type="re_place_object_controller" name="re_place_object_controller" output="screen">
+
+    <!-- 10cm Table Height Testing -->
+    <param name="table_height" type="double" value="0.15"/>
+    <param name="tray_1" type="string" value="F20_20_G"/>
+    <param name="tray_2" type="string" value="M20"/>
+    <param name="tray_3" type="string" value="M20_100"/>
+    <!-- <param name="tray_3" type="string" value="M30"/> -->
+    <!-- <param name="tray_3" type="string" value="M30"/> -->
+    <!-- <param name="tray_3" type="string" value="M30"/> -->
+
+    <param name="item_1" type="string" value="F20_20_G"/>
+    <!-- <param name="item_2" type="string" value="F20_20_B"/> -->
+    <param name="item_2" type="string" value="M20"/>
+    <param name="item_3" type="string" value="M20_100"/>
+    <!-- <param name="item_3" type="string" value="M30"/> -->
+    <!-- <param name="item_3" type="string" value="M30"/> -->
+    <param name="container_1" type="string" value="Table"/>
+    <!-- <param name="container_2" type="string" value="Blue Container"/> -->
+    <param name="container_2" type="string" value="Table"/>
+    <param name="container_3" type="string" value="Table"/>
+
+    <!-- <param name="container_1" type="string" value="Red Container"/>
+    <param name="container_2" type="string" value="Blue Container"/> -->
+    <!-- <param name="container_3" type="string" value="Table"/> -->
+    <!-- <param name="container_3" type="string" value="Blue Container"/> -->
+
+
+
+    <!-- 5cm Table Height Testing -->
+    <!-- <param name="table_height" type="double" value="0.05"/> -->
+    <!-- <param name="tray_1" type="string" value="M20_100"/> -->
+    <!-- <param name="tray_2" type="string" value="F20_20_G"/> -->
+    <!-- <param name="tray_3" type="string" value="M20"/> -->
+
+    <!-- <param name="item_1" type="string" value="M20_100"/> -->
+    <!-- <param name="item_2" type="string" value="F20_20_G"/> -->
+    <!-- <param name="item_3" type="string" value="M20"/> -->
+
+    <!-- <param name="container_1" type="string" value="Table"/> -->
+    <!-- <param name="container_2" type="string" value="Table"/> -->
+    <!-- <param name="container_3" type="string" value="Table"/> -->
+
+
+
+    <!-- 0cm Table Height Testing -->
+    <!-- <param name="table_height" type="double" value="0.0"/> -->
+    <!-- <param name="tray_1" type="string" value="M20_100"/> -->
+    <!-- <param name="tray_2" type="string" value="F20_20_G"/> -->
+    <!-- <param name="tray_3" type="string" value="M20"/> -->
+
+    <!-- <param name="item_1" type="string" value="M20_100"/> -->
+    <!-- <param name="item_2" type="string" value="F20_20_G"/> -->
+    <!-- <param name="item_3" type="string" value="M20"/> -->
+
+    <!-- <param name="container_1" type="string" value="Table"/> -->
+    <!-- <param name="container_2" type="string" value="Table"/> -->
+    <!-- <param name="container_3" type="string" value="Table"/> -->
+
+
+
+    <!-- 15cm Table Height Testing -->
+    <!-- <param name="table_height" type="double" value="0.15"/> -->
+    <!-- <param name="tray_1" type="string" value="M20_100"/> -->
+    <!-- <param name="tray_2" type="string" value="F20_20_G"/> -->
+    <!-- <param name="tray_3" type="string" value="M20"/> -->
+
+    <!-- <param name="item_1" type="string" value="M20_100"/> -->
+    <!-- <param name="item_2" type="string" value="F20_20_G"/> -->
+    <!-- <param name="item_3" type="string" value="M20"/> -->
+
+    <!-- <param name="container_1" type="string" value="Table"/> -->
+    <!-- <param name="container_2" type="string" value="Table"/> -->
+    <!-- <param name="container_3" type="string" value="Table"/> -->
+
+  </node>
+
+  <node pkg="rqt_gui" type="rqt_gui" name="rqt_gui"/>
+
+</launch>

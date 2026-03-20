@@ -1,0 +1,69 @@
+rate: 20
+linear_tolerance: 0.01 #0.10(default) Minimal value to actuate the roboclaw
+angular_tolerance: 0.615 #0.6 #2 (before)
+p_x: 0.4
+i_x: 0.025
+d_x: 0.00625
+i_min_x: 0
+i_max_x: 0.025
+p_y: 0.4
+i_y: 0.025
+d_y: 0.00625
+i_min_y: 0
+i_max_y: 0.025
+p_th: 0.8
+i_th: 0.025
+d_th: 0.00625
+i_min_th: 0
+i_max_th: 0.025
+
+# rate: 20 #T=0.05s
+# linear_tolerance: 0.01 #0.10(default) Minimal value to actuate the roboclaw
+# angular_tolerance: 0.6 #2 (before)
+# p_x: 0.4
+# i_x: 0
+# d_x: 0.01
+# i_min_x: 0
+# i_max_x: 0
+# p_y: 0.4
+# i_y: 0
+# d_y: 0.01
+# i_min_y: 0
+# i_max_y: 0
+# p_th: 0.8
+# i_th: 0
+# d_th: 0.01
+# i_min_th: 0
+# i_max_th: 0
+
+
+# ### Lab Manipulation Movement ###
+# vx_min: 0.12   #0.12 #0.1 #0.05
+# vx_max: 0.3
+# vy_min: 0.25     #0.25    #0.17   #0.05
+# vy_max: 0.33      #0.3
+# vth_min: 0.2
+# vth_max: 0.8
+
+# ### Competition Prep Manipulation Movement ###
+# vx_min: 0.12
+# vx_max: 0.3
+# vy_min: 0.15  #0.10
+# vy_max: 0.2 #0.15
+# vth_min: 0.15 #0.06
+# vth_max: 0.4 #0.22
+
+## Competition Manipulation Movement ###
+vx_min: 0.12
+vx_max: 0.3
+vy_min: 0.15
+vy_max: 0.3
+vth_min: 0.15
+vth_max: 0.3
+
+# vx_min: 0.12
+# vx_max: 0.3
+# vy_min: 0.2
+# vy_max: 0.25
+# vth_min: 0.2 
+# vth_max: 0.4 

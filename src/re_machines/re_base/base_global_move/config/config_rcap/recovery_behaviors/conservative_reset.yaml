@@ -1,0 +1,7 @@
+### specified square length around robot, inside the radius obstacles will be removed from costmaps when they are reverted back to the static map ###
+reset_distance: 3.0
+invert_area_to_clear: true
+layer_names:
+  - "obstacle_layer"
+  - "barrier_tape_layer"
+

@@ -1,0 +1,47 @@
+<launch> 
+  <!-- Uncomment for COT --> 
+  <!-- <arg name="detected_object" default="/re_dl_cot/cotObjectDetection/dl_output" /> -->
+  <!-- Uncomment for ROT -->
+  <!-- <arg name="detected_object" default="/re_dl_detection/rot_dlObjectDetection/dl_output" /> -->
+  <!-- for YOLOv5 with rotation -->
+  <!-- UncommentASAP --> 
+
+  <!-- <arg name="detected_object" default="/re_dl_detection/YOLOv8RotateObjectDetection/dl_output" /> -->
+  <arg name="detected_object" default="/re_dl_cot/YOLOv8RotateObjectDetection/dl_output" />
+  <arg name="laser_topic" default="/aricc_laser_pipeline/GetBeamDist/output" />
+
+  <node name="re_pick_object_server" pkg="re_pick_object" type="re_pick_object_server" output="screen">
+    <remap from="object" to="$(arg detected_object)" />
+    <remap from="laser" to="$(arg laser_topic)" />
+    <!-- <rosparam command="load" file="$(find open_manipulator_joints)/config/arm_trajectory.yaml" />
+    <rosparam command="load" file="$(find open_manipulator_joints)/config/gripper_position.yaml" /> -->
+    <rosparam command="load" file="$(find re_pick_object)/config/stations.yaml" />
+    <rosparam command="load" file="$(find re_pick_object)/config/location.yaml" />
+    <rosparam>
+      rate: 20.0
+    </rosparam>
+    <!-- <param name="table_param_namespace" type="string" value="/aricc_dl_detection/dlRotatedRectFinder/"/> -->
+    <!--uncomment for COT-->
+    <param name="table_param_namespace" type="string" value="/re_dl_cot/cotRotatedRectFinder/"/>
+    <param name="param_name" type="string" value="z"/>
+
+    <param name="basePoseLeftY" type="double" value="0.17"/> <!--left first: 0.12--> <!--default value: 0.12-->
+    <param name="basePoseRightY" type="double" value="-0.18"/> <!--left first: -0.31--> <!--default value: -0.28-->
+
+    <param name="basePoseRecoverLeftY" type="double" value="0.12"/> <!--left first: 0.17-->  <!--default value: 0.14-->
+    <param name="basePoseRecoverRightY" type="double" value="-0.12"/>  <!--left first: -0.12--> <!--default value: -0.12-->
+    <param name="normal" type="double" value="1.0"/> 
+    <param name="reduced" type="double" value="0.8"/> 
+    <param name="stop" type="double" value="0.0"/> 
+
+    <param name="X_offset" type="double" value="0"/> <!--default value: 0.14-->
+    <param name="Y_offset" type="double" value="0"/> <!--default value: -0.12-->
+    <param name="Z_offset" type="double" value="0"/> <!--default value: -0.12-->
+
+
+    <param name="find_delay" type="double" value="2.0"/> <!--old value: 1.0 s, added new for light detection issue-->
+    <!-- set from 2s to 1s because taking too much time  -->
+    
+  </node>
+
+</launch>

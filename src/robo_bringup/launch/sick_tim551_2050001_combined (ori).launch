@@ -1,0 +1,123 @@
+<?xml version="1.0"?>
+<launch>
+  <!--param name="robot_description" command="$(find xacro)/xacro.py '$(find sick_tim)/urdf/example.urdf.xacro'" />
+  <node name="robot_state_publisher_1" pkg="robot_state_publisher" type="state_publisher" /-->
+
+  <!--remap from="/scan" to="/base_scan_front"/-->
+  <!--param name="frame_id" type="string" value="base_laser_front_link"/-->
+
+  <node name="sick_front" pkg="sick_tim" type="sick_tim551_2050001" respawn="false" output="screen">
+    <!-- default values: -->
+    <!--
+      <param name="min_ang" type="double" value="-2.35619449019" />
+      <param name="max_ang" type="double" value="2.35619449019" />
+      <param name="intensity" type="bool" value="True" />
+      <param name="skip" type="int" value="0" />
+      <param name="frame_id" type="str" value="laser" />
+      <param name="time_offset" type="double" value="-0.001" />
+      <param name="publish_datagram" type="bool" value="False" />
+      <param name="subscribe_datagram" type="bool" value="false" />
+      <param name="device_number" type="int" value="0" />
+      <param name="time_increment" type="double" value="0.000061722" />
+      <param name="range_min" type="double" value="0.05" />
+      <param name="range_max" type="double" value="10.0" />
+    -->
+
+    <!-- Uncomment this to enable TCP instead of USB connection; 'hostname' is the host name or IP address of the laser scanner
+    In cases where a race condition exists and the computer boots up before the TIM is ready, increase 'timelimit.'-->
+         <remap from="/scan" to="/base_scan_front"/> <!-- caleb -->
+
+         <param name="min_ang" type="double" value="-1.5708" /> <!-- -1.5708 1.309 -->
+         <param name="max_ang" type="double" value="1.5708" />
+         <param name="intensity" type="bool" value="True" />
+         <param name="skip" type="int" value="0" />
+         <param name="frame_id" type="str" value="laser" />
+         <param name="time_offset" type="double" value="-0.001" />
+         <param name="publish_datagram" type="bool" value="False" />
+         <param name="subscribe_datagram" type="bool" value="false" />
+         <param name="device_number" type="int" value="0" />
+         <param name="range_min" type="double" value="0.05" />
+         <!--<param name="time_increment" type="double" value="0.000061722" />-->
+         <param name="time_increment" type="double" value="0.000185185" />
+         <param name="angle_increment" type="double" value="0.005760333" />
+         <!--param name="hostname" type="string" value="169.254.155.48" /-->
+         <param name="hostname" type="string" value="10.42.0.48" /> <!-- S/N 1702 0367--> <!--169.254.81.134(new),169.254.67.168 , 169.254.246.107-->
+         <!--param name="hostname" type="string" value="169.254.81.134" /--> <!--new 581 series-->
+         <!--param name="hostname" type="string" value="169.254.67.168" /--> <!-- S/N 1814 1467-->
+         <!--param name="hostname" type="string" value="169.254.155.48" /-->
+         <param name="port" type="string" value="2112" />
+         <param name="timelimit" type="int" value="10" />
+
+
+         <param name="frame_id" type="string" value="base_laser_front_link"/>
+       </node>
+
+<!-- caleb -->
+
+<!-- <node pkg="laser_filters" type="scan_to_scan_filter_chain" output="screen" name="laser_filter_front">
+
+      <remap from="scan" to="/base_scan_frontBftFilter" />
+      <remap from="scan_filtered" to="/base_scan_front" />
+      <rosparam command="load" file="$(find laser_filters)/examples/shadow_filter_example.yaml" />
+</node> -->
+
+
+  <!--remap from="/scan" to="/base_scan_rear"/-->
+  <node name="sick_rear" pkg="sick_tim" type="sick_tim551_2050001" respawn="false" output="screen">
+    <!-- default values: -->
+    <!--
+      <param name="min_ang" type="double" value="-2.35619449019" />
+      <param name="max_ang" type="double" value="2.35619449019" />
+      <param name="intensity" type="bool" value="True" />
+      <param name="skip" type="int" value="0" />
+      <param name="frame_id" type="str" value="laser" />
+      <param name="time_offset" type="double" value="-0.001" />
+      <param name="publish_datagram" type="bool" value="False" />
+      <param name="subscribe_datagram" type="bool" value="false" />
+      <param name="device_number" type="int" value="0" />
+      <param name="time_increment" type="double" value="0.000061722" />
+      <param name="range_min" type="double" value="0.05" />
+      <param name="range_max" type="double" value="10.0" />
+    -->
+
+    <!-- Uncomment this to enable TCP instead of USB connection; 'hostname' is the host name or IP address of the laser scanner
+    In cases where a race condition exists and the computer boots up before the TIM is ready, increase 'timelimit.'-->
+         <remap from="/scan" to="/base_scan_rear"/> <!-- caleb -->
+
+         <param name="min_ang" type="double" value="-1.5708" />
+         <param name="max_ang" type="double" value="1.5708" />
+         <param name="intensity" type="bool" value="True" />
+         <param name="hostname" type="string" value="10.42.0.28" />
+         <param name="skip" type="int" value="0" />
+         <param name="frame_id" type="str" value="laser" />
+         <param name="time_offset" type="double" value="-0.001" />
+         <param name="publish_datagram" type="bool" value="False" />
+         <param name="subscribe_datagram" type="bool" value="false" />
+         <param name="device_number" type="int" value="1" />
+         <param name="range_min" type="double" value="0.05" />
+         <!--param name="hostname" type="string" value="192.168.0.1" /-->
+         <!--param name="hostname" type="string" value="169.254.246.107" /-->
+         <param name="port" type="string" value="2112" />
+         <param name="timelimit" type="int" value="10" />
+         <param name="time_increment" type="double" value="0.000185185" />
+         <!--<param name="time_increment" type="double" value="0.000061722" /> -->
+         <param name="angle_increment" type="double" value="0.005760333" />	<!-- added by kenny 0.005760333/-->
+         <param name="frame_id" type="string" value="base_laser_rear_link"/>
+         </node>
+
+  <!-- caleb -->
+
+  <!-- <node pkg="laser_filters" type="scan_to_scan_filter_chain" output="screen" name="laser_filter_back"> -->
+        <!-- <remap from="/base_scan_rearBftFilter" to="/base_scan_rear" /> -->
+        <!-- <remap from="scan" to="/base_scan_rearBftFilter" />
+        <remap from="scan_filtered" to="/base_scan_rear" />
+        <rosparam command="load" file="$(find laser_filters)/examples/shadow_filter_example.yaml" />
+  </node> -->
+
+
+  <!-- <node pkg="topic_tools" type="relay" name="relay_sick_frontt" args="/base_scan_frontBftFilter /base_scan_front"/> caleb
+  <node pkg="topic_tools" type="relay" name="relay_sick_rearr" args="/base_scan_rearBftFilter /base_scan_rear"/> --> <!-- caleb -->
+  <node pkg="topic_tools" type="relay" name="relay_sick_front" args="/base_scan_front /base_scan_combined"/>
+  <node pkg="topic_tools" type="relay" name="relay_sick_rear" args="/base_scan_rear /base_scan_combined"/>
+
+</launch>

@@ -1,0 +1,11 @@
+
+tasks: 
+  - {id: '00', place: 'WS08', action: 'PICKUP_TABLE', objects: ['M20'], containers: ['']}
+  - {id: '07', place: 'WS06', action: 'PICKUP_TABLE', objects: ['S40_40_B', 'F20_20_G'], containers: ['','']}
+  - {id: '01', place: 'PP01', action: 'PLACE_HOLE', objects: ['F20_20_G'], containers: ['']}   
+  - {id: '02', place: 'SH01', action: 'PLACE_SHELF', objects: ['S40_40_B'], containers: ['']} 
+  - {id: '03', place: 'WS09', action: 'PLACE_TABLE', objects: ['M20'], containers: ['Table']}
+  - {id: '04', place: 'WS09', action: 'PICKUP_TABLE', objects: ['S40_40_G', 'F20_20_B'], containers: ['','']}
+  - {id: '05', place: 'WS08', action: 'PICKUP_TABLE', objects: ['M20_100'], containers: ['']}
+  - {id: '07', place: 'WS06', action: 'PLACE_TABLE', objects: ['M20_100', 'F20_20_B', 'S40_40_G'], containers: ['Table','Table','Table']}
+  - {id: '08', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}

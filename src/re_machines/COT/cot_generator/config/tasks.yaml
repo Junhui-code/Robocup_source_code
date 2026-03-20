@@ -1,0 +1,213 @@
+tasks:
+# ATT2 5 July 2024
+### - {id: '00', place: SH01, action: PICKUP_SHELF, objects: ['Screwdriver'], containers: ['']}
+### - {id: '01', place: WS08, action: PLACE_TABLE, objects: ['Screwdriver'], containers: ['Table']}
+### - {id: '02', place: RT01, action: PICKUP_RTT, objects: ['F20_20_G'], containers: ['']}
+### - {id: '03', place: WS06, action: PICKUP_TABLE, objects: ['Spacer'], containers: ['']}
+### - {id: '04', place: WS03, action: PLACE_TABLE, objects: ['Spacer', 'Bearing2', 'M20'], containers: ['Table', 'Table', 'Table']}
+### - {id: '05', place: WS04, action: PICKUP_TABLE, objects: ['Bearing2', 'M20'], containers: ['', '']}
+### - {id: '06', place: WS03, action: PICKUP_TABLE, objects: ['Motor2'], containers: ['']}
+### - {id: '07', place: WS06, action: PLACE_TABLE, objects: ['Motor2'], containers: ['Red Container']}
+### - {id: '08', place: WS08, action: PICKUP_TABLE, objects: ['Axis2'], containers: ['']}
+### - {id: '09', place: WS04, action: PLACE_TABLE, objects: ['Axis2', 'F20_20_G'], containers: ['Blue Container', 'Table']}
+### - {id: '10', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+
+# Final 21 Jun 2024
+## - {id: '00', place: WS1, action: PICKUP_TABLE, objects: ['M30', 'M20_100'], containers: ['', '']}
+## - {id: '01', place: PP1, action: PLACE_HOLE, objects: ['M30', 'M20_100'], containers: ['', '']}
+## - {id: '02', place: WS6, action: PICKUP_TABLE, objects: ['Bearing2'], containers: ['']}
+## - {id: '03', place: WS14, action: PLACE_TABLE, objects: ['Bearing2'], containers: ['Table']}
+## - {id: '04', place: SH1, action: PICKUP_SHELF, objects: ['Spacer', 'Housing'], containers: ['', '']}
+## - {id: '05', place: WS7, action: PICKUP_TABLE, objects: ['Motor2', 'Axis2'], containers: ['', '']}
+## - {id: '06', place: WS1, action: PLACE_TABLE, objects: ['Motor2','Spacer'], containers: ['Blue Container', 'Blue Container']}
+## - {id: '07', place: SH2, action: PLACE_SHELF, objects: ['Axis2', 'Drill'], containers: ['', '']}
+## - {id: '08', place: WS14, action: PICKUP_TABLE, objects: ['Drill'], containers: ['']}
+## - {id: '09', place: RT1, action: PICKUP_RTT, objects: ['Screwdriver', 'F20_20_G'], containers: ['', '']}
+## - {id: '10', place: WS6, action: PLACE_TABLE, objects: ['Screwdriver', 'F20_20_G', 'Housing'], containers: ['Table', 'Red Container', 'Red Container']}
+## - {id: '11', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+
+## - {id: '00', place: WS6, action: PICKUP_TABLE, objects: ['M30', 'M20_100'], containers: ['', '']}
+## - {id: '02', place: WS5, action: PLACE_TABLE, objects: ['M30', 'M20_100'], containers: ['Red Container','Table']}
+## - {id: '03', place: WS7, action: PICKUP_TABLE, objects: ['Screwdriver'], containers: ['']}
+## # - {id: '09', place: RT1, action: PICKUP_RTT, objects: ['Bearing2', 'F20_20_G'], containers: ['', '']}
+## - {id: '10', place: WS7, action: PLACE_TABLE, objects: ['Screwdriver'], containers: ['Blue Container']}
+## - {id: '11', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+# # testing
+###- {id: '00', place: WS01, action: PICKUP_TABLE, objects: ['M20', 'M20_100','F20_20_B'], containers: ['', '','']}
+###- {id: '01', place: WS02, action: PLACE_TABLE, objects: ['M20', 'M20_100','F20_20_B'], containers: ['Table', 'Table','Table']}
+### - {id: '02', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+
+# # BMT 1 July 2024
+# - {id: '00', place: WS08, action: PICKUP_TABLE, objects: ['F20_20_B'], containers: ['']}
+# - {id: '01', place: WS03, action: PLACE_TABLE, objects: ['F20_20_B'], containers: ['Table']}
+- {id: '00', place: 'WS03', action: 'EXIT', objects: [''], containers: ['']}
+
+
+# # Director Demo
+
+# # Director Demo
+## - {id: '00', place: WS07, action: PICKUP_TABLE, objects: ['M20_100', 'Axis2','M20'], containers: ['', '', '']}
+## # - {id: '01', place: SH01, action: PLACE_SHELF, objects: ['M20_100'], containers: ['']}
+## # - {id: '02', place: WS01, action: PICKUP_TABLE, objects: ['M20'], containers: ['']}
+## - {id: '03', place: PP01, action: PLACE_HOLE, objects: ['M20'], containers: ['']}
+## # - {id: '04', place: WS07, action: PICKUP_TABLE, objects: ['M30', 'S40_40_G','Axis2'], containers: ['', '','']}
+## # - {id: '05', place: WS07, action: PLACE_TABLE, objects: ['M30','Axis2'], containers: ['','']}
+## # - {id: '06', place: PP01, action: PLACE_HOLE, objects: ['S40_40_G'], containers: ['']}
+## # - {id: '07', place: WS04, action: PICKUP_TABLE, objects: ['Bearing2', 'Drill'], containers: ['','']}
+## # - {id: '08', place: WS01, action: PLACE_TABLE, objects: ['Bearing2', 'Drill'], containers: ['Red Container', 'Blue Container']}
+## - {id: '09', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+
+# BTT1 2 July 2024
+## - {id: '00', place: WS01, action: PICKUP_TABLE, objects: ['M20_100', 'M30'], containers: ['', '']}
+## - {id: '01', place: WS10, action: PLACE_TABLE, objects: ['M20_100', 'M30'], containers: ['Table', 'Table']}
+## - {id: '02', place: WS02, action: PICKUP_TABLE, objects: ['M20','F20_20_G'], containers: ['','']}
+## - {id: '03', place: WS10, action: PLACE_TABLE, objects: ['M20','F20_20_G'], containers: ['Table', 'Table']}
+## - {id: '04', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+
+###- {id: '00', place: WS08, action: PICKUP_TABLE, objects: ['M20_100','M30'], containers: ['','']}
+###- {id: '01', place: WS09, action: PLACE_TABLE, objects: ['M20_100','M30'], containers: ['Table','Table']}
+###- {id: '02', place: WS09, action: PICKUP_TABLE, objects: ['M20'], containers: ['']}
+###- {id: '03', place: WS02, action: PLACE_TABLE, objects: ['M20'], containers: ['Table']}
+###- {id: '02', place: WS02, action: PICKUP_TABLE, objects: ['F20_20_B'], containers: ['']}
+###- {id: '03', place: WS08, action: PLACE_TABLE, objects: ['F20_20_B'], containers: ['Table']}
+###- {id: '04', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+
+# BTT2 3 July 2024 
+##- {id: '01', place: SH2, action: PICKUP_SHELF, objects: ['Motor2'], containers: ['']}
+##- {id: '02', place: SH2, action: PLACE_SHELF, objects: ['Motor2'], containers: ['']}
+##- {id: '02', place: WS5, action: PICKUP_TABLE, objects: ['Drill'], containers: ['']}
+##- {id: '02', place: WS11, action: PICKUP_TABLE, objects: ['Spacer', 'Axis2','Housing'], containers: ['','','']}
+##- {id: '03', place: WS11, action: PLACE_TABLE, objects: ['Drill'], containers: ['Table']}
+##- {id: '07', place: WS6, action: PLACE_TABLE, objects: ['Spacer', 'Axis2','Housing'], containers: ['Table','Table','Table']}
+### - {id: '08', place: WS11, action: PLACE_TABLE, objects: ['M20', 'M30', 'S40_40_G'], containers: ['Table', 'Table', 'Table']}
+## - {id: '09', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+
+# ATT1 4 July 2024
+## - {id: '00', place: WS01, action: PICKUP_TABLE, objects: ['Screwdriver', 'Drill'], containers: ['', '']}
+## - {id: '01', place: PP01, action: PLACE_HOLE, objects: ['S40_40_B'], containers: ['']}
+## - {id: '02', place: WS07, action: PICKUP_TABLE, objects: ['M20_100'], containers: ['']}
+## - {id: '03', place: WS07, action: PLACE_TABLE, objects: ['Motor2'], containers: ['Table']}
+## - {id: '04', place: WS04, action: PICKUP_TABLE, objects: ['S40_40_B', 'S40_40_G'], containers: ['','']}
+## - {id: '05', place: WS04, action: PLACE_TABLE, objects: ['M20_100', 'S40_40_G'], containers: ['Table','Table']}
+## - {id: '06', place: WS09, action: PLACE_TABLE, objects: ['Drill'], containers: ['Table']}
+## - {id: '07', place: WS09, action: PICKUP_TABLE, objects: ['Motor2'], containers: ['']}
+## - {id: '08', place: SH01, action: PLACE_SHELF, objects: ['Screwdriver'], containers: ['']}
+## - {id: '09', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+
+# Comp test map
+## - {id: '00', place: WS2, action: PICKUP_TABLE, objects: ['Bearing2','F20_20_G'], containers: ['','']}
+## - {id: '13', place: SH1, action: PLACE_SHELF, objects: ['Bearing2'], containers: ['Table']}
+## - {id: '01', place: Peter, action: PLACE_TABLE, objects: ['Motor2', 'Screwdriver'], containers: ['Blue Container', 'Red Container']}
+## - {id: '02', place: WS3, action: PICKUP_TABLE, objects: ['M20', 'Screwdriver'], containers: ['Table', 'Table']}
+## - {id: '14', place: SH1, action: PICKUP_SHELF, objects: ['Motor2'], containers: ['']}
+## - {id: '17', place: PP1, action: PLACE_HOLE, objects: ['M20','F20_20_G'], containers: ['','']}
+## - {id: '09', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+
+# ATT1 29 May 2025
+## - {id: '01', place: WS02, action: PICKUP_TABLE, objects: ['M20','M20_100'], containers: ['','']}
+## - {id: '02', place: WS09, action: PICKUP_TABLE, objects: ['Spacer'], containers: ['']}
+## - {id: '03', place: SH01, action: PLACE_SHELF, objects: ['Motor','M20','Spacer'], containers: ['Table','Table','Table']}
+## - {id: '03', place: SH01, action: PICKUP_SHELF, objects: ['F20_20_B'], containers: ['']}
+## - {id: '04', place: WS07, action: PICKUP_TABLE, objects: ['S40_40_G','Motor2'], containers: ['','']}
+## - {id: '05', place: PP01, action: PLACE_HOLE, objects: ['S40_40_G','M20_100','F20_20_B'], containers: ['Table','Table','Table']}
+## - {id: '09', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+
+
+# BTT2 4 June 2025
+## - {id: '01', place: WS02, action: PICKUP_TABLE, objects: ['Spacer','M20_100'], containers: ['','']}
+## - {id: '02', place: WS07, action: PICKUP_TABLE, objects: ['S40_40_G','Drill'], containers: ['','']}
+## - {id: '03', place: WS05, action: PICKUP_TABLE, objects: ['M30'], containers: ['']}
+## - {id: '04', place: WS07, action: PLACE_TABLE, objects: ['M30','Spacer'], containers: ['Table','Table']}
+## - {id: '05', place: WS02, action: PLACE_TABLE, objects: ['Drill','S40_40_G'], containers: ['Table','Table']}
+## - {id: '06', place: WS01, action: PLACE_TABLE, objects: ['M20_100'], containers: ['Table']}
+## - {id: '07', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+
+# BTT1 26 June 2025
+## - {id: '01', place: WS08, action: PICKUP_TABLE, objects: ['F20_20_B','M30'], containers: ['','']}
+## - {id: '02', place: WS03, action: PLACE_TABLE, objects: ['M30'], containers: ['Table']}
+## - {id: '03', place: WS03, action: PICKUP_TABLE, objects: ['S40_40_G'], containers: ['']}
+## - {id: '04', place: WS11, action: PICKUP_TABLE, objects: ['M20_100'], containers: ['']}
+## - {id: '05', place: WS11, action: PLACE_TABLE, objects: ['F20_20_B'], containers: ['Table']}
+## - {id: '06', place: WS08, action: PLACE_TABLE, objects: ['M20_100','S40_40_G'], containers: ['Table','Table']}
+## - {id: '07', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+
+# # BMT 8 Aug 2025
+#  - {id: '01', place: WS03, action: PICKUP_TABLE, objects: ['M20','M20_100'],  containers: ['','']}
+#  - {id: '02', place: WS04, action: PLACE_TABLE, objects: ['M20','M20_100'],  containers: ['Table','Table']}
+# #  - {id: '03', place: 'Exit', action: 'EXIT', objects: [''],  containers: ['']}
+# #  - {id: '02', place: WS03, action: PICKUP_COT, objects: ['Cot_1'], containers: ['']}
+#  - {id: '03', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+
+# BTT1 7 Oct 2025
+#  - {id: '01', place: WS04, action: PICKUP_TABLE, objects: ['M20_100','M20'], containers: ['','']}
+#  - {id: '02', place: WS04, action: PLACE_TABLE, objects: ['F20_20_G'], containers: ['Table']}
+#  - {id: '03', place: WS07, action: PICKUP_TABLE, objects: ['F20_20_G'], containers: ['']}
+#  - {id: '04', place: WS03, action: PLACE_TABLE, objects: ['M20_100','M20'], containers: ['Table','Table']}
+#  - {id: '05', place: WS07, action: PLACE_TABLE, objects: ['S40_40_B'], containers: ['Table']}
+#  - {id: '06', place: WS03, action: PICKUP_TABLE, objects: ['S40_40_B'], containers: ['']}
+#  - {id: '07', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+
+#BTT2 13 OCT 2025
+# - {id: '00', place: WS03, action: PICKUP_TABLE, objects: ['M20_100'], containers: ['']}
+# - {id: '01', place: WS09, action: PLACE_TABLE, objects: ['M20_100'], containers: ['Table']}
+# - {id: '02', place: WS10, action: PICKUP_TABLE, objects: ['M20'], containers: ['']}
+# - {id: '03', place: WS03, action: PLACE_TABLE, objects: ['M20', 'S40_40_G'], containers: ['Table', 'Table']}
+# - {id: '04', place: WS09, action: PICKUP_TABLE, objects: ['M30', 'S40_40_G'], containers: ['', '']}
+# - {id: '05', place: WS10, action: PLACE_TABLE, objects: ['M30', 'F20_20_B'], containers: ['Table', 'Table']}
+# - {id: '06', place: WS06, action: PICKUP_TABLE, objects: ['F20_20_B'], containers: ['']}
+# - {id: '07', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+
+# COT Object1 23 OCT 2025
+# - {id: '00', place: WS03, action: PICKUP_TABLE, objects: ['M20_100','Spacer','M20'], containers: ['','','']}
+# - {id: '01', place: WS06, action: PLACE_TABLE, objects: ['M20_100','Spacer','M20'], containers: ['Table','Table','Table']}
+# - {id: '02', place: WS14, action: PICKUP_TABLE, objects: ['M20_100','Spacer','M20'], containers: ['','','']}
+# - {id: '03', place: WS13, action: PLACE_TABLE, objects: ['M20_100','Spacer','M20'], containers: ['Table','Table','Table']}
+# - {id: '04', place: WS13, action: PICKUP_COT, objects: ['Cot_1'], containers: ['']}
+# - {id: '05', place: WS14, action: PLACE_TABLE, objects: ['Cot_1'], containers: ['Table']}
+# - {id: '04', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+
+#COT Object2 04 NOV 2025
+# - {id: '00', place: WS03, action: PICKUP_TABLE, objects: ['M20','Axis2'], containers: ['','']}
+# - {id: '01', place: WS04, action: PLACE_TABLE, objects: ['M20','Axis2'], containers: ['Table','Table']}
+# - {id: '02', place: WS04, action: PICKUP_COT, objects: ['Cot_2'], containers: ['']}
+# - {id: '03', place: WS09, action: PLACE_TABLE, objects: ['Cot_2'], containers: ['Table']}
+# - {id: '04', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+
+#ATT1 17 OCT 2025
+# - {id: '00', place: WS03, action: PICKUP_TABLE, objects: ['M20_100','Screwdriver'], containers: ['','']}
+# - {id: '01', place: PP01, action: PLACE_HOLE, objects: ['M20_100'], containers: ['Table']}
+# - {id: '02', place: SH01, action: PLACE_SHELF, objects: ['S40_40_B'], containers: ['Table']}
+# - {id: '03', place: WS08, action: PICKUP_TABLE, objects: ['F20_20_G','Spacer'], containers: ['','']}
+# - {id: '04', place: WS02, action: PLACE_TABLE, objects: ['F20_20_G','Spacer'], containers: ['Table','Table']}
+# - {id: '05', place: WS02, action: PICKUP_TABLE, objects: ['S40_40_B','Axis2'], containers: ['','']}
+# - {id: '06', place: WS03, action: PLACE_TABLE, objects: ['Axis2'], containers: ['Table']}
+# - {id: '07', place: WS08, action: PLACE_TABLE, objects: ['Screwdriver'], containers: ['Table']}
+# - {id: '08', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+
+# - {id: '00', place: WS03, action: PICKUP_TABLE, objects: ['M20_100'], containers: ['']}
+# - {id: '01', place: PP01, action: PLACE_HOLE, objects: ['M20_100'], containers: ['Table']}
+# # - {id: '02', place: SH01, action: PLACE_SHELF, objects: ['S40_40_B'], containers: ['Table']}
+# # - {id: '03', place: WS08, action: PICKUP_TABLE, objects: ['F20_20_G','Spacer'], containers: ['','']}
+# # - {id: '04', place: WS02, action: PLACE_TABLE, objects: ['F20_20_G','Spacer'], containers: ['Table','Table']}
+# # - {id: '05', place: WS02, action: PICKUP_TABLE, objects: ['S40_40_B','Axis2'], containers: ['','']}
+# # - {id: '06', place: WS03, action: PLACE_TABLE, objects: ['Axis2'], containers: ['Table']}
+# # - {id: '07', place: WS08, action: PLACE_TABLE, objects: ['Screwdriver'], containers: ['Table']}
+# - {id: '02', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+
+
+
+
+#ATT1 12 Aug 2025
+# - {id: '01', place: WS03, action: PICKUP_TABLE, objects: ['Motor2','S40_40_B'], containers: ['','']}
+# - {id: '02', place: WS05, action: PICKUP_TABLE, objects: ['F20_20_G','Drill'], containers: ['','']}
+# - {id: '03', place: SH01, action: PLACE_SHELF, objects: ['Motor','Drill','M30'], containers: ['Table','Table','Table']}
+# - {id: '04', place: SH01, action: PICKUP_SHELF, objects: ['M20_100'], containers: ['']}
+# - {id: '05', place: WS010, action: PICKUP_TABLE, objects: ['M30'], containers: ['']}
+# - {id: '06', place: PP01, action: PLACE_HOLE, objects: ['S40_40_B'], containers: ['Table']}
+# - {id: '07', place: WS06, action: PLACE_TABLE, objects: ['M20_100','F20_20_G'], containers: ['Table','Table']}
+# - {id: '08', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+
+- {id: '06', place: WS03, action: PICKUP_TABLE, objects: ['M20_100','M20'], containers: ['','']}
+- {id: '07', place: WS04, action: PLACE_TABLE, objects: ['M20_100','M20'], containers: ['Table','Table']}
+- {id: '08', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+

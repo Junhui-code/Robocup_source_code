@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="nodelet_manager"   default="aricc_nodelet_manager"/>
+  <arg name="rgb_image"         default="/camera/color/image_raw"/>
+  <arg name="depth_image"       default="/camera/depth/image_rect_raw"/>
+  <arg name="rgb_camera_info"   default="/camera/color/camera_info"/>
+  <arg name="depth_camera_info" default="/camera/depth/camera_info"/>
+
+  <arg name="yolov8_detection"  default="/jetson_cot/output"/>
+
+  <arg name="group_name"        default="re_dl_cot"/>
+  <arg name="pl_1"              default="YOLOv8Rotate"/>
+
+ <group ns="$(arg group_name)">
+
+    <node pkg="nodelet" type="nodelet" name="$(arg nodelet_manager)" args="manager" output="screen"/>
+
+
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_1)ObjectDetection" args="load aricc_2d_vision/RotateObjectDetection $(arg nodelet_manager)">
+      <remap from="~input/image" to="$(arg rgb_image)" />
+      <remap from="~input/image_info" to="$(arg rgb_camera_info)" />
+      <!-- <remap from="~input/dl" to="$(arg yolov8_detection)/$(arg pl_1)" /> -->
+      <remap from="~input/dl" to="/jetson_rotate_yolov8/output/dl_cot" />
+      <rosparam>
+        center_tolerance: 0.03
+        approximate_sync: true
+        print_info: false
+        debug: true
+      </rosparam>
+    </node>
+
+
+  </group>
+
+</launch>

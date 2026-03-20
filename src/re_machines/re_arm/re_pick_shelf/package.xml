@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>re_pick_shelf</name>
+  <version>0.0.0</version>
+  <description>The re_pick_shelf package</description>
+
+  <author email="nurhakimnor2002@gmail.com">Nurhakim Norhazhar</author>
+  <maintainer email="ariccspstk@todo.todo">ariccspstk</maintainer>
+
+  <license>TODO</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <build_depend>actionlib_msgs</build_depend>
+  <build_depend>message_generation</build_depend>
+  <build_depend>aricc_utils</build_depend>
+  <build_depend>aricc_vision_msgs</build_depend>
+  <build_depend>re_arm_utils</build_depend>
+
+  <exec_depend>actionlib_msgs</exec_depend>
+  <exec_depend>message_runtime</exec_depend>
+  <exec_depend>aricc_utils</exec_depend>
+  <exec_depend>aricc_vision_msgs</exec_depend>
+  <exec_depend>re_arm_utils</exec_depend>
+
+  <depend>roscpp</depend>
+    <depend>pick_and_place_control</depend>
+  <depend>gripper_controls</depend>
+
+  <export>
+
+  </export>
+</package>

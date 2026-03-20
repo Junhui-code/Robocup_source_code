@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+
+<launch>
+  <!-- optional: specify map -->
+  <arg name="map" value="map" />
+  <node name="map_server" pkg="map_server" type="map_server" args="$(find base_global_move)/maps/$(arg map).yaml" output="screen" >
+      <rosparam command="load" file="$(find aricc_rcwork_task)/config/location.yaml" />
+  </node>
+</launch>

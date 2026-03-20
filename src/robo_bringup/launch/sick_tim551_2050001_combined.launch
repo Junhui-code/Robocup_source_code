@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<launch>
+
+<!-- FRONT LIDAR -->
+  <node name="sick_front" pkg="sick_tim" type="sick_tim551_2050001" respawn="false" output="screen">
+    <remap from="/scan" to="/base_scan_frontBftFilter"/>
+
+    <param name="max_ang" type="double" value="1.5708" />
+    <param name="min_ang" type="double" value="-1.5708" />
+    <param name="intensity" type="bool" value="True" />
+    <param name="skip" type="int" value="0" />
+    <param name="frame_id" type="str" value="laser" />
+    <param name="time_offset" type="double" value="-0.001" />
+    <param name="publish_datagram" type="bool" value="False" />
+    <param name="subscribe_datagram" type="bool" value="false" />
+    <param name="device_number" type="int" value="0" />
+    <param name="range_min" type="double" value="0.05" />
+    <param name="range_max" type="double" value="2.0" />
+    <param name="time_increment" type="double" value="0.000185185" /> <!-- 0.000185185 -->
+    <!-- <param name="angle_increment" type="double" value="0.005760333" /> -->
+    <param name="hostname" type="string" value="192.168.1.20" /> <!--192.168.1.47 old front lidar-->
+    <param name="port" type="string" value="2112" />
+    <param name="timelimit" type="int" value="10" />
+    <param name="frame_id" type="string" value="base_laser_front_link"/>
+  </node>
+
+  <node pkg="laser_shadow_filter"  type="laser_shadow_filter_node" name="laser_shadow_filter_node_front" output="screen">
+    <param name="enable_debug"  value="true"/>
+    <param name="topic_pub_scan"      value="/base_scan_front"/>
+    <param name="topic_sub_scan"      value="/base_scan_frontBftFilter"/>
+  </node>
+
+  <!-- REAR LIDAR -->
+  <node name="sick_rear" pkg="sick_tim" type="sick_tim551_2050001" respawn="false" output="screen">
+    <remap from="/scan" to="/base_scan_rearBftFilter"/>
+
+    <param name="min_ang" type="double" value="-1.5708" />
+    <param name="max_ang" type="double" value="1.5708" />
+    <param name="intensity" type="bool" value="True" />
+    <param name="hostname" type="string" value="192.168.1.47" /> <!--<192.168.1.20> old rear lidar-->
+    <param name="skip" type="int" value="0" />
+    <param name="frame_id" type="str" value="laser" />
+    <param name="time_offset" type="double" value="-0.001" />
+    <param name="publish_datagram" type="bool" value="False" />
+    <param name="subscribe_datagram" type="bool" value="false" />
+    <param name="device_number" type="int" value="1" />
+    <param name="range_min" type="double" value="0.05" />
+    <param name="range_max" type="double" value="2.0" />
+    <param name="port" type="string" value="2112" />
+    <param name="timelimit" type="int" value="10" />
+    <param name="time_increment" type="double" value="0.000185185" />
+    <param name="angle_increment" type="double" value="0.005760333" />
+    <param name="frame_id" type="string" value="base_laser_rear_link"/>
+  </node>
+
+  <node pkg="laser_shadow_filter"  type="laser_shadow_filter_node" name="laser_shadow_filter_node_rear" output="screen">
+    <param name="enable_debug"  value="true"/>
+    <param name="topic_pub_scan"      value="/base_scan_rear"/>
+    <param name="topic_sub_scan"      value="/base_scan_rearBftFilter"/>
+  </node>
+
+  <!-- SIDE LIDAR -->
+  <!-- <node name="sick_side" pkg="sick_tim" type="sick_tim551_2050001" respawn="false" output="screen">
+    <remap from="/scan" to="/base_scan_sideBftFilter"/>
+
+    <param name="min_ang" type="double" value="-1.8326" />
+    <param name="max_ang" type="double" value="1.8326" />
+    <param name="intensity" type="bool" value="True" />
+    <param name="hostname" type="string" value="10.42.0.68" />
+    <param name="skip" type="int" value="0" />
+    <param name="frame_id" type="str" value="laser" />
+    <param name="time_offset" type="double" value="-0.001" />
+    <param name="publish_datagram" type="bool" value="False" />
+    <param name="subscribe_datagram" type="bool" value="false" />
+    <param name="device_number" type="int" value="1" />
+    <param name="range_min" type="double" value="0.35" />
+    <param name="range_max" type="double" value="4.0" />
+    <param name="port" type="string" value="2112" />
+    <param name="timelimit" type="int" value="10" />
+    <param name="time_increment" type="double" value="0.000185185" />
+    <param name="angle_increment" type="double" value="0.005760333" />
+    <param name="frame_id" type="string" value="base_laser_side_link"/>
+  </node> -->
+<!--
+  <node pkg="laser_shadow_filter"  type="laser_shadow_filter_node" name="laser_shadow_filter_node_side" output="screen">
+    <param name="enable_debug"  value="true"/>
+    <param name="topic_pub_scan"      value="/base_scan_side"/>
+    <param name="topic_sub_scan"      value="/base_scan_sideBftFilter"/>
+  </node> -->
+
+  <node pkg="topic_tools" type="relay" name="relay_sick_front" args="/base_scan_front /base_scan_combined"/>
+  <node pkg="topic_tools" type="relay" name="relay_sick_rear" args="/base_scan_rear /base_scan_combined"/>
+  <!-- <node pkg="topic_tools" type="relay" name="relay_sick_side" args="/base_scan_side /base_scan_combined"/> -->
+
+</launch>

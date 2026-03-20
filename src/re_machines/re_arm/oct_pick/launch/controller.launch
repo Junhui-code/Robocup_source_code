@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<launch>
+
+  <node pkg="oct_pick" type="oct_pick_controller" name="oct_pick_controller" output="screen">
+    <param name="table_height" type="double" value="0.1"/>
+    <param name="tray_1" type="string" value="empty"/>
+    <param name="tray_2" type="string" value="empty"/>
+    <param name="tray_3" type="string" value="empty"/>
+    <param name="item_1" type="string" value="Drill"/>
+    <param name="item_2" type="string" value="Bearing2"/>
+    <param name="item_3" type="string" value="Axis2"/>
+
+
+
+</node>
+
+  <node pkg="rqt_gui" type="rqt_gui" name="rqt_gui"/>
+
+</launch>

@@ -1,0 +1,9 @@
+#goal 
+float64 timeout  #in second
+float64 distance #in meter
+string action    #align angle or centre
+string workstation #station to align centre
+---
+#result
+---
+#feedback

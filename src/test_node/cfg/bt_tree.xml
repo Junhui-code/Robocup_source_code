@@ -1,0 +1,24 @@
+<root main_tree_to_execute="MainTree">
+    <BehaviorTree ID="MainTree">
+        <Sequence name="MainSequence">
+        <Fallback>
+            <Repeat num_cycles="10">
+                <Sequence>
+                    <Tasks name="Tasks" tasks="{tasks}" />
+                    <ObjectDetection name="ObjectDetection" object="{tasks}" object_pose="{move_target}" />
+                    <OpenGripper name="open_gripper" />
+                    <PickObject name="PickObject" PickObject="{move_target}" />
+                    <CloseGripper name="close_gripper" />
+                    <UpdateTray name="UpdateTray" Tray1="{tray}" Tray2="{tray}" Tray3="{tray}" />
+                </Sequence>
+            </Repeat>
+                    <Sequence>
+                    <PlaceObject name="PlaceObject" Place1="{tray}" Place2="{tray}" Place3="{tray}" />
+                    <OpenGripper name="open_gripper" />
+                    </Sequence>
+         </Fallback>
+        </Sequence>
+    </BehaviorTree>
+</root>
+
+

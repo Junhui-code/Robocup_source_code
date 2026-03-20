@@ -1,0 +1,79 @@
+recovery_behaviors:
+#  - name: 'try'
+#    type: 'force_field_recovery/ForceFieldRecovery'
+#    type: 'clear_costmap_recovery/ClearCostmapRecovery'
+  - name: 'conservative_reset'
+    type: 'clear_costmap_recovery/ClearCostmapRecovery'
+  # - name: 'rotate_recovery'
+  #   type: 'rotate_recovery/RotateRecovery'
+#  - name: 'aricc_move_slow_and_clear'
+#    type: 'move_slow_and_clear/MoveSlowAndClear'
+  - name: 'aggressive_reset'
+    type: 'clear_costmap_recovery/ClearCostmapRecovery'
+#  - name: 'stepback_and_steerturn_recovery'  #not working
+#    type: 'stepback_and_steerturn_recovery/StepBackAndSteerTurnRecovery'
+  # - name: 'reverse_recovery'
+  #   type: 'reverse_recovery/ReverseRecovery'   commented reverse error check back later
+
+# TODO:create custom recovery behavior
+
+#super_conservative_reset:
+#  reset_distance: 5.0
+
+#try:
+#  reset_distance: 0.2 #The length of the side of a square centered on the robot pose, outside which obstacles will be removed from the costmaps when they are reverted to the static map.
+#  layer_names: ["obstacle_layer"]
+
+
+conservative_reset: #clear global and local cost map in a 2m radius
+  reset_distance: 1.0    #original 1.0
+  layer_names: ["obstacle_layer"]
+
+# rotate_recovery: # rotate to relocalise
+#   sim_granularity: 0.017
+#   frequency: 2
+#   acc_lim_theta: 0.1 #0.8
+#   max_rot_vel: 0.05 #0.7 0.25
+#   min_rot_vel: -0.05 #0.7 -0.25
+#   yaw_goal_tolerance: 0.05 #0.3
+
+#aricc_move_slow_and_clear: # strafe left and right to move away from wall (but doesnt work)
+#  clearing_distance: 1.5 #0.5
+#  limited_trans_speed: 0.25
+#  limited_rot_speed: 0.25
+#  limited_distance: 0.3
+#  planner_namespace: DWAPlannerROS
+
+#stepback_and_steerturn_recovery:
+#  duration: 1.0
+#  linear_speed_limit: 0.3
+#  angular_speed_limit: 1.0
+#  angular_acceleration_limit: 3.2
+#  controller_frequency: 20.0
+#  simulation_frequency: 5.0
+#  simulation_inc: 0.2 #1/simulation_frequency
+
+ # only_single_steering: false
+ # trial_times: 5
+ # obstacle_check_frequency: 5.0
+ # sim_angle_resolution: 0.1
+
+  # back
+ # linear_vel_back: -0.3
+ # step_back_length: 0.5
+ # step_back_timeout: 2.0
+
+  #-- steer
+#  linear_vel_steer: 0.3
+#  turn_angle: 2.0
+#  steering_timeout: 15.0
+
+  #-- forward
+#  linear_vel_forward: 0.3
+#  step_forward_length: 0.5
+#  step_forward_timeout: 15.0
+
+
+aggressive_reset: # clears cost map in a 6m radius
+  reset_distance: 0.3   #original 0.3 6.0
+  layer_names: ["obstacle_layer"]

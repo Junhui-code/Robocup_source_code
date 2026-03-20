@@ -1,0 +1,50 @@
+map_type: costmap
+
+inflation_layer:
+  enabled:              true
+  cost_scaling_factor: 2.58  #21.28 -iian  #34.58 #26.34 good values too # exponential rate at which the obstacle cost drops off
+  inflation_radius: 1.75  #1.75 #0.45 - iian #0.35 #0.40 good values too # max. distance from an obstacle at which costs are incurred for planning paths.
+  inflate_unknown: false #true
+
+static_layer:
+  enabled: true
+
+#obstacles
+obstacle_layer:
+  obstacle_range: 4.0
+  raytrace_range: 7.0
+  observation_sources: base_scan_front base_scan_rear aricc_barrier_front_detection aricc_barrier_rear_detection
+
+  base_scan_front: {sensor_frame: base_laser_front_link,
+            data_type: LaserScan,
+            topic: /base_scan_front,
+            expected_update_rate: 0.1, #Actual expected update rate is 0.08 but it is 0.1 is for tolerance.
+            observation_persistence: 3.0, #How long to keep the sensor reading in seconds on rviz. Like it "detect" the wall there for 10secs even thou it moved away.
+            marking: true,
+            clearing: true,
+            min_obstacle_height: -0.1,             #original is -0.10
+            max_obstacle_height: 2.0}           #original 2.0
+
+  base_scan_rear: {sensor_frame: base_laser_rear_link,
+            data_type: LaserScan,
+            topic: /base_scan_rear,
+            expected_update_rate: 0.1, #Actual expected update rate is 0.08 but it is 0.1 is for tolerance.
+            observation_persistence: 3.0,
+            marking: true,
+            clearing: true,
+            min_obstacle_height: -0.1,
+            max_obstacle_height: 2.0}
+
+  aricc_barrier_front_detection: {sensor_frame: front_barrier_link,
+            data_type: PointCloud,
+            topic: /aricc_barrier_front_detection/PublishPointCloud/output,
+            observation_persistence: 10.0, #How long to keep the sensor reading in seconds on rviz. Like it "detect" the wall there for 10secs even thou it moved away.
+            marking: true,
+            clearing: true} #Allow sensor to clear costmap if nothing is above costmap
+
+  aricc_barrier_rear_detection: {sensor_frame: rear_barrier_link,
+            data_type: PointCloud,
+            topic: /aricc_barrier_rear_detection/PublishPointCloud/output,
+            observation_persistence: 10.0, #How long to keep the sensor reading in seconds on rviz. Like it "detect" the wall there for 10secs even thou it moved away.
+            marking: true,
+            clearing: true} #Allow sensor to clear costmap if nothing is above costmap

@@ -1,0 +1,8 @@
+tasks:
+  - {id: '00', place: 'WS11', action: 'PICKUP_TABLE', objects: ['M20', 'M20_100', 'Spacer'], containers: ['', '', '']}
+  - {id: '01', place: 'WS11', action: 'PLACE_TABLE', objects: ['M20', 'M20_100', 'Spacer'], containers: ['Table', 'Table', 'Table']}
+  - {id: '02', place: 'WS11', action: 'PICKUP_COT', objects: ['Cot_1'], containers: ['']}
+  - {id: '03', place: 'WS11', action: 'PLACE_TABLE', objects: ['Cot_1'], containers: ['Table']}
+  - {id: '04', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+
+  

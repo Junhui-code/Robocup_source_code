@@ -1,0 +1,71 @@
+map_type: costmap 
+ 
+inflation_layer:
+  enabled: true
+  cost_scaling_factor: 5 #default: 21, 42, 80, 10 # 2.58 #80  #21.28 -iian  #34.58 #26.34 good values too # exponential rate at which the obstacle cost drops off
+  inflation_radius: 0.2 #default: 4, 0.5, 4, 0.2 # 1.75 #4  #1.75 #0.45 - iian #0.35 #0.40 good values too # max. distance from an obstacle at which costs are incurred for planning paths.
+  inflate_unknown: false #true
+
+static_layer:
+  enabled: true
+
+#obstacles
+obstacle_layer:
+  obstacle_range: 4.0
+  raytrace_range: 7.0
+  observation_sources: base_scan_front base_scan_rear base_scan_side aricc_barrier_front_detection aricc_barrier_rear_detection
+
+  base_scan_front: {sensor_frame: base_laser_front_link,
+            data_type: LaserScan,
+            topic: /base_scan_front,
+            expected_update_rate: 0.1, #Actual expected update rate is 0.08 but it is 0.1 is for tolerance.
+            observation_persistence: 0.5, #How long to keep the sensor reading in seconds on rviz. Like it "detect" the wall there for 10secs even thou it moved away.
+            # observation_persistence: 1.5, #How long to keep the sensor reading in seconds on rviz. Like it "detect" the wall there for 10secs even thou it moved away.
+            marking: true,
+            clearing: true,
+            min_obstacle_height: -0.1,             #original is -0.10
+            max_obstacle_height: 2.0}           #original 2.0
+
+  base_scan_rear: {sensor_frame: base_laser_rear_link,
+            data_type: LaserScan,
+            topic: /base_scan_rear,
+            expected_update_rate: 0.1, #Actual expected update rate is 0.08 but it is 0.1 is for tolerance.
+            observation_persistence: 0.5,
+            # observation_persistence: 1.5, #How long to keep the sensor reading in seconds on rviz. Like it "detect" the wall there for 10secs even thou it moved away.
+            marking: true,
+            clearing: true,
+            min_obstacle_height: -0.1,
+            max_obstacle_height: 2.0}
+
+  # base_scan_side: {sensor_frame: base_laser_side_link,
+  #           data_type: LaserScan,
+  #           topic: /base_scan_side,
+  #           expected_update_rate: 0.1, #Actual expected update rate is 0.08 but it is 0.1 is for tolerance.
+  #           observation_persistence: 0.5,
+  #           # observation_persistence: 1.5, #How long to keep the sensor reading in seconds on rviz. Like it "detect" the wall there for 10secs even thou it moved away.
+  #           marking: true,
+  #           clearing: true,
+  #           min_obstacle_height: -0.1,
+  #           max_obstacle_height: 2.0}
+
+#barrier tape
+barrier_tape_layer:
+  obstacle_range: 4.0
+  raytrace_range: 7.0
+  observation_sources: aricc_barrier_front_detection
+
+  aricc_barrier_front_detection: {sensor_frame: front_barrier_link,
+            data_type: PointCloud,
+            topic: /re_front_barrier_detection/PublishPointCloud/output,
+            observation_persistence: 5.0, #How long to keep the sensor reading in seconds on rviz. Like it "detect" the wall there for 10secs even thou it moved away.
+            marking: true,
+            clearing: true,
+            min_obstacle_height: -1.0} #Allow sensor to clear costmap if nothing is above costmap
+
+  # aricc_barrier_rear_detection: {sensor_frame: rear_barrier_link,
+  #           data_type: PointCloud,
+  #           topic: /re_rear_barrier_detection/PublishPointCloud/output,
+  #           observation_persistence: 5.0, #How long to keep the sensor reading in seconds on rviz. Like it "detect" the wall there for 10secs even thou it moved away.
+  #           marking: true,
+  #           clearing: true,
+  #           min_obstacle_height: -1.0} #Allow sensor to clear costmap if nothing is above costmap

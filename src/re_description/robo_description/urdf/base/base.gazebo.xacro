@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<robot xmlns:sensor="http://playerstage.sourceforge.net/gazebo/xmlschema/#sensor"
+       xmlns:controller="http://playerstage.sourceforge.net/gazebo/xmlschema/#controller"
+       xmlns:interface="http://playerstage.sourceforge.net/gazebo/xmlschema/#interface"
+       xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <gazebo reference="base">
+      <material> Gazebo/Black </material>
+    </gazebo>
+
+    <!-- front left wheel -->
+    <gazebo reference="wheel_link_fl">
+      <mu1>0.1</mu1>
+      <mu2>0.03</mu2>
+      <kp>10000000.0</kp>
+      <kd>1.0</kd>
+      <minDepth>0.001</minDepth>
+      <maxVel>1.15</maxVel>
+      <fdir1>1 0 0</fdir1>
+      <material>Gazebo/Grey</material>
+    </gazebo>
+
+    <!-- front right wheel -->
+    <gazebo reference="wheel_link_fr">
+      <mu1>0.1</mu1>
+      <mu2>0.03</mu2>
+      <kp>10000000.0</kp>
+      <kd>1.0</kd>
+      <minDepth>0.001</minDepth>
+      <maxVel>1.15</maxVel>
+      <fdir1>1 0 0</fdir1>
+      <material>Gazebo/Grey</material>
+    </gazebo>
+
+    <!-- back left wheel -->
+    <gazebo reference="wheel_link_bl">
+      <mu1>0.1</mu1>
+      <mu2>0.03</mu2>
+      <kp>10000000.0</kp>
+      <kd>1.0</kd>
+      <minDepth>0.001</minDepth>
+      <maxVel>1.15</maxVel>
+      <fdir1>1 0 0</fdir1>
+      <material>Gazebo/Grey</material>
+    </gazebo>
+
+    <!-- back right wheel -->
+    <gazebo reference="wheel_link_br">
+      <mu1>0.1</mu1>
+      <mu2>0.03</mu2>
+      <kp>10000000.0</kp>
+      <kd>1.0</kd>
+      <minDepth>0.001</minDepth>
+      <maxVel>1.15</maxVel>
+      <fdir1>1 0 0</fdir1>
+      <material>Gazebo/Grey</material>
+    </gazebo>
+
+    <!-- <gazebo>
+      <plugin name="gazebo_ros_mecanum_drive" filename="libgazebo_ros_mecanum_drive.so">
+        <commandTopic>cmd_vel</commandTopic>
+        <odometryTopic>odom</odometryTopic>
+        <odometryFrame>odom</odometryFrame>
+        <robotBaseFrame>base_link</robotBaseFrame>
+        <LeftRear>wheel_joint_bl</LeftRear>
+        <LeftFront>wheel_joint_fl</LeftFront>
+        <RightFront>wheel_joint_fr</RightFront>
+        <RightRear>wheel_joint_br</RightRear>
+        <odometryRate>100</odometryRate>
+        <publishWheelTF>true</publishWheelTF>
+        <publishWheelJointState>true</publishWheelJointState>
+        <WheelTorque>1</WheelTorque>
+        <WheelSeparationW>0.355</WheelSeparationW>
+        <WheelSeparationL>0.39</WheelSeparationL>
+        <wheelAccel>1.15</wheelAccel>
+        <wheelDiameter>0.101859</wheelDiameter>
+        <publishOdom>false</publishOdom>
+        <isRollerModel>true</isRollerModel>
+      </plugin>
+    </gazebo> -->
+
+    <gazebo>
+      <plugin name="omni_controller" filename="libgazebo_ros_planar_move.so">
+        <commandTopic>cmd_vel</commandTopic>
+        <odometryTopic>odom</odometryTopic>
+        <odometryFrame>odom</odometryFrame>
+        <odometryRate>100.0</odometryRate>
+        <robotBaseFrame>base_link</robotBaseFrame>
+      </plugin>
+    </gazebo>
+</robot>

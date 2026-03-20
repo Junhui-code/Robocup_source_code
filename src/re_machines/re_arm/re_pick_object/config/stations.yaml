@@ -1,0 +1,47 @@
+workstations:
+
+# Table Workstation Depth Adjust Parameter: offset_z (Increase to go higher, Decrease to go lower)
+- {table_height: '0.00', offset_x: '0.00', offset_y: '0.01', offset_z: '0.078', move_z: '0.00', object_detect_z: '0.503'} #france original ws z value: 0.075
+# - {table_height: '0.00', offset_x: '-0.005', offset_y: '0.00', offset_z: '0.078', move_z: '0.00', object_detect_z: '0.503'} #france original ws z value: 0.075
+# - {table_height: '0.00', offset_x: '0', offset_y: '0.01', offset_z: '0.078', move_z: '0.02', object_detect_z: '0.503'} #france original ws z value: 0.075
+
+- {table_height: '0.05', offset_x: '-0.015 ', offset_y: '-0.00', offset_z: '0.078', move_z: '0.05', object_detect_z: '0.453'}
+# - {table_height: '0.05', offset_x: '-0.005', offset_y: '0', offset_z: '0.078', move_z: '0.05', object_detect_z: '0.453'}
+
+# - {table_height: '0.05', offset_x: '-0.06', offset_y: '0', offset_z: '0.078', move_z: '0.03', object_detect_z: '0.453'}
+
+# - {table_height: '0.05', offset_x: '0', offset_y: '0.01', offset_z: '0.078', move_z: '0.03', object_detect_z: '0.453'}
+# - {table_height: '0.099', offset_x: '0.325', offset_y: '0.035', offset_z: '0.112', move_z: '0.205', object_detect_z: '0.403'} # special 10cm table height
+
+- {table_height: '0.10', offset_x: '-0.015', offset_y: '0.000', offset_z: '0.080', move_z: '0.10', object_detect_z: '0.510'} # very old values all offset_y: 0.035,offset_z: 0.078
+
+- {table_height: '0.15', offset_x: '-0.015', offset_y: '-0.00', offset_z: '0.078', move_z: '0.15', object_detect_z: '0.353'}
+# - {table_height: '0.15', offset_x: '-0.005', offset_y: '0.00', offset_z: '0.078', move_z: '0.15', object_detect_z: '0.353'}
+# - {table_height: '0.15', offset_x: '0.0132', offset_y: '0.01', offset_z: '0.078', move_z: '0.13', object_detect_z: '0.353'}
+
+# - {table_height: '0.10', offset_x: '0.325', offset_y: '0.035', offset_z: '0.112', move_z: '0.205', object_detect_z: '0.403'}
+
+
+precision_stations:
+- {table_height: '0.10', offset_x: '-0.01', offset_y: 0', offset_z: '0.112', move_z: '0.10', object_detect_z: '0.408'} #offset_x: '0.355', move_z decrease value to go more down
+# - {table_height: '0.10', offset_x: '-0.010', offset_y: 0', offset_z: '0.112', move_z: '0.085', object_detect_z: '0.408'} #offset_x: '0.355', move_z decrease value to go more down
+
+rotating_stations:
+# - {table_height: '0.10', offset_x: '0.325', offset_y: '0.032', offset_z: '0.112', move_z: '0.210', object_detect_z: '0.403'}
+# - {table_height: '0.10', offset_x: '-0.03', offset_y: '-0.00', offset_z: '0.080', move_z: '0.11', object_detect_z: '0.510'} # very old values all offset_y: 0.035,offset_z: 0.078
+- {table_height: '0.10', offset_x: '0.02', offset_y: '0.00', offset_z: '0.080', move_z: '0.12', object_detect_z: '0.510'} # very old values all offset_y: 0.035,offset_z: 0.078
+
+
+
+shelf_stations:
+# new default values: offset_x: '0.255', move_z: '0.155'
+- {table_height: '0.10', offset_x: '-0.04', offset_y: '-0.01', offset_z: '0.0', move_z: '0.08', object_detect_z: '0.4447'} # old values of offset_x: '0.245', offset_y: 0.028, move_z: '0.165'
+
+# - {table_height: '0.10', offset_x: '0.220', offset_y: '0.035', offset_z: '0.111', move_z: '0.190', object_detect_z: '0.4447'}
+
+# offset_x = IK Position x of arm at Object Detection [0.30m by default] + Camera lens offset x from centre [0.025m by default]
+# offset_x (shelf_stations): Pregrasp position x
+# offset_y = Camera lens offset y from centre [0.035m by default]
+# offset_z = ((length of gripper [0.20m] - (arm & floor offset [0.095m]))
+# move_z = IK Position z of arm to reach object (to move down)
+# object_detect_z = Depth between camera and table

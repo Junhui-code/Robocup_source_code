@@ -1,0 +1,11 @@
+<launch>
+
+  <include file="$(find aricc_2d_vision)/launch/aricc_dl.launch" />
+
+  <include file="$(find aricc_2d_vision)/launch/aricc_2d.launch" />
+
+  <include file="$(find aricc_2d_vision)/launch/aricc_hole.launch" />
+
+  <include file="$(find re_empty_space_detection)/launch/empty_space_detector.launch" />
+
+</launch>

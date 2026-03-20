@@ -1,0 +1,4 @@
+reset_distance: 0.01
+layer_names:
+  - "barrier_tape_layer"
+  - "obstacle_layer"

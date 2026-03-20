@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+
+    <!-- Camera topic and weights, config and classes files -->
+    <arg name="image_topic_table"	        default="/aricc_2d_detection/Medium/output/dl"/> <!-- /aricc_2d_detection/Medium/output/dl -->
+    <arg name="weights_path_1"	            default="$(find re_rotate_yolov5)/weights/rotate_best266.pt"/>
+    <arg name="weights_path_2"	            default="$(find re_rotate_yolov5)/weights/rotate_best266.pt"/>
+
+    <!-- Published topics -->
+    <arg name="publish_image"	            default="true"/>
+    <arg name="detections_image_topic"      default="jetson_rotate_yolov5/image"/>
+
+    <!-- Detection confidence -->
+    <arg name="confidence"                  default="0.45"/>
+
+    <arg name="pl_1"			    default="dlRotate"/>
+    <arg name="pl_2"			    default="NewObjectRotate"/>
+
+    <node name="rotate_yolov5_detect_$(arg pl_1)" pkg="re_rotate_yolov5" type="detect.py" output="screen" respawn="false">
+        <param name="image_topic"               value="$(arg image_topic_table)"/>
+        <param name="frame_id"                  value="camera"/>
+        <param name="weights_path"              value="$(arg weights_path_1)"/>
+        <param name="publish_image"             value="$(arg publish_image)/$(arg pl_1)"/>
+        <param name="detections_image_topic"    value="$(arg detections_image_topic)/$(arg pl_1)"/>
+        <param name="confidence"                value="$(arg confidence)"/>
+	      <param name="splackie_topic"		value="/jetson_rotate_yolov5/output/$(arg pl_1)"/>
+    </node>
+
+    <node name="rotate_yolov5_detect_$(arg pl_2)" pkg="re_rotate_yolov5" type="detect.py" output="screen" respawn="false">
+        <param name="image_topic"               value="$(arg image_topic_table)"/>
+        <param name="frame_id"                  value="camera"/>
+        <param name="weights_path"              value="$(arg weights_path_2)"/>
+        <param name="publish_image"             value="$(arg publish_image)/$(arg pl_2)"/>
+        <param name="detections_image_topic"    value="$(arg detections_image_topic)/$(arg pl_2)"/>
+        <param name="confidence"                value="$(arg confidence)"/>
+	      <param name="splackie_topic"		value="/jetson_rotate_yolov5/output/$(arg pl_2)"/>
+    </node>
+
+
+</launch>

@@ -1,0 +1,2201 @@
+objects0:
+
+  - { name: 'M20_100',
+      width: '0.036',
+      height: '0.119',
+      color_h: '67.092',
+      color_s: '30.079',
+      color_v: '72.730',
+      density: '0',
+      height_tol: '0.01',
+      width_tol: '0.005',
+      density_tol: '25.0'}
+
+# Under LED
+  - { name: 'F20_20_B',
+      width: '0.02',
+      height: '0.1',
+      color_h: '77.646',
+      color_s: '60.730',
+      color_v: '60.192',
+      density: '2',
+      height_tol: '0.015',
+      width_tol: '0.015',
+      density_tol: '35'}
+
+# Under LED
+  - { name: 'R20',
+      width: '0.033',
+      height: '0.050',
+      color_h: '58.355',
+      color_s: '30.340',
+      color_v: '50.997',
+      density: '2',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'F20_20_G',
+      width: '0.020',
+      height: '0.100',
+      color_h: '78.805',
+      color_s: '24.806',
+      color_v: '150.016',
+      density: '1',
+      height_tol: '0.015',
+      width_tol: '0.015',
+      density_tol: '55'}
+
+# Under LED
+  - { name: 'Axis',
+      width: '0.027',
+      height: '0.099',
+      color_h: '64.858',
+      color_s: '20.366',
+      color_v: '125.688',
+      density: '0',
+      height_tol: '0.005',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'S40_40_B',
+      width: '0.06',
+      height: '0.120',
+      color_h: '73.358',
+      color_s: '35.157',
+      color_v: '50.302',
+      density: '2',
+      height_tol: '0.03',
+      width_tol: '0.01',
+      density_tol: '20'}
+
+# Under LED
+  - { name: 'Motor',
+      width: '0.047',
+      height: '0.095',
+      color_h: '47.030',
+      color_s: '25.267',
+      color_v: '50.952',
+      density: '0',
+      height_tol: '0.008',
+      width_tol: '0.005',
+      density_tol: '40'}
+
+# Under LED
+  - { name: 'S40_40_G',
+      width: '0.060',
+      height: '0.120',
+      color_h: '70.617',
+      color_s: '20.935',
+      color_v: '150.172',
+      density: '1',
+      height_tol: '0.03',
+      width_tol: '0.02',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'M20',
+      width: '0.030',
+      height: '0.035',
+      color_h: '81.782',
+      color_s: '30.185',
+      color_v: '75.242',
+      density: '2',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '20'}
+
+# Under LED
+  - { name: 'Bearing',
+      width: '0.033',
+      height: '0.035',
+      color_h: '52.919',
+      color_s: '60.128',
+      color_v: '100.395',
+      density: '0',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'Distance_Tube',
+      width: '0.032',
+      height: '0.033',
+      color_h: '72.462',
+      color_s: '15.694',
+      color_v: '165.456',
+      density: '0',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '50'}
+
+
+# Under LED
+  - { name: 'M30',
+      width: '0.050',
+      height: '0.062',
+      color_h: '65.085',
+      color_s: '30.423',
+      color_v: '70.277',
+      density: '2',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '45'}
+
+# Under LED (Small hole)
+  - { name: 'Bearing_Box',
+      width: '0.055',
+      height: '0.056',
+      color_h: '48.950',
+      color_s: '20.322',
+      color_v: '155.606',
+      density: '1',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '35'}
+
+  - { name: 'M20_100',
+      width: '0.036',
+      height: '0.119',
+      color_h: '67.092',
+      color_s: '30.079',
+      color_v: '72.730',
+      density: '0',
+      height_tol: '0.01',
+      width_tol: '0.005',
+      density_tol: '25.0'}
+
+# Under LED
+  - { name: 'F20_20_B',
+      width: '0.02',
+      height: '0.1',
+      color_h: '77.646',
+      color_s: '60.730',
+      color_v: '60.192',
+      density: '2',
+      height_tol: '0.015',
+      width_tol: '0.015',
+      density_tol: '35'}
+
+
+# Under LED
+  - { name: 'R20',
+      width: '0.033',
+      height: '0.050',
+      color_h: '58.355',
+      color_s: '30.340',
+      color_v: '50.997',
+      density: '2',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'F20_20_G',
+      width: '0.028',
+      height: '0.098',
+      color_h: '78.805',
+      color_s: '24.806',
+      color_v: '150.016',
+      density: '1',
+      height_tol: '0.015',
+      width_tol: '0.015',
+      density_tol: '55'}
+
+# Under LED
+  - { name: 'Axis',
+      width: '0.027',
+      height: '0.099',
+      color_h: '64.858',
+      color_s: '20.366',
+      color_v: '125.688',
+      density: '0',
+      height_tol: '0.005',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'S40_40_B',
+      width: '0.06',
+      height: '0.120',
+      color_h: '73.358',
+      color_s: '35.157',
+      color_v: '50.302',
+      density: '2',
+      height_tol: '0.03',
+      width_tol: '0.01',
+      density_tol: '20'}
+
+# Under LED
+  - { name: 'Motor',
+      width: '0.047',
+      height: '0.095',
+      color_h: '47.030',
+      color_s: '25.267',
+      color_v: '50.952',
+      density: '0',
+      height_tol: '0.008',
+      width_tol: '0.005',
+      density_tol: '40'}
+
+# Under LED
+  - { name: 'S40_40_G',
+      width: '0.06',
+      height: '0.120',
+      color_h: '70.617',
+      color_s: '20.935',
+      color_v: '150.172',
+      density: '1',
+      height_tol: '0.03',
+      width_tol: '0.01',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'M20',
+      width: '0.030',
+      height: '0.035',
+      color_h: '81.782',
+      color_s: '30.185',
+      color_v: '75.242',
+      density: '2',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '20'}
+
+# Under LED
+  - { name: 'Bearing',
+      width: '0.033',
+      height: '0.035',
+      color_h: '52.919',
+      color_s: '60.128',
+      color_v: '100.395',
+      density: '0',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'Distance_Tube',
+      width: '0.032',
+      height: '0.033',
+      color_h: '72.462',
+      color_s: '15.694',
+      color_v: '165.456',
+      density: '0',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '50'}
+
+# Under LED
+  - { name: 'M30',
+      width: '0.050',
+      height: '0.062',
+      color_h: '65.085',
+      color_s: '30.423',
+      color_v: '70.277',
+      density: '2',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '45'}
+
+# Under LED (Small hole)
+  - { name: 'Bearing_Box',
+      width: '0.055',
+      height: '0.066',
+      color_h: '48.950',
+      color_s: '20.322',
+      color_v: '155.606',
+      density: '1',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '35'}
+
+objects5:
+
+  - { name: 'M20_100',
+      width: '0.036',
+      height: '0.119',
+      color_h: '67.092',
+      color_s: '30.079',
+      color_v: '72.730',
+      density: '0',
+      height_tol: '0.01',
+      width_tol: '0.005',
+      density_tol: '25.0'}
+
+# Under LED
+  - { name: 'F20_20_B',
+      width: '0.02',
+      height: '0.1',
+      color_h: '77.646',
+      color_s: '60.730',
+      color_v: '60.192',
+      density: '2',
+      height_tol: '0.015',
+      width_tol: '0.015',
+      density_tol: '35'}
+
+# Under LED
+  - { name: 'R20',
+      width: '0.033',
+      height: '0.050',
+      color_h: '58.355',
+      color_s: '30.340',
+      color_v: '50.997',
+      density: '2',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'F20_20_G',
+      width: '0.020',
+      height: '0.100',
+      color_h: '78.805',
+      color_s: '24.806',
+      color_v: '150.016',
+      density: '1',
+      height_tol: '0.015',
+      width_tol: '0.015',
+      density_tol: '55'}
+
+# Under LED
+  - { name: 'Axis',
+      width: '0.027',
+      height: '0.099',
+      color_h: '64.858',
+      color_s: '20.366',
+      color_v: '125.688',
+      density: '0',
+      height_tol: '0.005',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'S40_40_B',
+      width: '0.06',
+      height: '0.12',
+      color_h: '73.358',
+      color_s: '35.157',
+      color_v: '50.302',
+      density: '2',
+      height_tol: '0.03',
+      width_tol: '0.01',
+      density_tol: '20'}
+
+# Under LED
+  - { name: 'Motor',
+      width: '0.047',
+      height: '0.095',
+      color_h: '47.030',
+      color_s: '25.267',
+      color_v: '50.952',
+      density: '0',
+      height_tol: '0.008',
+      width_tol: '0.005',
+      density_tol: '40'}
+
+# Under LED
+  - { name: 'S40_40_G',
+      width: '0.06',
+      height: '0.12',
+      color_h: '70.617',
+      color_s: '20.935',
+      color_v: '150.172',
+      density: '1',
+      height_tol: '0.03',
+      width_tol: '0.01',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'M20',
+      width: '0.030',
+      height: '0.035',
+      color_h: '81.782',
+      color_s: '30.185',
+      color_v: '75.242',
+      density: '2',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '20'}
+
+# Under LED
+  - { name: 'Bearing',
+      width: '0.033',
+      height: '0.035',
+      color_h: '52.919',
+      color_s: '60.128',
+      color_v: '100.395',
+      density: '0',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'Distance_Tube',
+      width: '0.032',
+      height: '0.033',
+      color_h: '72.462',
+      color_s: '15.694',
+      color_v: '165.456',
+      density: '0',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '50'}
+
+# Under LED
+  - { name: 'M30',
+      width: '0.050',
+      height: '0.062',
+      color_h: '65.085',
+      color_s: '30.423',
+      color_v: '70.277',
+      density: '2',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '45'}
+
+# Under LED (Small hole)
+  - { name: 'Bearing_Box',
+      width: '0.045',
+      height: '0.056',
+      color_h: '48.950',
+      color_s: '20.322',
+      color_v: '155.606',
+      density: '1',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '35'}
+
+  - { name: 'M20_100',
+      width: '0.036',
+      height: '0.119',
+      color_h: '67.092',
+      color_s: '30.079',
+      color_v: '72.730',
+      density: '0',
+      height_tol: '0.01',
+      width_tol: '0.005',
+      density_tol: '25.0'}
+
+# Under LED
+  - { name: 'F20_20_B',
+      width: '0.02',
+      height: '0.1',
+      color_h: '77.646',
+      color_s: '60.730',
+      color_v: '60.192',
+      density: '2',
+      height_tol: '0.015',
+      width_tol: '0.015',
+      density_tol: '35'}
+
+# Under LED
+  - { name: 'R20',
+      width: '0.033',
+      height: '0.050',
+      color_h: '58.355',
+      color_s: '30.340',
+      color_v: '50.997',
+      density: '2',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+#Under LED
+  - { name: 'F20_20_G',
+      width: '0.028',
+      height: '0.098',
+      color_h: '78.805',
+      color_s: '24.806',
+      color_v: '150.016',
+      density: '1',
+      height_tol: '0.015',
+      width_tol: '0.015',
+      density_tol: '55'}
+
+# Under LED
+  - { name: 'Axis',
+      width: '0.027',
+      height: '0.099',
+      color_h: '64.858',
+      color_s: '20.366',
+      color_v: '125.688',
+      density: '0',
+      height_tol: '0.005',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'S40_40_B',
+      width: '0.06',
+      height: '0.12',
+      color_h: '73.358',
+      color_s: '35.157',
+      color_v: '50.302',
+      density: '2',
+      height_tol: '0.03',
+      width_tol: '0.01',
+      density_tol: '20'}
+
+# Under LED
+  - { name: 'Motor',
+      width: '0.047',
+      height: '0.095',
+      color_h: '47.030',
+      color_s: '25.267',
+      color_v: '50.952',
+      density: '0',
+      height_tol: '0.008',
+      width_tol: '0.005',
+      density_tol: '40'}
+
+# Under LED
+  - { name: 'S40_40_G',
+      width: '0.06',
+      height: '0.12',
+      color_h: '70.617',
+      color_s: '20.935',
+      color_v: '150.172',
+      density: '1',
+      height_tol: '0.03',
+      width_tol: '0.01',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'M20',
+      width: '0.030',
+      height: '0.035',
+      color_h: '81.782',
+      color_s: '30.185',
+      color_v: '75.242',
+      density: '2',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '20'}
+
+# Under LED
+  - { name: 'Bearing',
+      width: '0.033',
+      height: '0.035',
+      color_h: '52.919',
+      color_s: '60.128',
+      color_v: '100.395',
+      density: '0',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'Distance_Tube',
+      width: '0.032',
+      height: '0.033',
+      color_h: '72.462',
+      color_s: '15.694',
+      color_v: '165.456',
+      density: '0',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '50'}
+
+# Under LED
+
+  - { name: 'M30',
+      width: '0.050',
+      height: '0.062',
+      color_h: '65.085',
+      color_s: '30.423',
+      color_v: '70.277',
+      density: '2',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '45'}
+
+# Under LED (Small hole)
+  - { name: 'Bearing_Box',
+      width: '0.045',
+      height: '0.056',
+      color_h: '48.950',
+      color_s: '20.322',
+      color_v: '155.606',
+      density: '1',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '35'}
+
+objects10:
+
+# Under LED
+  - { name: 'M20_100',
+      width: '0.036',
+      height: '0.119',
+      color_h: '67.092',
+      color_s: '30.079',
+      color_v: '72.730',
+      density: '0',
+      height_tol: '0.01',
+      width_tol: '0.005',
+      density_tol: '25.0'}
+
+# Under LED
+  - { name: 'F20_20_B',
+      width: '0.02',
+      height: '0.1',
+      color_h: '77.646',
+      color_s: '60.730',
+      color_v: '60.192',
+      density: '2',
+      height_tol: '0.015',
+      width_tol: '0.015',
+      density_tol: '35'}
+
+
+# Under LED
+  - { name: 'R20',
+      width: '0.033',
+      height: '0.050',
+      color_h: '58.355',
+      color_s: '30.340',
+      color_v: '50.997',
+      density: '2',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'F20_20_G',
+      width: '0.028',
+      height: '0.098',
+      color_h: '78.805',
+      color_s: '24.806',
+      color_v: '150.016',
+      density: '1',
+      height_tol: '0.015',
+      width_tol: '0.015',
+      density_tol: '55'}
+
+# Under LED
+  - { name: 'Axis',
+      width: '0.027',
+      height: '0.099',
+      color_h: '64.858',
+      color_s: '20.366',
+      color_v: '125.688',
+      density: '0',
+      height_tol: '0.005',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'S40_40_B',
+      width: '0.06',
+      height: '0.12',
+      color_h: '73.358',
+      color_s: '35.157',
+      color_v: '50.302',
+      density: '2',
+      height_tol: '0.03',
+      width_tol: '0.01',
+      density_tol: '20'}
+
+# Under LED
+  - { name: 'Motor',
+      width: '0.047',
+      height: '0.095',
+      color_h: '47.030',
+      color_s: '25.267',
+      color_v: '50.952',
+      density: '0',
+      height_tol: '0.008',
+      width_tol: '0.005',
+      density_tol: '40'}
+
+# Under LED
+  - { name: 'S40_40_G',
+      width: '0.06',
+      height: '0.12',
+      color_h: '70.617',
+      color_s: '20.935',
+      color_v: '150.172',
+      density: '1',
+      height_tol: '0.03',
+      width_tol: '0.01',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'M20',
+      width: '0.030',
+      height: '0.035',
+      color_h: '81.782',
+      color_s: '30.185',
+      color_v: '75.242',
+      density: '2',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '20'}
+
+# Under LED
+  - { name: 'Bearing',
+      width: '0.033',
+      height: '0.035',
+      color_h: '52.919',
+      color_s: '60.128',
+      color_v: '100.395',
+      density: '0',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'Distance_Tube',
+      width: '0.032',
+      height: '0.033',
+      color_h: '72.462',
+      color_s: '15.694',
+      color_v: '165.456',
+      density: '0',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '50'}
+
+# Under LED
+
+  - { name: 'M30',
+      width: '0.050',
+      height: '0.062',
+      color_h: '65.085',
+      color_s: '30.423',
+      color_v: '70.277',
+      density: '2',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '45'}
+
+# Under LED (Small hole)
+  - { name: 'Bearing_Box',
+      width: '0.045',
+      height: '0.056',
+      color_h: '48.950',
+      color_s: '20.322',
+      color_v: '155.606',
+      density: '1',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '35'}
+
+objects15:
+
+# Under LED
+  - { name: 'Axis',
+      width: '0.032',
+      height: '0.105',
+      color_h: '60.638',
+      color_s: '30.035',
+      color_v: '135.025',
+      density: '0',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'F20_20_G',
+      width: '0.020',
+      height: '0.100',
+      color_h: '74.148',
+      color_s: '22.506',
+      color_v: '115.624',
+      density: '1',
+      height_tol: '0.015',
+      width_tol: '0.01',
+      density_tol: '45'}
+
+# Under LED
+  - { name: 'F20_20_B',
+      width: '0.020',
+      height: '0.100',
+      color_h: '72.011',
+      color_s: '55.781',
+      color_v: '42.533',
+      density: '2',
+      height_tol: '0.015',
+      width_tol: '0.01',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'M20_100',
+      width: '0.037',
+      height: '0.122',
+      color_h: '62.424',
+      color_s: '55.416',
+      color_v: '40.795',
+      density: '0',
+      height_tol: '0.015',
+      width_tol: '0.005',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'Motor',
+      width: '0.042',
+      height: '0.090',
+      color_h: '60.830',
+      color_s: '68.527',
+      color_v: '25.685',
+      density: '0',
+      height_tol: '0.01',
+      width_tol: '0.009',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'S40_40_B',
+      width: '0.060',
+      height: '0.12',
+      color_h: '85.558',
+      color_s: '55.672',
+      color_v: '25.156',
+      density: '2',
+      height_tol: '0.03',
+      width_tol: '0.01',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'S40_40_G',
+      width: '0.060',
+      height: '0.120',
+      color_h: '69.215',
+      color_s: '25.486',
+      color_v: '185.311',
+      density: '1',
+      height_tol: '0.03',
+      width_tol: '0.010',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'R20',
+      width: '0.035',
+      height: '0.050',
+      color_h: '54.835',
+      color_s: '60.524',
+      color_v: '32.606',
+      density: '2',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'Bearing',
+      width: '0.033',
+      height: '0.034',
+      color_h: '73.357',
+      color_s: '47.058',
+      color_v: '60.963',
+      density: '0',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '20'}
+
+# Under LED
+  - { name: 'M20',
+      width: '0.032',
+      height: '0.036',
+      color_h: '79.423',
+      color_s: '30.806',
+      color_v: '55.028',
+      density: '2',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'Distance_Tube',
+      width: '0.031',
+      height: '0.033',
+      color_h: '63.062',
+      color_s: '11.723',
+      color_v: '115.737',
+      density: '0',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '45'}
+
+# Under LED
+  - { name: 'M30',
+      width: '0.050',
+      height: '0.058',
+      color_h: '72.828',
+      color_s: '35.476',
+      color_v: '80.268',
+      density: '2',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '30'}
+
+# Under LED (Small hole)
+  - { name: 'Bearing_Box',
+      width: '0.050',
+      height: '0.055',
+      color_h: '51.976',
+      color_s: '20.902',
+      color_v: '130.573',
+      density: '1',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '30'}
+
+red_container:
+
+  - { name: 'Red Container',
+      width: '0.153',
+      height: '0.160',
+      color_h: '5',
+      color_s: '163.179',
+      color_v: '166.221',
+      density: '245.114',
+      height_tol: '0.1',
+      width_tol: '1.0',
+      density_tol: '200'}
+
+blue_container:
+  - { name: 'Blue Container',
+      width: '0.022',
+      height: '0.047',
+      color_h: '114.830',
+      color_s: '149.658',
+      color_v: '173.282',
+      density: '133.565',
+      height_tol: '0.4',
+      width_tol: '1.0',
+      density_tol: '160'}
+
+green_container:
+  - { name: 'Green Container',
+      width: '0.153',
+      height: '0.160',
+      color_h: '5',
+      color_s: '163.179',
+      color_v: '166.221',
+      density: '245.114',
+      height_tol: '0.1',
+      width_tol: '1.0',
+      density_tol: '200'}
+
+empty_table:
+  - { name: 'Table',
+      width: '0.087',
+      height: '0.116',
+      color_h: '53.479',
+      color_s: '16.640',
+      color_v: '134.272',
+      density: '253.045',
+      height_tol: '0.1',
+      width_tol: '0.1',
+      density_tol: '30'}
+
+holes:
+  - { name: 'F20_20',
+      width: '0.025',
+      height: '0.109',
+      color_h: '-1.000',
+      color_s: '-1.000',
+      color_v: '-1.000',
+      density: '-1.000',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '255'}
+
+  - { name: 'M20_100',
+      width: '0.036',
+      height: '0.120',
+      color_h: '-1.000',
+      color_s: '-1.000',
+      color_v: '-1.000',
+      density: '-1.000',
+      height_tol: '0.006',
+      width_tol: '0.007',
+      density_tol: '255'}
+
+  - { name: 'S40_40',
+      width: '0.047',
+      height: '0.110',
+      color_h: '-1.000',
+      color_s: '-1.000',
+      color_v: '-1.000',
+      density: '-1.000',
+      height_tol: '0.01',
+      width_tol: '0.007',
+      density_tol: '255'}
+
+  - { name: 'M20_100',
+      width: '0.030',
+      height: '0.120',
+      color_h: '-1.000',
+      color_s: '-1.000',
+      color_v: '-1.000',
+      density: '-1.000',
+      height_tol: '0.005',
+      width_tol: '0.004',
+      density_tol: '255'}
+
+  - { name: 'M20',
+      width: '0.035',
+      height: '0.040',
+      color_h: '-1.000',
+      color_s: '-1.000',
+      color_v: '-1.000',
+      density: '-1.000',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '255'}
+
+  - { name: 'R20',
+      width: '0.035',
+      height: '0.050',
+      color_h: '-1.000',
+      color_s: '-1.000',
+      color_v: '-1.000',
+      density: '-1.000',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '255'}
+
+  - { name: 'M30',
+      width: '0.055',
+      height: '0.060',
+      color_h: '-1.000',
+      color_s: '-1.000',
+      color_v: '-1.000',
+      density: '-1.000',
+      height_tol: '0.01',
+      width_tol: '0.005',
+      density_tol: '255'}
+
+RTT_objects:
+
+#Under LED
+  - { name: 'M20_100',
+      width: '0.035',
+      height: '0.115',
+      color_h: '67.092',
+      color_s: '17.079',
+      color_v: '82.730',
+      density: '132.495',
+      height_tol: '0.01',
+      width_tol: '0.005',
+      density_tol: '25.0'}
+
+  - { name: 'M20_100',
+      width: '0.035',
+      height: '0.115',
+      color_h: '76.539',
+      color_s: '13.455',
+      color_v: '55.046',
+      density: '120.730',
+      height_tol: '0.01',
+      width_tol: '0.005',
+      density_tol: '30.0'}
+
+# Under LED
+  - { name: 'F20_20_B',
+      width: '0.021',
+      height: '0.104',
+      color_h: '77.646',
+      color_s: '130.730',
+      color_v: '20.192',
+      density: '135.542',
+      height_tol: '0.007',
+      width_tol: '0.006',
+      density_tol: '35'}
+
+#E.S
+  - { name: 'F20_20_B',
+      width: '0.024',
+      height: '0.105',
+      color_h: '77.646',
+      color_s: '20.730',
+      color_v: 150.192',
+      density: '30.542',
+      height_tol: '0.007',
+      width_tol: '0.006',
+      density_tol: '35'}
+
+  - { name: 'F20_20_B',
+      width: '0.026',
+      height: '0.105',
+      color_h: '67.893',
+      color_s: '20.012',
+      color_v: '170.604',
+      density: '35.248',
+      height_tol: '0.007',
+      width_tol: '0.006',
+      density_tol: '35'}
+
+  - { name: 'F20_20_B',
+      width: '0.026',
+      height: '0.105',
+      color_h: '67.893',
+      color_s: '12.012',
+      color_v: '170.604',
+      density: '35.248',
+      height_tol: '0.007',
+      width_tol: '0.006',
+      density_tol: '35'}
+
+
+# Under LED
+  - { name: 'R20',
+      width: '0.035',
+      height: '0.050',
+      color_h: '58.355',
+      color_s: '20.340',
+      color_v: '50.997',
+      density: '142.036',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '30'}
+
+#E.S
+  - { name: 'R20',
+      width: '0.032',
+      height: '0.050',
+      color_h: '20.355',
+      color_s: '70.000',
+      color_v: '35.997',
+      density: '120.036',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '30'}
+
+  - { name: 'R20',
+      width: '0.035',
+      height: '0.050',
+      color_h: '70.988',
+      color_s: '30.338',
+      color_v: '44.857',
+      density: '120.140',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'Axis',
+      width: '0.027',
+      height: '0.090',
+      color_h: '64.858',
+      color_s: '20.366',
+      color_v: '118.688',
+      density: '130.437',
+      height_tol: '0.005',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+#E.S
+  - { name: 'Axis',
+      width: '0.025',
+      height: '0.089',
+      color_h: '64.858',
+      color_s: '20.366',
+      color_v: '105.688',
+      density: '70.437',
+      height_tol: '0.005',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+  - { name: 'Axis',
+      width: '0.028',
+      height: '0.090',
+      color_h: '50.932',
+      color_s: '19.979',
+      color_v: '100.823',
+      density: '110.201',
+      height_tol: '0.005',
+      width_tol: '0.007',
+      density_tol: '40'}
+
+#Under LED
+  - { name: 'F20_20_G',
+      width: '0.028',
+      height: '0.098',
+      color_h: '78.805',
+      color_s: '24.806',
+      color_v: '150.016',
+      density: '110.117',
+      height_tol: '0.01',
+      width_tol: '0.007',
+      density_tol: '55'}
+
+#E.S
+  - { name: 'F20_20_G',
+      width: '0.025',
+      height: '0.098',
+      color_h: '78.805',
+      color_s: '24.806',
+      color_v: '100.016',
+      density: '55.117',
+      height_tol: '0.01',
+      width_tol: '0.007',
+      density_tol: '55'}
+
+  - { name: 'F20_20_G',
+      width: '0.028',
+      height: '0.098',
+      color_h: '78.805',
+      color_s: '24.806',
+      color_v: '190.016',
+      density: '110.117',
+      height_tol: '0.015',
+      width_tol: '0.007',
+      density_tol: '55'}
+
+  - { name: 'F20_20_G',
+      width: '0.027',
+      height: '0.097',
+      color_h: '60.150',
+      color_s: '15.989',
+      color_v: '115.119',
+      density: '80.756',
+      height_tol: '0.01',
+      width_tol: '0.007',
+      density_tol: '55'}
+
+#Under LED
+  - { name: 'S40_40_B',
+      width: '0.048',
+      height: '0.105',
+      color_h: '73.358',
+      color_s: '37.157',
+      color_v: '66.302',
+      density: '74.484',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '20'}
+
+  - { name: 'S40_40_B',
+      width: '0.048',
+      height: '0.105',
+      color_h: '73.358',
+      color_s: '20.157',
+      color_v: '66.302',
+      density: '74.484',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '20'}
+
+  - { name: 'S40_40_B',
+      width: '0.050',
+      height: '0.102',
+      color_h: '47.975',
+      color_s: '10.397',
+      color_v: '42.668',
+      density: '70.552',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '20'}
+
+#Under LED
+  - { name: 'Motor',
+      width: '0.043',
+      height: '0.090',
+      color_h: '47.030',
+      color_s: '14.267',
+      color_v: '55.952',
+      density: '96.913',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '40'}
+
+  - { name: 'Motor',
+      width: '0.043',
+      height: '0.090',
+      color_h: '47.030',
+      color_s: '20.267',
+      color_v: '35.952',
+      density: '65.913',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '40'}
+
+  - { name: 'Motor',
+      width: '0.045',
+      height: '0.090',
+      color_h: '64.453',
+      color_s: '10.147',
+      color_v: '48.383',
+      density: '73.173',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'S40_40_G',
+      width: '0.045',
+      height: '0.106',
+      color_h: '70.617',
+      color_s: '20.935',
+      color_v: '150.172',
+      density: '60.695',
+      height_tol: '0.015',
+      width_tol: '0.02',
+      density_tol: '30'}
+
+  - { name: 'S40_40_G',
+      width: '0.045',
+      height: '0.106',
+      color_h: '70.617',
+      color_s: '25.935',
+      color_v: '180.172',
+      density: '86.695',
+      height_tol: '0.015',
+      width_tol: '0.02',
+      density_tol: '30'}
+
+  - { name: 'S40_40_G',
+      width: '0.045',
+      height: '0.106',
+      color_h: '70.617',
+      color_s: '17.935',
+      color_v: '130.172',
+      density: '86.695',
+      height_tol: '0.015',
+      width_tol: '0.02',
+      density_tol: '30'}
+
+  - { name: 'S40_40_G',
+      width: '0.052',
+      height: '0.105',
+      color_h: '62.818',
+      color_s: '17.539',
+      color_v: '102.299',
+      density: '67.143',
+      height_tol: '0.015',
+      width_tol: '0.02',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'Bearing',
+      width: '0.031',
+      height: '0.032',
+      color_h: '52.919',
+      color_s: '28.128',
+      color_v: '100.395',
+      density: '120.410',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+  - { name: 'Bearing',
+      width: '0.031',
+      height: '0.032',
+      color_h: '52.919',
+      color_s: '28.128',
+      color_v: '140.395',
+      density: '120.410',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+  - { name: 'Bearing',
+      width: '0.031',
+      height: '0.034',
+      color_h: '55.754',
+      color_s: '19.545',
+      color_v: '65.694',
+      density: '132.559',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+  - { name: 'Bearing',
+      width: '0.031',
+      height: '0.034',
+      color_h: '55.754',
+      color_s: '19.545',
+      color_v: '95.694',
+      density: '132.559',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'M20',
+      width: '0.031',
+      height: '0.033',
+      color_h: '81.782',
+      color_s: '21.185',
+      color_v: '85.242',
+      density: '170.220',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '20'}
+
+  - { name: 'M20',
+      width: '0.031',
+      height: '0.033',
+      color_h: '81.782',
+      color_s: '25.185',
+      color_v: '130.242',
+      density: '150.220',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '20'}
+
+  - { name: 'M20',
+      width: '0.031',
+      height: '0.033',
+      color_h: '81.782',
+      color_s: '31.185',
+      color_v: '85.242',
+      density: '150.220',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '20'}
+
+
+  - { name: 'M20',
+      width: '0.030',
+      height: '0.038',
+      color_h: '51.552',
+      color_s: '10.308',
+      color_v: '67.033',
+      density: '177.371',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '20'}
+
+# Under LED
+  - { name: 'Distance_Tube',
+      width: '0.032',
+      height: '0.033',
+      color_h: '72.462',
+      color_s: '15.694',
+      color_v: '143.456',
+      density: '44.620',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '50'}
+
+#E.S
+  - { name: 'Distance_Tube',
+      width: '0.032',
+      height: '0.033',
+      color_h: '72.462',
+      color_s: '15.694',
+      color_v: '100.456',
+      density: '40.620',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '50'}
+
+  - { name: 'Distance_Tube',
+      width: '0.032',
+      height: '0.033',
+      color_h: '72.462',
+      color_s: '15.694',
+      color_v: '180.456',
+      density: '44.620',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '50'}
+
+  - { name: 'Distance_Tube',
+      width: '0.031',
+      height: '0.032',
+      color_h: '62.252',
+      color_s: '12.642',
+      color_v: '114.335',
+      density: '93.707',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '50'}
+
+# Under LED
+  - { name: 'M30',
+      width: '0.046',
+      height: '0.050',
+      color_h: '78.630',
+      color_s: '17.775',
+      color_v: '88.159',
+      density: '115.297',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '45'}
+
+  - { name: 'M30',
+      width: '0.046',
+      height: '0.050',
+      color_h: '78.630',
+      color_s: '17.775',
+      color_v: '120.159',
+      density: '115.297',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '45'}
+
+
+  - { name: 'M30',
+      width: '0.045',
+      height: '0.057',
+      color_h: '65.085',
+      color_s: '10.423',
+      color_v: '67.277',
+      density: '133.310',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '45'}
+
+  - { name: 'M30',
+      width: '0.045',
+      height: '0.057',
+      color_h: '65.085',
+      color_s: '10.423',
+      color_v: '40.277',
+      density: '133.310',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '45'}
+
+# Under LED (Small hole)
+  - { name: 'Bearing_Box',
+      width: '0.055',
+      height: '0.058',
+      color_h: '48.950',
+      color_s: '20.322',
+      color_v: '181.606',
+      density: '92.072',
+      height_tol: '0.008',
+      width_tol: '0.008',
+      density_tol: '35'}
+
+
+
+  - { name: 'Bearing_Box',
+      width: '0.051',
+      height: '0.051',
+      color_h: '49.389',
+      color_s: '14.675',
+      color_v: '141.202',
+      density: '25.032',
+      height_tol: '0.008',
+      width_tol: '0.008',
+      density_tol: '35'}
+
+  - { name: 'Bearing_Box',
+      width: '0.051',
+      height: '0.051',
+      color_h: '49.389',
+      color_s: '14.675',
+      color_v: '101.202',
+      density: '25.032',
+      height_tol: '0.008',
+      width_tol: '0.008',
+      density_tol: '35'}
+
+# Under LED (Big hole)
+  - { name: 'Bearing_Box',
+      width: '0.055',
+      height: '0.058',
+      color_h: '54.664',
+      color_s: '16.203',
+      color_v: '180.111',
+      density: '100.714',
+      height_tol: '0.008',
+      width_tol: '0.008',
+      density_tol: '35'}
+
+
+  - { name: 'Bearing_Box',
+      width: '0.051',
+      height: '0.052',
+      color_h: '45.148',
+      color_s: '18.820',
+      color_v: '140.788',
+      density: '52.744',
+      height_tol: '0.008',
+      width_tol: '0.008',
+      density_tol: '35'}
+
+  - { name: 'Bearing_Box',
+      width: '0.051',
+      height: '0.052',
+      color_h: '45.148',
+      color_s: '18.820',
+      color_v: '100.788',
+      density: '52.744',
+      height_tol: '0.008',
+      width_tol: '0.008',
+      density_tol: '35'}
+
+shelf_objects:
+
+# Under LED
+  - { name: 'M20_100',
+      width: '0.037',
+      height: '0.125',
+      color_h: '67.092', #255
+      color_s: '35.079', #20
+      color_v: '35.730', #20
+      density: '100.495',
+      height_tol: '0.007',
+      width_tol: '0.004',
+      density_tol: '25.0'}
+
+  - { name: 'M20_100',
+      width: '0.037',
+      height: '0.128',
+      color_h: '76.539',
+      color_s: '72.455',
+      color_v: '35.046',
+      density: '95.730',
+      height_tol: '0.007',
+      width_tol: '0.004',
+      density_tol: '30.0'}
+
+# Under LED
+  - { name: 'F20_20_B',
+      width: '0.025',
+      height: '0.111',
+      color_h: '77.646',
+      color_s: '50.730',
+      color_v: '20.192',
+      density: '120.542',
+      height_tol: '0.007',
+      width_tol: '0.006',
+      density_tol: '35'}
+
+#E.S
+  - { name: 'F20_20_B',
+      width: '0.026',
+      height: '0.111',
+      color_h: '77.646',
+      color_s: '55.730',
+      color_v: '20.192',
+      density: '90.542',
+      height_tol: '0.007',
+      width_tol: '0.006',
+      density_tol: '35'}
+
+  - { name: 'F20_20_B',
+      width: '0.028',
+      height: '0.110',
+      color_h: '67.893',
+      color_s: '70.012',
+      color_v: '25.604',
+      density: '100.248',
+      height_tol: '0.007',
+      width_tol: '0.006',
+      density_tol: '35'}
+
+  - { name: 'F20_20_B',
+      width: '0.026',
+      height: '0.111',
+      color_h: '67.893',
+      color_s: '90.012',
+      color_v: '25.604',
+      density: '90.248',
+      height_tol: '0.007',
+      width_tol: '0.006',
+      density_tol: '35'}
+
+
+# Under LED
+  - { name: 'R20',
+      width: '0.035',
+      height: '0.060',
+      color_h: '58.355',
+      color_s: '40.340',
+      color_v: '35.997',
+      density: '110.036',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '30'}
+
+#E.S
+  - { name: 'R20',
+      width: '0.035',
+      height: '0.050',
+      color_h: '20.355',
+      color_s: '65.000',
+      color_v: '35.997',
+      density: '110.036',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '30'}
+
+  - { name: 'R20',
+      width: '0.045',
+      height: '0.065',
+      color_h: '20.355',
+      color_s: '60.000',
+      color_v: '35.997',
+      density: '110.036',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '30'}
+
+  - { name: 'R20',
+      width: '0.035',
+      height: '0.059',
+      color_h: '70.988',
+      color_s: '85.338',
+      color_v: '30.857',
+      density: '110.140',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'Axis',
+      width: '0.027',
+      height: '0.106',
+      color_h: '64.858',
+      color_s: '10.366',
+      color_v: '95.688',
+      density: '100.437',
+      height_tol: '0.005',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+#E.S
+  - { name: 'Axis',
+      width: '0.025',
+      height: '0.105',
+      color_h: '64.858',
+      color_s: '10.366',
+      color_v: '80.688',
+      density: '85.437',
+      height_tol: '0.005',
+      width_tol: '0.007',
+      density_tol: '30'}
+
+  - { name: 'Axis',
+      width: '0.028',
+      height: '0.103',
+      color_h: '50.932',
+      color_s: '10.979',
+      color_v: '85.823',
+      density: '110.201',
+      height_tol: '0.005',
+      width_tol: '0.007',
+      density_tol: '40'}
+
+# Under LED
+  - { name: 'F20_20_G',
+      width: '0.028',
+      height: '0.107',
+      color_h: '78.805',
+      color_s: '24.806',
+      color_v: '98.016',
+      density: '70.117',
+      height_tol: '0.01',
+      width_tol: '0.007',
+      density_tol: '55'}
+#E.S
+  - { name: 'F20_20_G',
+      width: '0.026',
+      height: '0.108',
+      color_h: '78.805',
+      color_s: '24.806',
+      color_v: '85.016',
+      density: '60.117',
+      height_tol: '0.01',
+      width_tol: '0.007',
+      density_tol: '55'}
+
+  - { name: 'F20_20_G',
+      width: '0.015',
+      height: '0.107',
+      color_h: '78.805',
+      color_s: '28.806',
+      color_v: '80.016',
+      density: '33.117',
+      height_tol: '0.015',
+      width_tol: '0.007',
+      density_tol: '55'}
+
+  - { name: 'F20_20_G',
+      width: '0.027',
+      height: '0.097',
+      color_h: '60.150',
+      color_s: '20.989',
+      color_v: '95.119',
+      density: '80.756',
+      height_tol: '0.01',
+      width_tol: '0.007',
+      density_tol: '55'}
+
+# Under LED
+  - { name: 'S40_40_B',
+      width: '0.050',
+      height: '0.120',
+      color_h: '73.358',
+      color_s: '40.157',
+      color_v: '20.302',
+      density: '60.484',
+      height_tol: '0.01',
+      width_tol: '0.012',
+      density_tol: '20'}
+
+  - { name: 'S40_40_B',
+      width: '0.053',
+      height: '0.120',
+      color_h: '73.358',
+      color_s: '80.157',
+      color_v: '20.302',
+      density: '65.484',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '20'}
+
+  - { name: 'S40_40_B',
+      width: '0.055',
+      height: '0.125',
+      color_h: '47.975',
+      color_s: '120.397',
+      color_v: '20.668',
+      density: '60.552',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '20'}
+
+# Under LED
+  - { name: 'Motor',
+      width: '0.047',
+      height: '0.097',
+      color_h: '47.030',
+      color_s: '40.267',
+      color_v: '20.952',
+      density: '90.913',
+      height_tol: '0.006',
+      width_tol: '0.01',
+      density_tol: '40'}
+
+  - { name: 'Motor',
+      width: '0.046',
+      height: '0.097',
+      color_h: '47.030',
+      color_s: '50.267',
+      color_v: '20.952',
+      density: '90.913',
+      height_tol: '0.006',
+      width_tol: '0.01',
+      density_tol: '40'}
+#E.S
+  - { name: 'Motor',
+      width: '0.047',
+      height: '0.097',
+      color_h: '47.030',
+      color_s: '65.267',
+      color_v: '25.952',
+      density: '70.913',
+      height_tol: '0.005',
+      width_tol: '0.01',
+      density_tol: '40'}
+
+  - { name: 'Motor',
+      width: '0.049',
+      height: '0.105',
+      color_h: '64.453',
+      color_s: '55.147',
+      color_v: '30.383',
+      density: '73.173',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'S40_40_G',
+      width: '0.045',
+      height: '0.115',
+      color_h: '70.617',
+      color_s: '20.935',
+      color_v: '90.172',
+      density: '60.695',
+      height_tol: '0.015',
+      width_tol: '0.02',
+      density_tol: '30'}
+
+  - { name: 'S40_40_G',
+      width: '0.045',
+      height: '0.120',
+      color_h: '70.617',
+      color_s: '20.935',
+      color_v: '120.172',
+      density: '60.695',
+      height_tol: '0.015',
+      width_tol: '0.02',
+      density_tol: '30'}
+
+  - { name: 'S40_40_G',
+      width: '0.053',
+      height: '0.118',
+      color_h: '70.617',
+      color_s: '20.935',
+      color_v: '85.172',
+      density: '50.695',
+      height_tol: '0.015',
+      width_tol: '0.02',
+      density_tol: '30'}
+
+  - { name: 'S40_40_G',
+      width: '0.052',
+      height: '0.116',
+      color_h: '62.818',
+      color_s: '17.539',
+      color_v: '135.299',
+      density: '50.143',
+      height_tol: '0.015',
+      width_tol: '0.02',
+      density_tol: '30'}
+
+# Under LED
+  - { name: 'Bearing',
+      width: '0.033',
+      height: '0.036',
+      color_h: '52.919',
+      color_s: '30.128',
+      color_v: '50.395',
+      density: '132.410',
+      height_tol: '0.007',
+      width_tol: '0.003',
+      density_tol: '30'}
+
+  - { name: 'Bearing',
+      width: '0.035',
+      height: '0.039',
+      color_h: '52.919',
+      color_s: '35.128',
+      color_v: '60.395',
+      density: '132.410',
+      height_tol: '0.007',
+      width_tol: '0.003',
+      density_tol: '30'}
+
+  - { name: 'Bearing',
+      width: '0.034',
+      height: '0.034',
+      color_h: '55.754',
+      color_s: '19.545',
+      color_v: '65.694',
+      density: '132.559',
+      height_tol: '0.007',
+      width_tol: '0.003',
+      density_tol: '30'}
+
+  - { name: 'Bearing',
+      width: '0.031',
+      height: '0.034',
+      color_h: '55.754',
+      color_s: '19.545',
+      color_v: '95.694',
+      density: '132.559',
+      height_tol: '0.007',
+      width_tol: '0.003',
+      density_tol: '30'}
+
+
+# Under LED
+  - { name: 'M20',
+      width: '0.033',
+      height: '0.038',
+      color_h: '81.782',
+      color_s: '21.185',
+      color_v: '50.242',
+      density: '170.220',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '20'}
+
+  - { name: 'M20',
+      width: '0.033',
+      height: '0.040',
+      color_h: '81.782',
+      color_s: '40.185',
+      color_v: '40.242',
+      density: '170.220',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '20'}
+
+  - { name: 'M20',
+      width: '0.031',
+      height: '0.033',
+      color_h: '81.782',
+      color_s: '31.185',
+      color_v: '85.242',
+      density: '170.220',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '20'}
+
+
+  - { name: 'M20',
+      width: '0.033',
+      height: '0.042',
+      color_h: '51.552',
+      color_s: '45.308',
+      color_v: '45.033',
+      density: '177.371',
+      height_tol: '0.005',
+      width_tol: '0.005',
+      density_tol: '20'}
+
+# Under LED
+  - { name: 'Distance_Tube',
+      width: '0.033',
+      height: '0.034',
+      color_h: '72.462',
+      color_s: '22.694',
+      color_v: '120.456',
+      density: '65.620',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '50'}
+
+#E.S
+  - { name: 'Distance_Tube',
+      width: '0.035',
+      height: '0.035',
+      color_h: '72.462',
+      color_s: '15.694',
+      color_v: '120.456',
+      density: '60.620',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '50'}
+
+  - { name: 'Distance_Tube',
+      width: '0.034',
+      height: '0.036',
+      color_h: '72.462',
+      color_s: '17.694',
+      color_v: '125.456',
+      density: '70.620',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '50'}
+
+
+  - { name: 'Distance_Tube',
+      width: '0.031',
+      height: '0.032',
+      color_h: '62.252',
+      color_s: '12.642',
+      color_v: '114.335',
+      density: '80.707',
+      height_tol: '0.007',
+      width_tol: '0.007',
+      density_tol: '50'}
+
+# Under LED
+  - { name: 'M30',
+      width: '0.050',
+      height: '0.060',
+      color_h: '78.630',
+      color_s: '35.775',
+      color_v: '45.159',
+      density: '130.297',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '45'}
+
+  - { name: 'M30',
+      width: '0.050',
+      height: '0.065',
+      color_h: '78.630',
+      color_s: '40.775',
+      color_v: '55.159',
+      density: '140.297',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '45'}
+
+
+  - { name: 'M30',
+      width: '0.050',
+      height: '0.057',
+      color_h: '65.085',
+      color_s: '55.423',
+      color_v: '60.277',
+      density: '150.310',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '45'}
+
+  - { name: 'M30',
+      width: '0.045',
+      height: '0.055',
+      color_h: '65.085',
+      color_s: '50.423',
+      color_v: '60.277',
+      density: '135.310',
+      height_tol: '0.01',
+      width_tol: '0.01',
+      density_tol: '45'}
+
+# Under LED (Small hole)
+  - { name: 'Bearing_Box',
+      width: '0.053',
+      height: '0.058',
+      color_h: '48.950',
+      color_s: '20.322',
+      color_v: '100.606',
+      density: '25.072',
+      height_tol: '0.008',
+      width_tol: '0.008',
+      density_tol: '35'}
+
+  - { name: 'Bearing_Box',
+      width: '0.048',
+      height: '0.058',
+      color_h: '49.389',
+      color_s: '20.675',
+      color_v: '98.202',
+      density: '25.032',
+      height_tol: '0.008',
+      width_tol: '0.008',
+      density_tol: '35'}
+
+  - { name: 'Bearing_Box',
+      width: '0.050',
+      height: '0.059',
+      color_h: '49.389',
+      color_s: '20.675',
+      color_v: '125.202',
+      density: '25.032',
+      height_tol: '0.008',
+      width_tol: '0.008',
+      density_tol: '35'}
+
+# Under LED (Big hole)
+  - { name: 'Bearing_Box',
+      width: '0.048',
+      height: '0.055',
+      color_h: '54.664',
+      color_s: '20.203',
+      color_v: '90.111',
+      density: '35.714',
+      height_tol: '0.008',
+      width_tol: '0.008',
+      density_tol: '35'}
+
+  - { name: 'Bearing_Box',
+      width: '0.051',
+      height: '0.055',
+      color_h: '45.148',
+      color_s: '18.820',
+      color_v: '110.788',
+      density: '35.744',
+      height_tol: '0.008',
+      width_tol: '0.008',
+      density_tol: '35'}
+
+  - { name: 'Bearing_Box',
+      width: '0.048',
+      height: '0.053',
+      color_h: '45.148',
+      color_s: '20.820',
+      color_v: '125.788',
+      density: '45.744',
+      height_tol: '0.008',
+      width_tol: '0.008',
+      density_tol: '35'}

@@ -1,0 +1,22 @@
+scan_filter_chain:
+- name: shadows
+  type: laser_filters/ScanShadowsFilter
+  params:
+    min_angle: 10
+    max_angle: 170
+    neighbors: 20
+    window: 1
+- name: dark_shadows
+  type: laser_filters/LaserScanIntensityFilter
+  params:
+    lower_threshold: 130
+    upper_threshold: 200
+    disp_histogram: 0
+- name: box_filter
+  type: laser_filters/LaserScanRangeFilter
+  params:
+     use_message_range_limits: false   # if not specified defaults to false
+     lower_threshold: 0.0              # if not specified defaults to 0.0
+     upper_threshold: 100000              # if not specified defaults to 100000.0
+     lower_replacement_value: -.inf    # if not specified defaults to NaN
+     upper_replacement_value: .inf     # if not specified defaults to NaN

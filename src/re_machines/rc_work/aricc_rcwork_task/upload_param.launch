@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<launch>
+  <!--include file="$(find mcr_default_env_config)/$(arg robot_env)/upload_param_$(arg robot_env).launch" /-->
+
+  <group ns="/script_server">
+    <rosparam command="load" ns="base" file="$(find aricc_rcwork_task)/config/navigation_goals.yaml"/>
+  </group>
+</launch>

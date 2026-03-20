@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+    <!-- Camera topic and weights, config and classes files -->
+    <arg name="image_topic_table"	        default="/Front_D435/color/image_raw"/> 
+    <arg name="weights_path"	            default="$(find yolov8_segmentation)/weights/yolov8_seg/train14/weights/best.pt"/>
+
+    <!-- Published topics -->
+    <arg name="publish_image"	            default="true"/>
+    <arg name="detections_image_topic"      default="nuc_yolov8n/image"/>
+
+    <!-- Detection confidence -->
+    <!-- <arg name="confidence"                  default="0.50"/> -->
+
+    <arg name="pl_1"			    default="dl"/>
+
+    <node name="yolov8_segmentation_node" pkg="yolov8_segmentation" type="detect.py" output="screen" respawn="false">
+        <param name="image_topic"               value="$(arg image_topic_table)"/>
+        <param name="weights_path"              value="$(arg weights_path)"/>
+        <param name="publish_image"             value="$(arg publish_image)"/>
+        <param name="detections_image_topic"    value="$(arg detections_image_topic)"/>
+        <!-- <param name="confidence"                value="$(arg confidence)"/> -->
+	<param name="splackie_topic"		value="/nuc_yolov8n/output/$(arg pl_1)"/>
+    </node>
+
+</launch>

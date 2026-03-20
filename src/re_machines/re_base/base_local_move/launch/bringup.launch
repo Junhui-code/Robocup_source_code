@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<launch>
+
+  <node pkg="base_local_move" type="base_local_move_server" name="base_local_move_server" output="screen">
+    <remap from="cmd_vel" to="cmd_vel_local_move"/>
+    <remap from="laser" to="aricc_laser_pipeline/GetBeamDist/output"/>
+    <rosparam command="load" file="$(find base_local_move)/config/params.yaml"/>
+    <rosparam>
+      left_angle: -90
+      right_angle: 89
+    </rosparam>
+  </node>
+
+</launch>

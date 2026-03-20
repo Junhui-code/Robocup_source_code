@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>wp_task_gui</name>
+  <version>1.0.0</version>
+<description>
+    Package for Way Point Creation and Task Customization GUI
+  </description>
+  <license>Apache 2.0</license>
+  <author email="zhifeng.21@ichat.sp.edu.sg">Zhi_Feng</author>
+  <maintainer email="zhifeng.21@ichat.sp.edu.sg">Zhi_Feng</maintainer>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <!-- <build_depend>qt_build</build_depend> -->
+  
+  <build_depend>tf</build_depend>
+  <build_depend>geometry_msgs</build_depend>
+  <build_depend>base_local_move</build_depend>
+  <build_depend>base_global_move</build_depend>
+  <build_depend>base_alignment</build_depend>
+  <build_depend>actionlib</build_depend>
+  <build_depend>re_states</build_depend>
+
+  <build_export_depend>tf</build_export_depend>
+
+  <exec_depend>tf</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>base_local_move</exec_depend>
+  <exec_depend>base_global_move</exec_depend>
+  <exec_depend>base_alignment</exec_depend>
+  <exec_depend>actionlib</exec_depend>
+  <exec_depend>re_states</exec_depend>
+
+  <depend>roscpp</depend>
+  <depend>std_msgs</depend>
+  <depend>qtbase5-dev</depend>
+  <depend>qt5-qmake</depend>
+  <depend>libqt5-core</depend>
+  <depend>libqt5-gui</depend>
+  <depend>cmake_modules</depend>
+  <depend>yaml-cpp</depend>
+
+</package>

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>splackie_speaker</name>
+  <version>0.0.1</version>
+  <description>Pre-recorded voice player for RoboCup@Work (ROS 1 Melodic)</description>
+  <maintainer email="you@example.com">You</maintainer>
+  <license>BSD</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>rospy</depend>
+  <depend>roscpp</depend>
+  <depend>std_msgs</depend>
+  <build_depend>message_generation</build_depend>
+  <exec_depend>message_runtime</exec_depend>
+</package>

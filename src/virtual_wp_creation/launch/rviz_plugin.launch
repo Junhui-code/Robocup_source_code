@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+
+<launch>
+
+  <include file="$(find location_publisher)/launch/location_publisher.launch"/>
+
+  <!-- optional: specify map -->
+  <arg name="map" value="map" />
+  <node name="map_server" pkg="map_server" type="map_server" args="$(find base_global_move)/maps/$(arg map).yaml" output="screen" >
+      <rosparam command="load" file="$(find aricc_rcwork_task)/config/location.yaml" />
+  </node>
+  
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(find virtual_wp_creation)/waypoint.rviz" output="screen">
+
+  </node>
+</launch>

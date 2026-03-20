@@ -1,0 +1,11 @@
+<launch>
+	<!--Bring up robot base (wheels)-->
+	<include file="$(find robo_base)/launch/roboclaw_base.launch"/>
+
+	<!--Bring up twist mixer to select control source-->
+	<include file="$(find robo_bringup)/launch/twist_mixer.launch"/>
+
+	<!--Bring up teleoperation (joystick)-->
+	<include file="$(find robo_teleop)/launch/bringup.launch"/>
+
+</launch>

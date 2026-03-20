@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="nodelet_manager"   default="aricc_nodelet_manager"/>
+  <arg name="rgb_image"         default="/Front_D435/color/image_raw"/>
+  <arg name="depth_image"       default="/Front_D435/depth/image_rect_raw"/>
+  <arg name="rgb_camera_info"   default="/Front_D435/color/camera_info"/>
+  <arg name="depth_camera_info" default="/Front_D435/depth/camera_info"/>
+  <arg name="yolov5_detection"  default="/jetson_rotate_yolov5/output"/>
+
+  <arg name="pl_1"              default="rot_dl"/>
+
+  <arg name="group_name"        default="re_dl_detection"/>
+
+  <group ns="$(arg group_name)">
+
+    <node pkg="nodelet" type="nodelet" name="$(arg nodelet_manager)" args="manager" output="screen"/>
+
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_1)ObjectDetection" args="load aricc_2d_vision/RotateObjectDetection $(arg nodelet_manager)">
+      <remap from="~input/image" to="$(arg rgb_image)" />
+      <remap from="~input/image_info" to="$(arg rgb_camera_info)" />
+      <remap from="~input/dl" to="$(arg yolov5_detection)/$(arg pl_1)" />
+      <rosparam>
+        center_tolerance: 0.03
+        approximate_sync: true
+        print_info: false
+        debug: true
+      </rosparam>
+    </node>
+  </group>
+
+</launch>

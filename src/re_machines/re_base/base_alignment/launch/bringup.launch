@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<launch>
+  <node pkg="base_alignment" type="base_alignment_server" name="base_alignment_server" output="screen">
+    <param name="topic_name" type="string" value="/aricc_laser_pipeline/GetBeamDist/output"/>
+    <param name="offset_y" type="double" value="-0.25"/>
+    <param name="rate"     type="int" value="5"/>
+    <param name="l_angle"  type="double" value="-20.0"/>
+    <param name="f_angle"  type="double" value="14.0"/>
+    <param name="r_angle"  type="double" value="18.0"/>
+    <!--<param name="right_angle"  type="double" value="-89"/>-->
+    <param name="align_dist"  type="double" value="0.170"/>
+    <param name="align_dist_"  type="double" value="0.170"/>
+    <param name="robot_width"  type="double" value="0.44528"/>
+
+    <param name="angle_enable" type="bool" value="true"/>
+
+    <remap from="cmd_vel" to="cmd_vel_alignment"/>
+   </node>
+</launch>

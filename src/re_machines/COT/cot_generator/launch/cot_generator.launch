@@ -1,0 +1,8 @@
+<launch>
+
+  <node name="cot_generator" type="cot_generator" pkg="cot_generator" output="screen">
+    <rosparam command="load" file="$(find cot_generator)/config/tasks.yaml" />
+    <rosparam command="load" file="$(find cot_generator)/config/locations.yaml" />
+  </node>
+
+</launch>

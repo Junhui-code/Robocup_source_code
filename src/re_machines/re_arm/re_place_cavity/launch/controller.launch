@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<launch>
+
+  <node pkg="re_place_cavity" type="re_place_cavity_controller" name="re_place_cavity_controller" output="screen">
+    <param name="table_height" type="double" value="0.10"/>
+
+    <param name="tray_1" type="string" value="S40_40_G"/>
+    <param name="tray_2" type="string" value="F20_20_B"/>
+    <param name="tray_3" type="string" value="M20"/>
+
+    <param name="item_1" type="string" value="S40_40_G"/>
+    <param name="item_2" type="string" value="F20_20_B"/>
+    <param name="item_3" type="string" value="M20"/>
+
+    <param name="container_1" type="string" value="S40_40_G"/>
+    <param name="container_2" type="string" value="F20_20_B"/>
+    <param name="container_3" type="string" value="M20"/>
+
+  </node>
+
+  <node pkg="rqt_gui" type="rqt_gui" name="rqt_gui"/>
+
+</launch>

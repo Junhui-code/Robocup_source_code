@@ -1,0 +1,301 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="nodelet_manager"     default="aricc_nodelet_manager"/>
+  <arg name="rgb_image"           default="/aricc_2d_detection/Medium/output/barrier"/>
+  <arg name="depth_image"         default="/Front_D435/depth/image_rect_raw"/>
+  <arg name="rgb_camera_info"     default="/Front_D435/color/camera_info"/>
+  <arg name="depth_camera_info"   default="/Front_D435/depth/camera_info"/>
+  <arg name="group_name"          default="re_front_barrier_detection"/>
+  <arg name="pl_1"                default="yellow_"/>
+  <arg name="pl_2"                default="blue_"/>
+  <arg name="pl_3"                default="red_"/>
+
+  <group ns="$(arg group_name)">
+    <node pkg="nodelet" type="nodelet" name="$(arg nodelet_manager)" args="manager" output="screen"/>
+
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_1)RectToMaskImage" args="load aricc_2d_vision/RectToMaskImage $(arg nodelet_manager)">
+      <remap from="~input/camera_info" to="$(arg rgb_camera_info)" />
+      <rosparam>
+        left_top_x: 0
+        left_top_y: 0
+        width: 640
+        height: 480
+      </rosparam>
+    </node>
+
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_1)ApplyMaskImage" args="load aricc_2d_vision/ApplyMaskImage $(arg nodelet_manager)">
+      <remap from="~input" to="$(arg rgb_image)" />
+      <remap from="~input/mask" to="/$(arg group_name)/$(arg pl_1)RectToMaskImage/output" />
+      <rosparam>
+        approximate_sync: true
+      </rosparam>
+    </node>
+
+     <node pkg="nodelet" type="nodelet" name="$(arg pl_1)SmoothingImage" args="load aricc_2d_vision/SmoothingImage $(arg nodelet_manager)">
+      <remap from="~input" to="/$(arg group_name)/$(arg pl_1)ApplyMaskImage/output" />
+      <rosparam>
+        method: 1
+        kernel_size: 2
+      </rosparam>
+    </node>
+
+     <node pkg="nodelet" type="nodelet" name="$(arg pl_1)ColourFinder" args="load aricc_2d_vision/ColourFinder $(arg nodelet_manager)">
+       <remap from="~input" to="/$(arg group_name)/$(arg pl_1)SmoothingImage/output" />
+      <rosparam>
+        h_high: 50
+        h_low: 10
+        s_high: 255
+        s_low: 110
+        v_high: 255
+        v_low: 150
+      </rosparam>
+    </node>
+
+     <node pkg="nodelet" type="nodelet" name="$(arg pl_1)UnapplyMaskImage" args="load aricc_2d_vision/UnapplyMaskImage $(arg nodelet_manager)">
+      <remap from="~input" to="/$(arg group_name)/$(arg pl_1)ColourFinder/output" />
+      <remap from="~input/mask" to="/$(arg group_name)/$(arg pl_1)RectToMaskImage/output" />
+      <rosparam>
+        approximate_sync: true
+      </rosparam>
+    </node>
+
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_1)EdgeFinder" args="load aricc_2d_vision/EdgeFinder $(arg nodelet_manager)">
+      <remap from="~input" to="/$(arg group_name)/$(arg pl_1)UnapplyMaskImage/output" />
+      <rosparam>
+        kernel_size: 3
+      </rosparam>
+    </node>
+
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_1)DilateImage" args="load aricc_2d_vision/DilateImage $(arg nodelet_manager)">
+      <remap from="~input" to="/$(arg group_name)/$(arg pl_1)EdgeFinder/output" />
+    </node>
+
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_1)ContourFinder" args="load aricc_2d_vision/ContourFinder $(arg nodelet_manager)">
+      <remap from="~input" to="/$(arg group_name)/$(arg pl_1)DilateImage/output" />
+      <rosparam>
+        noise_size: 100
+        min_size: 500
+        min_dist: 60
+        epsilon: 3
+        close: false
+        debug: true
+      </rosparam>
+    </node>
+
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_1)RotatedRectFinder" args="load aricc_2d_vision/RotatedRectFinder $(arg nodelet_manager)">
+      <remap from="~input/contour" to="/$(arg group_name)/$(arg pl_1)ContourFinder/output/convex" />
+      <!--remap from="~input/rgb_image" to="$(arg rgb_image)" /-->
+      <remap from="~input/rgb_image" to="/$(arg group_name)/$(arg pl_1)ApplyMaskImage/output" />
+      <remap from="~input/threshold_image" to="/$(arg group_name)/$(arg pl_1)UnapplyMaskImage/output" />
+      <remap from="~input/image_info" to="$(arg rgb_camera_info)" />
+      <rosparam>
+        approximate_sync: true
+        debug: true
+        detect_color: true
+        detect_density: true
+        z: 0.63
+      </rosparam>
+    </node>
+
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_1)PublishPointCloud" args="load aricc_2d_vision/RectToPointCloud $(arg nodelet_manager)">
+      <remap from="~input" to="/$(arg group_name)/$(arg pl_1)RotatedRectFinder/output/projected_rects" />
+      <rosparam>
+       frame: front_barrier_link
+      </rosparam>
+    </node>
+
+<!-- Blue_Barrier_Detection-->
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_2)RectToMaskImage" args="load aricc_2d_vision/RectToMaskImage $(arg nodelet_manager)">
+      <remap from="~input/camera_info" to="$(arg rgb_camera_info)" />
+      <rosparam>
+        left_top_x: 0
+        left_top_y: 0
+        width: 640
+        height: 480
+      </rosparam>
+    </node>
+
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_2)ApplyMaskImage" args="load aricc_2d_vision/ApplyMaskImage $(arg nodelet_manager)">
+      <remap from="~input" to="$(arg rgb_image)" />
+      <remap from="~input/mask" to="/$(arg group_name)/$(arg pl_2)RectToMaskImage/output" />
+      <rosparam>
+        approximate_sync: true
+      </rosparam>
+    </node>
+
+     <node pkg="nodelet" type="nodelet" name="$(arg pl_2)SmoothingImage" args="load aricc_2d_vision/SmoothingImage $(arg nodelet_manager)">
+      <remap from="~input" to="/$(arg group_name)/$(arg pl_2)ApplyMaskImage/output" />
+      <rosparam>
+        method: 1
+        kernel_size: 2
+      </rosparam>
+    </node>
+
+
+     <node pkg="nodelet" type="nodelet" name="$(arg pl_2)ColourFinder" args="load aricc_2d_vision/ColourFinder $(arg nodelet_manager)">
+       <remap from="~input" to="/$(arg group_name)/$(arg pl_2)SmoothingImage/output" />
+      <rosparam>
+        h_high: 129
+        h_low: 83
+        s_high: 255
+        s_low: 114
+        v_high: 255
+        v_low: 79
+      </rosparam>
+    </node>
+
+     <node pkg="nodelet" type="nodelet" name="$(arg pl_2)UnapplyMaskImage" args="load aricc_2d_vision/UnapplyMaskImage $(arg nodelet_manager)">
+      <remap from="~input" to="/$(arg group_name)/$(arg pl_2)ColourFinder/output" />
+      <remap from="~input/mask" to="/$(arg group_name)/$(arg pl_2)RectToMaskImage/output" />
+      <rosparam>
+        approximate_sync: true
+      </rosparam>
+    </node>
+
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_2)EdgeFinder" args="load aricc_2d_vision/EdgeFinder $(arg nodelet_manager)">
+      <remap from="~input" to="/$(arg group_name)/$(arg pl_2)UnapplyMaskImage/output" />
+      <rosparam>
+        kernel_size: 3
+      </rosparam>
+    </node>
+
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_2)DilateImage" args="load aricc_2d_vision/DilateImage $(arg nodelet_manager)">
+      <remap from="~input" to="/$(arg group_name)/$(arg pl_2)EdgeFinder/output" />
+      <rosparam>
+
+      </rosparam>
+    </node>
+
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_2)ContourFinder" args="load aricc_2d_vision/ContourFinder $(arg nodelet_manager)">
+      <remap from="~input" to="/$(arg group_name)/$(arg pl_2)DilateImage/output" />
+      <rosparam>
+        noise_size: 100
+        min_size: 500
+        min_dist: 60
+        epsilon: 3
+        close: false
+        debug: true
+      </rosparam>
+    </node>
+
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_2)RotatedRectFinder" args="load aricc_2d_vision/RotatedRectFinder $(arg nodelet_manager)">
+      <remap from="~input/contour" to="/$(arg group_name)/$(arg pl_2)ContourFinder/output/convex" />
+      <!--remap from="~input/rgb_image" to="$(arg rgb_image)" /-->
+      <remap from="~input/rgb_image" to="/$(arg group_name)/$(arg pl_2)ApplyMaskImage/output" />
+      <remap from="~input/threshold_image" to="/$(arg group_name)/$(arg pl_2)UnapplyMaskImage/output" />
+      <remap from="~input/image_info" to="$(arg rgb_camera_info)" />
+      <rosparam>
+        approximate_sync: true
+        debug: true
+        detect_color: true
+        detect_density: true
+        z: 0.63
+      </rosparam>
+    </node>
+
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_2)PublishPointCloud" args="load aricc_2d_vision/RectToPointCloud $(arg nodelet_manager)">
+      <remap from="~input" to="/$(arg group_name)/$(arg pl_2)RotatedRectFinder/output/projected_rects" />
+      <rosparam>
+       frame: front_barrier_link
+      </rosparam>
+    </node>
+
+<!-- Red_Barrier_Detection -->
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_3)RectToMaskImage" args="load aricc_2d_vision/RectToMaskImage $(arg nodelet_manager)">
+      <remap from="~input/camera_info" to="$(arg rgb_camera_info)" />
+      <rosparam>
+        left_top_x: 0
+        left_top_y: 0
+        width: 640
+        height: 480
+      </rosparam>
+    </node>
+
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_3)ApplyMaskImage" args="load aricc_2d_vision/ApplyMaskImage $(arg nodelet_manager)">
+      <remap from="~input" to="$(arg rgb_image)" />
+      <remap from="~input/mask" to="/$(arg group_name)/$(arg pl_3)RectToMaskImage/output" />
+      <rosparam>
+        approximate_sync: true
+      </rosparam>
+    </node>
+
+     <node pkg="nodelet" type="nodelet" name="$(arg pl_3)SmoothingImage" args="load aricc_2d_vision/SmoothingImage $(arg nodelet_manager)">
+      <remap from="~input" to="/$(arg group_name)/$(arg pl_3)ApplyMaskImage/output" />
+      <rosparam>
+        method: 1
+        kernel_size: 2
+      </rosparam>
+    </node>
+
+     <node pkg="nodelet" type="nodelet" name="$(arg pl_3)ColourFinder" args="load aricc_2d_vision/ColourFinder $(arg nodelet_manager)">
+       <remap from="~input" to="/$(arg group_name)/$(arg pl_3)SmoothingImage/output" />
+      <rosparam>
+        h_high: 35
+        h_low: 0
+        s_high: 255
+        s_low: 50
+        v_high: 255
+        v_low: 70
+      </rosparam>
+    </node>
+
+     <node pkg="nodelet" type="nodelet" name="$(arg pl_3)UnapplyMaskImage" args="load aricc_2d_vision/UnapplyMaskImage $(arg nodelet_manager)">
+      <remap from="~input" to="/$(arg group_name)/$(arg pl_3)ColourFinder/output" />
+      <remap from="~input/mask" to="/$(arg group_name)/$(arg pl_3)RectToMaskImage/output" />
+      <rosparam>
+        approximate_sync: true
+      </rosparam>
+    </node>
+
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_3)EdgeFinder" args="load aricc_2d_vision/EdgeFinder $(arg nodelet_manager)">
+      <remap from="~input" to="/$(arg group_name)/$(arg pl_3)UnapplyMaskImage/output" />
+      <rosparam>
+        kernel_size: 3
+      </rosparam>
+    </node>
+
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_3)DilateImage" args="load aricc_2d_vision/DilateImage $(arg nodelet_manager)">
+      <remap from="~input" to="/$(arg group_name)/$(arg pl_3)EdgeFinder/output" />
+      <rosparam>
+
+      </rosparam>
+    </node>
+
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_3)ContourFinder" args="load aricc_2d_vision/ContourFinder $(arg nodelet_manager)">
+      <remap from="~input" to="/$(arg group_name)/$(arg pl_3)DilateImage/output" />
+      <rosparam>
+        noise_size: 100
+        min_size: 500
+        min_dist: 60
+        epsilon: 3
+        close: false
+        debug: true
+      </rosparam>
+    </node>
+
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_3)RotatedRectFinder" args="load aricc_2d_vision/RotatedRectFinder $(arg nodelet_manager)">
+      <remap from="~input/contour" to="/$(arg group_name)/$(arg pl_3)ContourFinder/output/convex" />
+      <!--remap from="~input/rgb_image" to="$(arg rgb_image)" /-->
+      <remap from="~input/rgb_image" to="/$(arg group_name)/$(arg pl_3)ApplyMaskImage/output" />
+      <remap from="~input/threshold_image" to="/$(arg group_name)/$(arg pl_3)UnapplyMaskImage/output" />
+      <remap from="~input/image_info" to="$(arg rgb_camera_info)" />
+      <rosparam>
+        approximate_sync: true
+        debug: true
+        detect_color: true
+        detect_density: true
+        z: 0.63
+      </rosparam>
+    </node>
+
+    <node pkg="nodelet" type="nodelet" name="$(arg pl_3)PublishPointCloud" args="load aricc_2d_vision/RectToPointCloud $(arg nodelet_manager)">
+      <remap from="~input" to="/$(arg group_name)/$(arg pl_3)RotatedRectFinder/output/projected_rects" />
+      <rosparam>
+       frame: front_barrier_link
+      </rosparam>
+    </node>
+    <node pkg="tf" type="static_transform_publisher" name="barrier_front_link"
+          args="0.56 0 0 0 0 0 0 /base_footprint /front_barrier_link"/> <!--tf for point cloud of barrier tape more info under geometry/tf/static_transform_publisher-->
+
+  </group>
+</launch>

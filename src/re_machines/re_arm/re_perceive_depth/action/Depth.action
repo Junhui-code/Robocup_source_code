@@ -1,0 +1,12 @@
+#goal
+float64 timeout      #in second
+bool enable_shelf
+float64 table_height
+float64 object_detect_z
+---
+#result
+float64 table_height
+float64 shelf_adjacent_camera_offset
+float64 shelf_opposite_normal
+---
+#feedback

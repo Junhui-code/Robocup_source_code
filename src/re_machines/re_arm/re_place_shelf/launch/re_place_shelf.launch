@@ -1,0 +1,18 @@
+<launch>
+
+  <arg name="beam_topic" default="/aricc_laser_pipeline/GetBeamDist/output" />
+
+  <node name="re_place_shelf_server" pkg="re_place_shelf" type="re_place_shelf_server" output="screen">
+    <remap from="laser/beam_topic" to="$(arg beam_topic)" />
+    <!-- <rosparam command="load" file="$(find open_manipulator_joints)/config/arm_trajectory.yaml" />
+    <rosparam command="load" file="$(find open_manipulator_joints)/config/gripper_position.yaml" /> -->
+
+    <param name="basePoseLeftY" type="double" value="0.13"/> <!--default old value: 0.25, default current value: 0.13 -->
+    <param name="basePoseRightY" type="double" value="-0.26"/> <!--default old value: -0.20, default current value: -0.13 -->
+
+    <param name="basePoseRecoverLeftY" type="double" value="0.13"/> <!--default value: 0.13 -->
+    <param name="basePoseRecoverRightY" type="double" value="-0.13"/> <!--default value: -0.13 -->
+  
+  </node>
+
+</launch>

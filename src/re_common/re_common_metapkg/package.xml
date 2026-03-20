@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>re_common_metapkg</name>
+  <version>0.0.0</version>
+  <description>The re_common_metapkg package</description>
+
+  <!-- One maintainer tag required, multiple allowed, one person per tag -->
+  <!-- Example:  -->
+  <!-- <maintainer email="jane.doe@example.com">Jane Doe</maintainer> -->
+  <maintainer email="ros-industrial@todo.todo">ros-industrial</maintainer>
+
+
+  <!-- One license tag required, multiple allowed, one license per tag -->
+  <!-- Commonly used license strings: -->
+  <!--   BSD, MIT, Boost Software License, GPLv2, GPLv3, LGPLv2.1, LGPLv3 -->
+  <license>TODO</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <exec_depend>serial</exec_depend>
+  <exec_depend>serial_utils</exec_depend>
+  <exec_depend>aricc_topic_tools</exec_depend>
+  <exec_depend>aricc_utils</exec_depend>
+
+  <export>
+    <!-- Other tools can request additional information be placed here -->
+    <metapackage/>
+  </export>
+</package>

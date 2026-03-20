@@ -1,0 +1,8 @@
+prefix=/usr/local
+
+Name: re_pick_rtt
+Description: Description of re_pick_rtt
+Version: 0.0.0
+Cflags: -I${prefix}/include
+Libs: -L${prefix}/lib 
+Requires: actionlib_msgs message_runtime pick_and_place_control tf2 tf2_ros gripper_controls

@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<launch>
+
+  <node pkg="re_pick_object" type="re_pick_object_controller" name="re_pick_object_controller" output="screen">
+
+    <!-- 10cm Table Height Testing -->
+    <param name="table_height" type="double" value="0.15"/>
+    <param name="tray_1" type="string" value="empty"/>
+    <param name="tray_2" type="string" value="empty"/>
+    <param name="tray_3" type="string" value="empty"/>
+
+    <param name="item_1" type="string" value="Motor2"/>
+    <param name="item_2" type="string" value="Screwdriver"/>
+    <param name="item_3" type="string" value="M30"/>
+    <!-- <param name="item_2" type="string" value="Drill"/>
+    <param name="item_3" type="string" value="AllenKey"/> -->
+    <!-- <param name="item_1" type="string" value="Motor2"/>
+    <param name="item_2" type="string" value="Spacer"/>
+    <param name="item_3" type="string" value="Screwdriver"/> -->
+    <!-- <param name="item_1" type="string" value="Axis2"/>
+    <param name="item_2" type="string" value="Bearing"/>
+    <param name="item_3" type="string" value="Housing"/> -->
+
+    <!-- <param name="item_3" type="string" value="M20_100"/> -->
+
+
+
+    <!-- 5cm Table Height Testing -->
+    <!-- <param name="table_height" type="double" value="0.05"/>
+    <param name="tray_1" type="string" value="empty"/>
+    <param name="tray_2" type="string" value="empty"/>c
+    <param name="tray_3" type="string" value="empty"/>
+
+    <param name="item_1" type="string" value="F20_20_G"/>
+    <param name="item_2" type="string" value="M20"/>
+    <param name="item_3" type="string" value="M20_100"/> -->
+
+
+
+    <!-- 0cm Table Height Testing -->
+    <!-- <param name="table_height" type="double" value="0.0"/>
+    <param name="tray_1" type="string" value="empty"/>
+    <param name="tray_2" type="string" value="empty"/>
+    <param name="tray_3" type="string" value="empty"/>
+
+    <param name="item_1" type="string" value="F20_20_G"/>
+    <param name="item_2" type="string" value="M20"/>
+    <param name="item_3" type="string" value="M20_100"/> -->
+
+
+
+    <!-- 15cm Table Height Testing-->
+    <!-- <param name="table_height" type="double" value="0.15"/>
+    <param name="tray_1" type="string" value="empty"/>
+    <param name="tray_2" type="string" value="empty"/>
+    <param name="tray_3" type="string" value="empty"/>
+
+    <param name="item_1" type="string" value="F20_20_G"/>
+    <param name="item_2" type="string" value="M20"/>
+    <param name="item_3" type="string" value="M20_100"/> -->
+
+
+
+  </node>
+
+  <node pkg="rqt_gui" type="rqt_gui" name="rqt_gui"/>
+
+</launch>

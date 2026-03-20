@@ -1,0 +1,27 @@
+locations:
+# frentzen - original
+  - {place: 'Exit', x: '2.8275', y: '3.1306',  z: '0', dir: 'NORTHWEST', align: '-1.0', height: '0.0'} #exit
+  - {place: 'Robot', x: '-3.5295', y: '2.3185',  z: '0', dir: 'NORTHEAST', align: '-1.0', height: '0.0'} # dont have yet
+
+############################WORKSTATIONS###############################`
+  - {place: 'SH01', x: '-1.7517', y: '2.70917', z: '0', dir: 'SOUTHWEST', align: '0.115', height: '0.10'}
+  - {place: 'WS02', x: '-1.0015', y: '2.78159',  z: '0', dir: 'WEST', align: '0.115', height: '0.10'}
+  - {place: 'WS03', x: '0.24626', y: '2.80114',  z: '0', dir: 'WEST', align: '0.115', height: '0.10'}
+  - {place: 'WS04', x: '1.5078', y: '2.9583',  z: '0', dir: 'WEST', align: '-1.0', height: '0.00'}
+  - {place: 'PP01', x: '2.8674', y: '-1.0221',  z: '0', dir: 'NORTH', align: '0.115', height: '0.10'}
+  - {place: 'TT01', x: '2.9706', y: '-2.9287',  z: '0', dir: 'NORTHEAST', align: '-1.0', height: '0.105'}
+  - {place: 'WS07', x: '1.35459', y: '-2.7384',  z: '0', dir: 'EAST', align: '0.115', height: '0.05'}
+  - {place: 'WS08', x: '-1.351', y: '-3.24139',  z: '0', dir: 'WEST', align: '-1.0', height: '0.05'}
+  - {place: 'WS09', x: '-2.38133', y: '-3.38118',  z: '0', dir: 'SOUTH', align: '0.115', height: '0.15'}
+  - {place: 'WS010', x: '-2.173', y: '0.666601',  z: '0', dir: 'NORTH', align: '-1.0', height: '0.05'}
+  - {place: 'WS011', x: '-0.69532', y: '0.65813',  z: '0', dir: 'SOUTH', align: '0.115', height: '0.05'}
+  - {place: 'WS012', x: '0.70004', y: '1.7425',  z: '0', dir: 'EAST', align: '0.115', height: '0.00'}
+  - {place: 'WS013', x: '0.75682', y: '0.51293',  z: '0', dir: 'WEST', align: '-1.0', height: '0.00'}
+  - {place: 'WS014', x: '2.6266', y: '-0.077078',  z: '0', dir: 'SOUTH', align: '0.115', height: '0.10'}
+  - {place: 'WS015', x: '1.1848', y: '0.00129878',  z: '0', dir: 'NORTH', align: '0.115', height: '0.10'}
+  - {place: 'SH02', x: '1.41864', y: '-1.74877',  z: '0', dir: 'WEST', align: '0.115', height: '0.10'}
+  - {place: 'WS017', x: '-0.626003', y: '-1.68036',  z: '0', dir: 'SOUTH', align: '0.115', height: '0.15'}
+  - {place: 'WS018', x: '-2.0857', y: '-1.7711',  z: '0', dir: 'NORTH', align: '-1.0', height: '0.15'}
+  #5cm table WS02 if cannot do base alignment: x: '3.57737', y: '-1.90655'
+  # WS011 x: -0.83908 y: 0.672827 if not doing base alingment
+  # WS07 x: 1.34571 y: -2.86576 no alignment

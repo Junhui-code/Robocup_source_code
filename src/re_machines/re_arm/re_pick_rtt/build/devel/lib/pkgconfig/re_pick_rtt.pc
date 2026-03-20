@@ -1,0 +1,8 @@
+prefix=/home/splackie/catkin_ws_qt/src/re_machines/re_arm/re_pick_rtt/build/devel
+
+Name: re_pick_rtt
+Description: Description of re_pick_rtt
+Version: 0.0.0
+Cflags: -I/home/splackie/catkin_ws_qt/src/re_machines/re_arm/re_pick_rtt/build/devel/include -I/home/splackie/catkin_ws_qt/src/re_machines/re_arm/re_pick_rtt/include
+Libs: -L${prefix}/lib 
+Requires: actionlib_msgs message_runtime pick_and_place_control tf2 tf2_ros gripper_controls

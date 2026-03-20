@@ -1,0 +1,18 @@
+#####
+##### RECOVERY BEHAVIOR NOT BEING USED, DEFAULT CODE BY ROS IS BROKEN DUE TO VAR ROT_OLD_BEST #####
+#####
+
+### radius around robot which obstacles will be cleared ###
+clearing_distance: 0.5 #0.5 #1.5 #recommended value: 0.3 (metres)
+ 
+### maximum translational speed of robot while executing recovery behavior, slower speed helps robot to navigate cautiously and avoid further collisions or getting stuck ###
+limited_trans_speed: 0.25 #recommended value: 0.2 (metres/s)
+
+### maximum rotational speed of robot while executing recovery behavior, slower rotational speed allows robot to make more controlled and precise turns during the recovery process ### 
+limited_rot_speed: 0.25 #recommended value: 0.2 (radians/s)
+
+### distance robot must move before speed restrictions imposed by 'limited_trans_speed' & 'limited_rot_speed' are lifted ###
+limited_distance: 0.3 #recommended value: 0.2 (metres)
+
+### namespace of planner reconfigured during the recovery behavior (local planner) ###
+planner_namespace: DWAPlannerROS

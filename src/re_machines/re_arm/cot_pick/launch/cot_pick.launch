@@ -1,0 +1,37 @@
+<launch>
+
+  <arg name="detected_objects" default="/re_dl_cot/YOLOv8RotateObjectDetection/dl_output" />
+
+  <arg name="beam_topic" default="/aricc_laser_pipeline/GetBeamDist/output" />
+  <arg name="voice_topic" default="/speech_recognition/vosk_result" />
+
+  <node name="cot_pick_server" pkg="cot_pick" type="cot_pick_server" output="screen">
+    <remap from="object" to="$(arg detected_objects)" />
+    <remap from="laser" to="$(arg beam_topic)" />
+    <remap from="voice" to="$(arg voice_topic)" />
+    <!-- <rosparam command="load" file="$(find open_manipulator_joints)/config/arm_trajectory.yaml" />
+    <rosparam command="load" file="$(find open_manipulator_joints)/config/gripper_position.yaml" /> -->
+        <rosparam command="load" file="$(find re_pick_object)/config/stations.yaml" />
+    <rosparam>
+      rate: 20.0
+    </rosparam>
+    <!-- <param name="table_param_namespace" type="string" value="/re_dl_cot/cotRotatedRectFinder/"/> -->
+    <param name="param_name" type="string" value="z"/>
+
+
+
+    <!-- Swap comments for either usage of visual or acoustic -->
+    <!-- Note: DO NOT CHANGE value of command_str! (Default value = "finish")-->
+    <!-- for voice acoustic command COT, change 'command_type' param value to 'acoustic' and vice versa -Caleb -->
+
+    <param name="command_type" type="string" value="visual"/>
+
+    <!-- <param name="command_type" type="string" value="acoustic"/> -->
+    <param name="command_str" type="string" value="finish"/>
+
+    <!-- <param name="command_type" type="string" value="visual"/>
+    <param name="command_str" type="string" value="Okay"/> -->
+
+  </node>
+
+</launch>

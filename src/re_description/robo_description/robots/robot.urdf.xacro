@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<robot name="robot" xmlns:controller="http://playerstage.sourceforge.net/gazebo/xmlschema/#controller"
+  xmlns:interface="http://playerstage.sourceforge.net/gazebo/xmlschema/#interface"
+  xmlns:sensor="http://playerstage.sourceforge.net/gazebo/xmlschema/#sensor"
+  xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- misc common stuff? -->
+  <xacro:include filename="$(find robo_description)/urdf/common.xacro" />
+
+  <!-- materials for visualization -->
+  <xacro:include filename="$(find robo_description)/urdf/materials.urdf.xacro" />
+
+  <!-- SPlackie base -->
+  <xacro:include filename="$(find robo_description)/urdf/base/base.urdf.xacro" />
+
+  <!-- camera -->
+  <!-- <xacro:include filename="$(find robo_description)/urdf/sensors/_d435.urdf.xacro" /> -->
+
+  <!-- ___________________________________________________________________________________________________________________________________ -->
+  <!-- arm -->
+  <!-- Import Rviz colors -->
+  <!-- <xacro:include filename="$(find re_open_manipulator_p_gazebo)/urdf/materials.xacro" /> -->
+
+  <!-- Import all Gazebo-customization elements, including Gazebo colors -->
+  <!-- <xacro:include filename="$(find re_open_manipulator_p_gazebo)/urdf/open_manipulator_p_with_gripper.gazebo.xacro" /> -->
+
+  <!-- Import Transmission -->
+  <!-- <xacro:include filename="$(find re_open_manipulator_p_gazebo)/urdf/open_manipulator_p_with_gripper.transmission.xacro" /> -->
+
+  <!-- Import URDF -->
+  <!-- <xacro:include filename="$(find re_open_manipulator_p_gazebo)/urdf/open_manipulator_p_with_gripper.urdf.xacro" /> -->
+  <!-- ___________________________________________________________________________________________________________________________________ -->
+
+  <!-- laser -->
+  <xacro:include filename="$(find robo_description)/urdf/sensors/sick_scan.urdf.xacro"/>
+  <!-- <xacro:include filename="$(find robo_description)/urdf/sensors/sick_scan (upright).urdf.xacro"/> -->
+
+  <!-- Here's where the combination of the components are done -->
+  <xacro:SPlackie_base name="base"/>
+<!-- 
+  <xacro:open_manipulator_p name="arm" parent="base">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:open_manipulator_p> -->
+
+  <xacro:sick_scan_laser name="base_laser_front" parent="base" ros_topic="base_scan_front" update_rate="15" min_angle="-1.5708" max_angle="1.5708">
+    <!-- <origin xyz="0.314906 -0.001375 0.01" rpy="${M_PI} 0 0"/> -->
+    <origin xyz="0.314906 -0.001375 0.04" rpy="${M_PI} 0 0"/>
+  </xacro:sick_scan_laser>
+
+  <xacro:sick_scan_laser name="base_laser_rear" parent="base" ros_topic="base_scan_rear" update_rate="15" min_angle="-1.5708" max_angle="1.5708">
+    <!-- <origin xyz="-0.283075 0.001375 0.01" rpy="${M_PI} 0 ${M_PI}"/> -->
+    <origin xyz="-0.283075 0.001375 0.04" rpy="${M_PI} 0 ${M_PI}"/>
+  </xacro:sick_scan_laser>
+
+  <!-- <xacro:sick_scan_laser_upright name="base_laser_side" parent="base" ros_topic="base_scan_side" update_rate="15" min_angle="-1.5708" max_angle="1.5708">
+    <origin xyz="-0.168 0 0.285" rpy="0 0 0"/>
+  </xacro:sick_scan_laser_upright> -->
+
+  <!-- <xacro:arg name="use_nominal_extrinsics" default="false"/> -->
+
+  <!-- <xacro:sensor_d435 parent="gripper_main_link" name="Front_D435" use_nominal_extrinsics="$(arg use_nominal_extrinsics)"> -->
+    <!-- <origin xyz="0 0 -0.0315" rpy="0 1.57 0" /> 0, scuff yaw = 0.698, 0 -->
+  <!-- </xacro:sensor_d435> -->
+
+  <!-- <xacro:sensor_d435 parent="base_link" name="Rear_D435" use_nominal_extrinsics="$(arg use_nominal_extrinsics)">
+    <origin xyz="-0.346 0 0.1525" rpy="0 0.499066 ${M_PI}" />
+  </xacro:sensor_d435> -->
+</robot>

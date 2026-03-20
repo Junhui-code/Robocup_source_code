@@ -1,0 +1,17 @@
+<launch>
+  <arg name="detected_objects" default="/re_dl_detection/OCTRotateObjectDetection/dl_output" />
+  <arg name="laser_topic" default="/aricc_laser_pipeline/GetBeamDist/output" />
+
+  <node name="oct_pick_server" pkg="oct_pick" type="oct_pick_server" output="screen">
+    <remap from="object" to="$(arg detected_objects)" />
+    <remap from="laser" to="$(arg laser_topic)" />
+    <rosparam command="load" file="$(find open_manipulator_joints)/config/arm_trajectory.yaml" />
+    <rosparam command="load" file="$(find open_manipulator_joints)/config/gripper_position.yaml" />
+        <rosparam command="load" file="$(find re_pick_object)/config/stations.yaml" />
+    <rosparam>
+      rate: 20.0
+    </rosparam>
+    <param name="param_name" type="string" value="z"/>
+  </node>
+
+</launch>

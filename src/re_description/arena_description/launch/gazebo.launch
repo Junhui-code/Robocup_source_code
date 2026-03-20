@@ -1,0 +1,22 @@
+<launch>
+  <!-- Load joint controller configurations from YAML file to parameter server -->
+  <!-- <rosparam file="$(find arena_description)/config/control.ymaml" command="load"/> -->
+
+  <!-- Load arena and robot model into Gazebo -->
+  <param command="$(find xacro)/xacro $(find arena_description)/urdf/arena.xacro" name="arena_description"/>
+  <param command="$(find xacro)/xacro $(find robot_description)/robots/robot.urdf.xacro" name="robot_description"/>
+
+  <node args="-param arena_description -urdf -model arena" name="spawn_urdf_arena" pkg="gazebo_ros" type="spawn_model"/>
+  <node args="-param robot_description -urdf -model robot" name="spawn_urdf_robot" pkg="gazebo_ros" type="spawn_model"/>
+
+  <!-- <node name="controller_spawner" -->
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="paused" value="true"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui" value="true"/>
+    <arg name="headless" value="false"/>
+    <arg name="debug" value="false"/>
+  </include>
+
+</launch>

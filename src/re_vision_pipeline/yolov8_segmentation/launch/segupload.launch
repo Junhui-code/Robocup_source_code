@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<launch>
+
+    <node pkg="yolov8_segmentation" type="upload_pointcloud.py" name="seg_cloud_uploader_node">
+        <param name="frame"               value="front_barrier_link"/>
+    </node>
+
+    <!-- tf for point cloud of barrier tape more info under geometry/tf/static_transform_publisher -->
+    <node pkg="tf" type="static_transform_publisher" name="barrier_front_link" 
+    args="0.760 -0.03 0 0 -1.1079 0 /Front_D435_link /front_barrier_link 100"> <!-- scuff yaw_angle: 0.698, pitch: -1.1079 , roll: 0 -->
+    </node>
+    <!--old value x: 0.720--> <!-- tested with -ve value cldnt print inflation layer on point cloud in RViz-->
+
+    <!-- <node pkg="dynamic_transform_publisher" type="dynamic_transform_publisher" name="barrier_front_link" output="screen"
+    args="0.760 -0.03 0 0 -1.1079 0 /Front_D435_link /front_barrier_link 100">
+    </node> -->
+
+</launch>

@@ -1,0 +1,8 @@
+prefix=/home/splackie/catkin_ws_qt/src/re_machines/rc_work/aricc_test/build/devel
+
+Name: aricc_test
+Description: Description of aricc_test
+Version: 0.0.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: roscpp atwork_commander_msgs tf

@@ -1,0 +1,18 @@
+<launch>
+
+  <arg default="$(find arena_description)/urdf/arena.xacro" name="model_arena"/>
+  <arg default="$(find robo_description)/robots/robot.urdf.xacro" name="model_robot"/>
+
+  <arg default="$(find arena_description)/launch/urdf.rviz" name="rvizconfig"/>
+   
+  <param command="$(find xacro)/xacro $(arg model_arena)" name="arena_description"/>
+  <param command="$(find xacro)/xacro $(arg model_robot)" name="robot_description"/>
+  <!-- <param name="robot_description" textfile="$(find gluon)/urdf/gluon.urdf" /> -->
+  <!-- Send joint values -->
+  <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher">
+    <rosparam param="source_list" subst_value="true">["wheel_rotation"]</rosparam>
+  </node>
+
+  <node name="robot_base_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
+
+</launch>

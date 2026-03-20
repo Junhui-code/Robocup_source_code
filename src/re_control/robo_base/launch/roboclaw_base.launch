@@ -1,0 +1,19 @@
+<launch>
+	<!--LED indicator-->
+	<!-- <node name="serial_node" pkg="rosserial_python" type="serial_node.py" output="screen" respawn="true" >
+		<param name="port" type="string" value="/dev/led" />
+		<param name="baud" type="int" value="115200" />
+	</node>  -->
+	<!--Roboclaw-->
+	<node name="serial_node2" pkg="rosserial_python" type="serial_node.py" output="screen" respawn="true" >
+		<param name="port" type="string" value="/dev/roboclaw" />
+		<param name="baud" type="int" value="115200" />
+	</node>
+	<!--LCD indicator-->
+	 <!-- <node name="serial_node3" pkg="rosserial_python" type="serial_node_lcd.py" output="screen" respawn="true">
+        <param name="port" type="string" value="/dev/lcd" />
+        <param name="baud" type="int" value="115200" />
+    </node> -->
+
+	<node name="robo_base_node" pkg="robo_base" type="robo_base_node"/>
+</launch>

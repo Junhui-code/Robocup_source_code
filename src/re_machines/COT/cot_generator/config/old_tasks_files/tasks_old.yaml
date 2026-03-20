@@ -1,0 +1,55 @@
+### Robocup France - ATT2 ###
+locations:
+- {place: 'Exit', x: '-0.93733', y: '3.3211',  z: '0', dir: 'EAST', align: '-1.0', height: '0.0'} #exit
+- {place: 'Robot', x: '-1.586', y: '-0.010443',  z: '0', dir: 'NORTH', align: '-1.0', height: '0.0'} # start
+
+# - {place: 'WS01', x: '-1.132', y: '2.2935', z: '0', dir: 'SOUTH', align: '0.115', height: '0.10'}
+- {place: 'WS01', x: '-1.1073', y: '2.1773', z: '0', dir: 'SOUTH', align: '0.115', height: '0.10'} 
+- {place: 'WS02', x: '-1.12846', y: '3.37963', z: '0', dir: 'SOUTH', align: '0.115', height: '0.10'}
+# - {place: 'WS03', x: '3.3076', y: '2.4634', z: '0', dir: 'SOUTHEAST', align: '0.115', height: '0.10'}
+- {place: 'WS03', x: '3.3101', y: '2.4618', z: '0', dir: 'SOUTHEAST', align: '0.115', height: '0.10'}
+- {place: 'WS04', x: '1.5535', y: '1.7025', z: '0', dir: 'NORTHWEST', align: '-1.0', height: '0.0'}
+# - {place: 'WS05', x: '-0.0079608', y: '1.7372', z: '0', dir: 'WEST', align: '0.065', height: '0.15'}
+- {place: 'WS05', x: '-0.052418', y: '1.6928', z: '0', dir: 'WEST', align: '0.115', height: '0.15'}
+- {place: 'WS06', x: '0.60488', y: '0.85312', z: '0', dir: 'SOUTH', align: '0.115', height: '0.15'}
+# - {place: 'WS07', x: '1.9619', y: '1.278', z: '0', dir: 'EAST', align: '-1.0', height: '0.05'}
+- {place: 'WS07', x: '1.908', y: '1.2949', z: '0', dir: 'EAST', align: '-1.0', height: '0.05'}
+# - {place: 'WS08', x: '4.0766', y: '0.42615', z: '0', dir: 'NORTHEAST', align: '-1.0', height: '0.05'}
+- {place: 'WS08', x: '4.0785', y: '0.46239', z: '0', dir: 'NORTHEAST', align: '-1.0', height: '0.05'}
+# - {place: 'WS09', x: '2.3083', y: '1.4133', z: '0', dir: 'NORTHWEST', align: '0.065', height: '0.10'}
+- {place: 'WS09', x: '2.338', y: '1.3542', z: '0', dir: 'NORTHWEST', align: '0.065', height: '0.10'}
+# - {place: 'WS10', x: '2.3284', y: '2.602', z: '0', dir: 'SOUTHEAST', align: '-1.0', height: '0.0'}
+- {place: 'WS10', x: '2.3831', y: '2.6326', z: '0', dir: 'SOUTHEAST', align: '-1.0', height: '0.0'}
+- {place: 'WS11', x: '-0.00042096', y: '3.2252', z: '0', dir: 'EAST', align: '0.115', height: '0.15'}
+- {place: 'TT01', x: '3.8269', y: '2.6257', z: '0', dir: 'NORTHWEST', align: '0.115', height: '0.10'}
+- {place: 'PP01', x: '1.7297', y: '2.9128', z: '0', dir: 'WEST', align: '0.065', height: '0.10'}
+- {place: 'SH01', x: '-1.1261', y: '1.4828', z: '0', dir: 'SOUTHEAST', align: '0.115', height: '0.10'}
+
+
+tasks:
+  - {id: '00', place: 'SH01', action: 'PICKUP_SHELF', objects: ['F20_20_G'], containers: ['']}
+  - {id: '01', place: 'TT01', action: 'PICKUP_RTT', objects: ['M30'], containers: ['']}
+  - {id: '02', place: 'WS08', action: 'PLACE_TABLE', objects: ['M30', 'F20_20_G'], containers: ['Table','Table']}
+  - {id: '03', place: 'WS08', action: 'PICKUP_TABLE', objects: ['M20'], containers: ['']}
+  - {id: '04', place: 'WS06', action: 'PICKUP_TABLE', objects: ['F20_20_B', 'S40_40_G'], containers: ['','','']}
+  - {id: '05', place: 'WS02', action: 'PLACE_TABLE', objects: ['F20_20_B', 'S40_40_G', 'M20'], containers: ['Table','Table','Table']} 
+  - {id: '06', place: 'WS02', action: 'PICKUP_TABLE', objects: ['S40_40_B'], containers: ['']}
+  - {id: '07', place: 'WS08', action: 'PICKUP_TABLE', objects: ['M20_100'], containers: ['']}
+  - {id: '08', place: 'WS10', action: 'PLACE_TABLE', objects: ['S40_40_B', 'M20_100'], containers: ['Red Container', 'Blue Container']}
+  - {id: '09', place: 'Exit', action: 'EXIT', objects: [''], containers: ['']}
+
+###Objects###
+#S40_40_B
+#F20_20_G
+#M20_100
+#S40_40_G
+#F20_20_B
+#M20
+#M30
+
+###Decoy###
+#Bearing
+#Motor
+#Axis
+#Spacer
+#Drill

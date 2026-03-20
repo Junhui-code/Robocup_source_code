@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<launch>
+
+  <arg name="input_pointcloud_topic"  default="/Front_D435/depth_registered/points" />
+
+  <node name="re_empty_space_detection" pkg="re_empty_space_detection" type="re_empty_space_detection" output="screen">
+    <remap from="input_point_cloud" to="$(arg input_pointcloud_topic)" />
+    <rosparam>
+      output_frame: Front_D435_depth_optical_frame
+      voxel_leaf_size: 0.01
+      voxel_filter_field_name: z
+      sac_max_iterations: 1000
+      sac_distance_threshold: 0.03
+      sac_optimize_coefficients: true
+      enable_debug_pc_pub: true
+      enable_passthrough_filter: false
+      passthrough_filter_field_name: x
+      normal_radius_search: 0.03 <!-- original value: 0.03 -->
+      use_omp: false
+      search_threshold_x: 0.03
+      search_threshold_y_: 0.06
+      empty_space_point_count_percentage_threshold: 0.60
+      empty_space_radius: 0.05
+      num_of_empty_spaces_required: 3
+      trial_duration: 3.0
+    </rosparam>
+  </node>
+
+</launch>
+
+
+    <!-- Kovan Stuff -->
+    <!-- <param name="output_frame" type="string" value="Front_D435_depth_optical_frame"/>
+    <param name="voxel_leaf_size" type="double" value="0.01"/>
+    <param name="voxel_filter_field_name" type="string" value="z"/>
+    <param name="sac_max_iterations" type="int" value="1000"/>
+    <param name="sac_distance_threshold" type="double" value="0.03"/>
+    <param name="sac_optimize_coefficients" type="bool" value="true"/>
+    <param name="enable_debug_pc_pub" type="bool" value="true"/>
+    <param name="enable_passthrough_filter" type="bool" value="false"/>
+    <param name="passthrough_filter_field_name" type="string" value="x"/>
+    <param name="normal_radius_search" type="double" value="0.03"/> <!-- hakim's old value: 0.01, increase value for more defined surface area points and smaller/accurate object space -->
+    <param name="use_omp" type="bool" value="true"/> <!-- hakim's old value: false -->
+
+    <!-- Empty Space Detection parameters -->
+    <param name="search_threshold_x" type="double" value="0.02"/> <!--0.03--> <!--search_threshold_y_: 0.10 hakim's old value: 0.06 -->
+    <param name="search_threshold_left_y" type="double" value="0.10"/> <!--0.15-->
+    <param name="search_threshold_right_y" type="double" value="0.10"/>
+    <param name="empty_space_point_count_percentage_threshold" type="double" value="0.70"/><!-- 0.70 works--> <!-- works in range of e.g. 50-59%, 60-69%-->
+    <param name="empty_space_radius" type="double" value="0.05"/> <!-- hakim's old value: 0.05 --> <!-- 2 empty space detection value: 0.10, 3 empty space detection value: 0.05 -->
+    <param name="num_of_empty_spaces_required" type="int" value="3"/>
+    <param name="trial_duration" type="double" value="3.0"/>
+    <param name="k_num" type="int" value="3"/> -->

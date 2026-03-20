@@ -1,0 +1,36 @@
+<!-- <launch>
+
+  <include file="$(find robo_bringup)/launch/rs_multiple_devices.launch" >
+    
+  </include>
+
+  <include file="$(find aricc_2d_vision)/launch/rotate_dl.launch" />
+
+  <include file="$(find aricc_2d_vision)/launch/aricc_2d.launch" />
+
+  <include file="$(find aricc_2d_vision)/launch/aricc_hole.launch" />
+
+  <include file="$(find re_empty_space_detection)/launch/empty_space_detector.launch" />
+
+</launch> -->
+
+
+<launch>
+
+  <include file="$(find aricc_2d_vision)/launch/rotate_dl.launch" />
+
+  <include file="$(find aricc_2d_vision)/launch/aricc_2d.launch" />
+
+  <!-- <include file="$(find aricc_2d_vision)/launch/aricc_hole.launch" /> -->
+
+  <!-- <include file="$(find re_empty_space_detection)/launch/empty_space_detector.launch" /> -->
+
+  <node pkg="myworkcell_core" type="depth_node" name="depth_node" output="screen"/>
+
+  <!-- <include file="$(find robo_bringup)/launch/camera.launch" /> -->
+
+
+</launch>
+ 
+
+

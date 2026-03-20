@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>bag_reader</name>
+  <version>0.0.1</version>
+  <description>The bag_reader package</description>
+
+  <maintainer email="your-email@example.com">Your Name</maintainer>
+  <license>BSD</license> <!-- Update your license as needed -->
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <build_depend>roscpp</build_depend>
+  <build_depend>rosbag</build_depend>
+  <build_depend>atwork_commander_msgs</build_depend> <!-- Added build dependency -->
+
+  <build_export_depend>roscpp</build_export_depend>
+  <build_export_depend>rosbag</build_export_depend>
+  <build_export_depend>atwork_commander_msgs</build_export_depend> <!-- Added build export dependency -->
+
+  <exec_depend>roscpp</exec_depend>
+  <exec_depend>rosbag</exec_depend>
+  <exec_depend>atwork_commander_msgs</exec_depend> <!-- Added execution dependency -->
+
+</package>

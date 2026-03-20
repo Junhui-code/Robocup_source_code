@@ -1,0 +1,25 @@
+<launch>
+
+  <arg name="model" default="$(find robo_description)/robots/robot.urdf.xacro"/>
+  <arg name="rvizconfig" default="$(find robo_description)/rviz/urdf.rviz" />
+
+  <arg name="robot_env" default="brsu-c025-sim"/>
+  <arg name="paused" default="false"/>
+  <arg name="use_sim_time" default="true"/>
+  <arg name="gui" default="true"/>
+
+  <param name="robo_description" command="$(find xacro)/xacro $(arg model)" />
+
+  <!-- <include file="$(find mcr_gazebo_worlds)/ros/launch/$(arg robot_env).launch">
+    <arg name="paused" value="$(arg paused)" />
+    <arg name="use_sim_time" value="$(arg use_sim_time)" />
+    <arg name="gui" value="$(arg gui)" />
+  </include> -->
+
+  <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher">
+    <param name="use_gui" value="True" />
+  </node>
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(arg rvizconfig)" required="true" />
+
+</launch>

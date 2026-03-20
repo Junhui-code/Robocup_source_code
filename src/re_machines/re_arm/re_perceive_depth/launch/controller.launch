@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<launch>
+
+  <node pkg="re_perceive_depth" type="re_perceive_depth_controller" name="re_perceive_depth_controller" output="screen">
+    <rosparam>
+      depth_table_height: 0.10
+      object_detect_z: 0.408
+    </rosparam>
+  </node>
+
+  <node pkg="rqt_gui" type="rqt_gui" name="rqt_gui"/>
+
+</launch>

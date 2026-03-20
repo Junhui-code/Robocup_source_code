@@ -1,0 +1,28 @@
+<?xml version="1.0" ?>
+<robot name="arena" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find arena_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find arena_description)/urdf/arena.trans" />
+<xacro:include filename="$(find arena_description)/urdf/arena.gazebo" />
+<link name="map">
+  <inertial>
+    <origin rpy="0 0 0" xyz="3.6042388008004207 0.038539198375064254 -2.677174876369723"/>
+    <mass value="146.61699599999992"/>
+    <inertia ixx="93.029334" ixy="-0.677193" ixz="4.056978" iyy="225.51492" iyz="1.37749" izz="132.808387"/>
+  </inertial>
+  <visual>
+    <origin rpy="1.570796 0 -3.12" xyz="-0.28 0.07 0"/>
+    <geometry>
+      <mesh filename="package://arena_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin rpy="0 0 0" xyz="0 0 0"/>
+    <geometry>
+      <mesh filename="package://arena_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+</robot>

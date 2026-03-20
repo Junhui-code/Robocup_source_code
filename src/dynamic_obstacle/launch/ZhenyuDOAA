@@ -1,0 +1,9 @@
+<launch>
+  <rosparam file="$(find dynamic_obstacle)/doaa_setting/coordinate.yaml" command="load" />
+  <node pkg="dynamic_obstacle" type="first_state_node" name="" output="screen" launch-prefix="gnome-terminal --tab -- bash -c" />
+  <node pkg="dynamic_obstacle" type="second_state_node" name="" output="screen" launch-prefix="gnome-terminal --tab -- bash -c" />
+  <node pkg="dynamic_obstacle" type="third_state_v2_node" name="" output="screen" launch-prefix="gnome-terminal --tab -- bash -c" />
+  <node pkg="dynamic_obstacle" type="manu_node" name="" output="screen" launch-prefix="gnome-terminal --tab -- bash -c" />
+  <node pkg="dynamic_obstacle" type="side_node" name="" output="screen" launch-prefix="gnome-terminal --tab -- bash -c" />
+  <node pkg="dynamic_obstacle" type="cost_node" name="" output="screen" launch-prefix="gnome-terminal --tab -- bash -c" />
+</launch>

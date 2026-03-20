@@ -1,0 +1,32 @@
+<launch>
+
+  <!-- <arg name="detected_objects" default="/aricc_hole_detection/ObjectDetection/output" /> -->
+  <arg name="detected_objects" default="/re_dl_detection/YOLOv8RotateCavityDetection/dl_output" />
+
+  <node name="re_place_cavity_server" pkg="re_place_cavity" type="re_place_cavity_server" output="screen">
+    <remap from="object" to="$(arg detected_objects)" />
+    <!-- <rosparam command="load" file="$(find open_manipulator_joints)/config/arm_trajectory.yaml" />
+    <rosparam command="load" file="$(find open_manipulator_joints)/config/gripper_position.yaml" /> -->
+    <rosparam command="load" file="$(find re_pick_object)/config/stations.yaml" />
+    <rosparam command="load" file="$(find re_place_cavity)/config/sweep.yaml" />    
+    <rosparam>
+      rate: 20.0
+    </rosparam>
+    <!-- <param name="table_param_namespace" type="string" value="/aricc_hole_detection/RotatedRectFinder/"/>
+    <param name="param_name" type="string" value="z"/> -->
+
+    <param name="basePoseLeftY" type="double" value="0.14"/> <!--default value: 0.12, old value: 0.25-->
+    <param name="basePoseRightY" type="double" value="-0.30"/> <!--default value: -0.28, old value: -0.20 -->
+
+    <param name="basePoseRecoverLeftY" type="double" value="0.13"/> <!--default value: 0.14-->
+    <param name="basePoseRecoverRightY" type="double" value="-0.15"/> <!--default value: -0.12-->
+
+    <param name="preunload_timestate" type="double" value="4.5"/> <!--default value: 4.0-->
+
+        <param name="X_offset" type="double" value="-0.050"/> <!--default value: 4.0-->
+    <param name="Y_offset" type="double" value="-0.03"/> <!--default value: 4.0-->
+
+
+  </node>
+
+</launch>

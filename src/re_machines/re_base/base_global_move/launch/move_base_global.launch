@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+
+  <node pkg="move_base" type="move_base" respawn="false" name="move_base_node" output="screen">
+
+      <rosparam file="$(find base_global_move)/config/config_rcap/move_base_params.yaml" command="load" />
+      
+      <rosparam file="$(find base_global_move)/config/config_rcap/global_costmap_common_params.yaml" command="load" ns="global_costmap" />
+      <rosparam file="$(find base_global_move)/config/config_rcap/local_costmap_common_params.yaml" command="load" ns="local_costmap" />
+      <!-- <rosparam file="$(find base_global_move)/config/config_rcap/costmap_common_params.yaml" command="load" ns="global_costmap" />
+      <rosparam file="$(find base_global_move)/config/config_rcap/costmap_common_params.yaml" command="load" ns="local_costmap" /> -->
+
+      <rosparam file="$(find base_global_move)/config/config_rcap/local_costmap_params.yaml" command="load" />
+      <rosparam file="$(find base_global_move)/config/config_rcap/global_costmap_params.yaml" command="load" />
+
+      <!-- <rosparam file="$(find base_global_move)/config/config_teb/teb_local_planner_params.yaml" command="load" />
+      <rosparam file="$(find base_global_move)/config/config_teb/costmap_converter_params.yaml" command="load" /> -->
+      <rosparam file="$(find base_global_move)/config/config_rcap/dwa_local_planner_params.yaml" command="load" />
+
+      <!-- Upload recovery behavior parameters-->
+      <rosparam file="$(find base_global_move)/config/config_rcap/recovery_behaviors/conservative_reset.yaml" command="load" ns="conservative_reset"/>
+      <rosparam file="$(find base_global_move)/config/config_rcap/recovery_behaviors/force_field_recovery.yaml" command="load" ns="force_field_recovery"/>
+      <rosparam file="$(find base_global_move)/config/config_rcap/recovery_behaviors/aggressive_reset.yaml" command="load" ns="aggressive_reset"/>
+      <rosparam file="$(find base_global_move)/config/config_rcap/recovery_behaviors/move_slow_and_clear.yaml" command="load" ns="move_slow_and_clear"/>
+      <rosparam file="$(find base_global_move)/config/config_rcap/recovery_behaviors/rotate_recovery.yaml" command="load" ns="rotate_recovery"/>
+      <rosparam file="$(find base_global_move)/config/config_rcap/recovery_behaviors/stepback_and_steerturn_recovery.yaml" command="load" ns="stepback_and_steerturn_recovery"/>
+      <rosparam file="$(find base_global_move)/config/config_rcap/recovery_behaviors/complete_reset.yaml" command="load" ns="complete_reset"/>
+
+      <remap from="cmd_vel" to="/cmd_vel_move_base"/>
+      <remap from="~force_field_recovery/cmd_vel" to="/cmd_vel_move_base"/>
+
+  </node>
+
+  <!-- Republishes global planner pose array msg to nav_msg path -->
+  <!-- <arg name="global_plan_topic" default="/move_base/GlobalPlannerWithOrientations/plan" />
+  <arg name="path_topic" default="/move_base/GlobalPlannerWithOrientations/path_plan" />
+
+  <node pkg="mas_navigation_tools" type="pose_array_to_path_node" name="pose_array_to_path" output="screen" ns="mas_navigation_tools" >
+      <param name="node_frequency" value="10.0" />
+      <remap from="~pose_array" to="$(arg global_plan_topic)"/>
+      <remap from="~path" to="$(arg path_topic)"/>
+  </node> -->
+
+  <!-- global planner with orientation topic -->
+  <!-- <arg name="topic" default="/move_base/GlobalPlannerWithOrientations/path_plan" />
+
+  <node pkg="mas_navigation_tools" type="path_length_calculator_node" name="path_length_calculator" output="screen" ns="mcr_navigation" > -->
+      <!-- control node frequency -->
+      <!-- <param name="node_frequency" value="10.0" /> -->
+
+      <!-- Remap to listen to desired global plan -->
+      <!-- <remap from="~plan" to="$(arg topic)"/>
+  </node> -->
+
+</launch>

@@ -1,0 +1,16 @@
+{
+  "python.autoComplete.extraPaths": [
+    "/home/ariccspstk/catkin_ws/devel/lib/python2.7/dist-packages",
+    "/home/ariccspstk/catkin_test/devel/lib/python2.7/dist-packages",
+    "/opt/ros/melodic/lib/python2.7/dist-packages",
+    "/home/ariccspstk/models/research",
+    "/home/ariccspstk/models/research/slim"
+  ],
+  "python.analysis.extraPaths": [
+    "/home/ariccspstk/catkin_ws/devel/lib/python2.7/dist-packages",
+    "/home/ariccspstk/catkin_test/devel/lib/python2.7/dist-packages",
+    "/opt/ros/melodic/lib/python2.7/dist-packages",
+    "/home/ariccspstk/models/research",
+    "/home/ariccspstk/models/research/slim"
+  ]
+}

@@ -1,0 +1,20 @@
+global_costmap:
+    publish_voxel_map: false
+    global_frame: map
+    robot_base_frame: base_link
+    update_frequency: 1.0  #Default: 5.0 -> Decreased to 2.5 to reduce computing load. However local costmap is left at 10 as the map size is smaller. Should be increased if robot speed is increased.#Decreased from 10 to 5 to eliminate the warning
+    publish_frequency: 1.0 #10.0 #Default: 5.0 -> Decreased to 1 to reduce computing load. However local costmap is left at 5 as the map size is smaller. #Used for visualising costmap on rviz.
+    width: 10.0 # 10.0
+    height: 10.0 # 10.0
+    static_map: true
+    rolling_window: false
+    map_type: costmap
+    transform_tolerance: 0.2   #0.2
+    track_unknown_space: false
+    resolution: 0.03 #0.025
+
+
+plugins:
+    - {name: static_map, type: "costmap_2d::StaticLayer"}
+    - {name: obstacle_layer, type: "costmap_2d::ObstacleLayer"}
+    - {name: inflation_layer, type: "costmap_2d::InflationLayer"}

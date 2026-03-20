@@ -1,0 +1,11 @@
+moveit_setup_assistant_config:
+  URDF:
+    package: myworkcell_support
+    relative_path: urdf/workcell.xacro
+    xacro_args: ""
+  SRDF:
+    relative_path: config/myworkcell.srdf
+  CONFIG:
+    author_name: Yong Quan
+    author_email: yongquan6993@gmail.com
+    generated_timestamp: 1700736540

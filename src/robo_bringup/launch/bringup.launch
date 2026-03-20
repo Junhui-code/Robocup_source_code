@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<launch>
+
+  <!-- <include file="$(find robo_bringup)/launch/base_arena.launch"/> -->
+
+  <!--Bring up robot base (wheels)-->
+  <include file="$(find robo_base)/launch/roboclaw_base.launch"/>
+
+  <!--Bring up splackie joint state for TF-->
+
+  <include file="$(find robo_bringup)/launch/roboclaw_joint_state_publisher.launch"/>
+
+  <!--Bring up twist mixer to select control source-->
+  <include file="$(find robo_bringup)/launch/twist_mixer.launch"/>
+
+  <!--Bring up teleoperation (joystick)--> <!-- Commented, to be used in SSH from local laptop-->
+  <include file="$(find robo_teleop)/launch/bringup.launch"/>
+
+  <!--Bring up SICK LiDAR Sensor-->
+  <include file="$(find robo_bringup)/launch/sick_tim551_2050001_combined.launch"/>
+
+  <!--Laser nodelet-->
+  <include file="$(find robo_bringup)/launch/laser_pipeline.launch"/>
+
+  <!-- Realsense Camera(uncomment this for tmr) -->
+  <!-- <include file="$(find robo_bringup)/launch/rs_multiple_devices.launch"/>  -->
+
+  <!-- Laser Watchdog -->
+  <!-- <include file="$(find luh_laser_watchdog)/launch/watchdog.launch"/> -->
+
+  <!-- mcr collision velocity filter -->
+  <!-- <include file="$(find mcr_collision_velocity_filter)/ros/launch/collision_velocity_filter.launch" >
+    <arg name="footprint_file" value="$(find base_global_move)/config/config_rcap/base_footprint.yaml" />
+    <arg name="scan_topics" value="[/base_scan_front, /base_scan_rear]" />
+    <arg name="cmd_vel_out" value="/cmd_vel_move_base" />
+    <arg name="cmd_vel_in" value="/cmd_vel_move_base" />
+  </include> -->
+
+  <!-- <include file="$(find mir_move_base)/ros/launch/move_base_example.launch"/>
+
+  <test pkg="mir_move_base" type="move_base_test.py" test-name="test_move_baser">
+    <remap from="~event_out" to="/move_base_wrapper/event_in"/>
+    <remap from="~pose_in" to="/move_base_wrapper/pose_in"/>
+    <remap from="~component_output" to="/move_base_wrapper/event_out"/>
+  </test> -->
+
+  <!-- Front Barrier Tape Detection -->
+  <!-- <include file="$(find robo_bringup)/launch/front_barrier_detection.launch"/> -->
+
+  <!--Rear Barrier Tape Detection-->
+  <!-- <include file="$(find robo_bringup)/launch/rear_barrier_detection.launch"/> -->
+
+  <!-- Bring up navigation -->
+  <include file="$(find base_local_move)/launch/bringup.launch"/>
+  <include file="$(find base_global_move)/launch/bringup.launch"/>
+  <include file="$(find base_alignment)/launch/bringup.launch"/>
+
+  <!-- Bring up workstation locations -->
+  <include file="$(find location_publisher)/launch/location_publisher.launch"/>
+
+  <!-- <node name="rviz" pkg="rviz" type="rviz" args="-d /home/splackie/catkin_ws/src/splackie.rviz"/> -->
+  <!-- <node name="rviz" pkg="rviz" type="rviz" args="-d /home/splackie/catkin_ws/src/gluon/myworkcell_support/robot.rviz"/> -->
+
+
+
+</launch>

@@ -1,0 +1,7 @@
+<launch>
+
+  <node name="location_publisher" pkg="location_publisher" type="location_publisher" output="screen">
+  
+  </node>
+
+</launch>

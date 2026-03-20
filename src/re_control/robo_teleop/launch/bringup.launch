@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- joy node -->
+  <node respawn="true" pkg="joy" type="joy_node" name="joy_node" output="screen">
+    <param name="dev" type="string" value="/dev/input/js0" />
+    <param name="deadzone" value="0.1" />
+  </node>
+
+  <!-- Joystick Teleop Node -->
+  <node pkg="robo_teleop" type="robo_teleop" name="robo_teleop" output="screen">
+    <!-- Axes -->
+    <param name="axis_linear_x" value="1" type="int" />
+    <param name="axis_linear_y" value="0" type="int" />
+    <param name="axis_angular"  value="3" type="int" />
+    <!-- Scale -->
+    <param name="scale_linear" value="0.5" type="double" />
+    <param name="scale_angular" value="0.7" type="double" />
+    <remap from="cmd_vel" to="cmd_vel_teleop"/>
+
+    <!-- Configure buttons to execute the string commands in the terminal -->
+
+    <!-- For Example if writing full command and require using && symbol!
+    <param name="button_y" value="cd ~/catkin_ws/src &amp;&amp; python WaypointScript.py" type="string" /> -->
+
+    <param name="button_a" value="cost" type="string" /> <!-- cost the map -->
+    <param name="button_y" value="waypoint" type="string" /> <!-- add waypoint -->
+    <param name="button_x" value="opengripper" type="string" /> <!-- open gripper -->
+    <param name="button_b" value="closegripper" type="string" /> <!-- close gripper -->
+    
+    <param name="button_LB" value="" type="string" />
+    <param name="button_RB" value="checkcam" type="string" />
+    <param name="button_LT" value="" type="string" />
+    <param name="button_RT" value="" type="string" />
+    
+  </node>
+
+</launch>

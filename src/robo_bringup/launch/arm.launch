@@ -1,0 +1,21 @@
+﻿<launch>
+  <arg name="usb_port"               default="/dev/arm"/>
+  <arg name="baud_rate"              default="1000000"/>
+  <arg name="control_period"         default="0.015"/>
+  <arg name="use_platform"           default="false"/>
+  <arg name="with_gripper"           default="false"/>
+  <arg name="use_gui"                default="false"/>
+
+  <node name="open_manipulator_p_controller" pkg="open_manipulator_p_controller" type="open_manipulator_p_controller"
+     output="screen" args="$(arg usb_port) $(arg baud_rate)">
+    <param name="using_platform"       value="$(arg use_platform)"/>
+    <param name="control_period"       value="$(arg control_period)"/>
+    <param name="with_gripper"         value="$(arg with_gripper)"/>
+  </node>
+
+  <!-- Send joint values -->
+  <!-- <node name="joint_state_publisher_arm" pkg="joint_state_publisher" type="joint_state_publisher">
+    <param name="/use_gui" value="$(arg use_gui)"/>
+    <rosparam param="source_list" subst_value="true">["joint_states"]</rosparam>
+  </node> -->
+</launch>

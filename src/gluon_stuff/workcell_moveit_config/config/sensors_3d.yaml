@@ -1,0 +1,254 @@
+# # The name of this file shouldn't be changed, or else the Setup Assistant won't detect it
+sensors:
+  - sensor_plugin: occupancy_map_monitor/PointCloudOctomapUpdater
+    point_cloud_topic: /map/extruded_wall   # Topic subscribed to for sensor data
+    max_range: 5.0                            # Max sensor range
+    frame_subsample: 1                        # Downsampling factor
+    padding_offset: 0.1                       # Padding around obstacles
+    padding_scale: 1.0
+    point_subscribe_rate: 0.1                 # Rate for cloud subscription
+    filtered_cloud_topic: filtered_cloud      # Output topic (optional)
+    frame_id: map                             # CRITICAL: Set to global frame (e.g., "map")
+# sensors:
+#   - sensor_plugin: occupancy_map_monitor/PointCloudOctomapUpdater
+#     point_cloud_topic: /map/extruded_wall
+#     max_range: 5.0
+#     point_subsample: 1
+#     padding_offset: 0.1
+#     padding_scale: 1.0
+#     max_update_rate: 1.0
+#     filtered_cloud_topic: filtered_cloud
+    
+  # - sensor_plugin: occupancy_map_monitor/PointCloudOctomapUpdater
+  #   octomap_topic: /octomap_full
+  #   max_update_rate: 1.0
+  #   padding: 0.1
+  #   padding_scale: 1.0
+  #   max_range: 5.0
+  #   octomap_frame: map  # Must match your OctoMap's frame_id
+  #   filtered_cloud_topic: filtered_cloud
+  #   point_subsample: 1
+#   - filtered_cloud_topic: filtered_cloud
+#     max_range: 5.0
+#     max_update_rate: 1.0
+#     padding_offset: 0.1
+#     padding_scale: 1.0
+#     point_cloud_topic: /head_mount_kinect/depth_registered/points
+#     point_subsample: 1
+#     sensor_plugin: occupancy_map_monitor/PointCloudOctomapUpdater
+#   - far_clipping_plane_distance: 5.0
+#     filtered_cloud_topic: filtered_cloud
+#     image_topic: /head_mount_kinect/depth_registered/image_raw
+#     max_range: 5.0
+#     max_update_rate: 1.0
+#     near_clipping_plane_distance: 0.3
+#     padding_offset: 0.03
+#     padding_scale: 4.0
+#     point_cloud_topic: /head_mount_kinect/depth_registered/points
+#     point_subsample: 1
+#     queue_size: 5
+#     sensor_plugin: occupancy_map_monitor/DepthImageOctomapUpdater
+#     shadow_threshold: 0.2
+#   - filtered_cloud_topic: filtered_cloud
+#     max_range: 5.0
+#     max_update_rate: 1.0
+#     padding_offset: 0.1
+#     padding_scale: 1.0
+#     point_cloud_topic: /head_mount_kinect/depth_registered/points
+#     point_subsample: 1
+#     sensor_plugin: occupancy_map_monitor/PointCloudOctomapUpdater
+#   - far_clipping_plane_distance: 5.0
+#     filtered_cloud_topic: filtered_cloud
+#     image_topic: /head_mount_kinect/depth_registered/image_raw
+#     max_range: 5.0
+#     max_update_rate: 1.0
+#     near_clipping_plane_distance: 0.3
+#     padding_offset: 0.03
+#     padding_scale: 4.0
+#     point_cloud_topic: /head_mount_kinect/depth_registered/points
+#     point_subsample: 1
+#     queue_size: 5
+#     sensor_plugin: occupancy_map_monitor/DepthImageOctomapUpdater
+#     shadow_threshold: 0.2
+#   - far_clipping_plane_distance: 5.0
+#     filtered_cloud_topic: filtered_cloud
+#     image_topic: /head_mount_kinect/depth_registered/image_raw
+#     max_range: 5.0
+#     max_update_rate: 1.0
+#     near_clipping_plane_distance: 0.3
+#     padding_offset: 0.03
+#     padding_scale: 4.0
+#     point_cloud_topic: /head_mount_kinect/depth_registered/points
+#     point_subsample: 1
+#     queue_size: 5
+#     sensor_plugin: occupancy_map_monitor/DepthImageOctomapUpdater
+#     shadow_threshold: 0.2
+#   - far_clipping_plane_distance: 5.0
+#     filtered_cloud_topic: filtered_cloud
+#     image_topic: /head_mount_kinect/depth_registered/image_raw
+#     max_range: 5.0
+#     max_update_rate: 1.0
+#     near_clipping_plane_distance: 0.3
+#     padding_offset: 0.03
+#     padding_scale: 4.0
+#     point_cloud_topic: /head_mount_kinect/depth_registered/points
+#     point_subsample: 1
+#     queue_size: 5
+#     sensor_plugin: occupancy_map_monitor/DepthImageOctomapUpdater
+#     shadow_threshold: 0.2
+#   - far_clipping_plane_distance: 5.0
+#     filtered_cloud_topic: filtered_cloud
+#     image_topic: /head_mount_kinect/depth_registered/image_raw
+#     max_range: 5.0
+#     max_update_rate: 1.0
+#     near_clipping_plane_distance: 0.3
+#     padding_offset: 0.03
+#     padding_scale: 4.0
+#     point_cloud_topic: /head_mount_kinect/depth_registered/points
+#     point_subsample: 1
+#     queue_size: 5
+#     sensor_plugin: occupancy_map_monitor/DepthImageOctomapUpdater
+#     shadow_threshold: 0.2
+#   - far_clipping_plane_distance: 5.0
+#     filtered_cloud_topic: filtered_cloud
+#     image_topic: /head_mount_kinect/depth_registered/image_raw
+#     max_range: 5.0
+#     max_update_rate: 1.0
+#     near_clipping_plane_distance: 0.3
+#     padding_offset: 0.03
+#     padding_scale: 4.0
+#     point_cloud_topic: /head_mount_kinect/depth_registered/points
+#     point_subsample: 1
+#     queue_size: 5
+#     sensor_plugin: occupancy_map_monitor/DepthImageOctomapUpdater
+#     shadow_threshold: 0.2
+#   - far_clipping_plane_distance: 5.0
+#     filtered_cloud_topic: filtered_cloud
+#     image_topic: /head_mount_kinect/depth_registered/image_raw
+#     max_range: 5.0
+#     max_update_rate: 1.0
+#     near_clipping_plane_distance: 0.3
+#     padding_offset: 0.1
+#     padding_scale: 1.0
+#     point_cloud_topic: /head_mount_kinect/depth_registered/points
+#     point_subsample: 1
+#     queue_size: 5
+#     sensor_plugin: occupancy_map_monitor/PointCloudOctomapUpdater
+#     shadow_threshold: 0.2
+#   - far_clipping_plane_distance: 5.0
+#     filtered_cloud_topic: filtered_cloud
+#     image_topic: /head_mount_kinect/depth_registered/image_raw
+#     max_range: 5.0
+#     max_update_rate: 1.0
+#     near_clipping_plane_distance: 0.3
+#     padding_offset: 0.03
+#     padding_scale: 4.0
+#     point_cloud_topic: /head_mount_kinect/depth_registered/points
+#     point_subsample: 1
+#     queue_size: 5
+#     sensor_plugin: occupancy_map_monitor/DepthImageOctomapUpdater
+#     shadow_threshold: 0.2
+#   - far_clipping_plane_distance: 5.0
+#     filtered_cloud_topic: filtered_cloud
+#     image_topic: /head_mount_kinect/depth_registered/image_raw
+#     max_range: 5.0
+#     max_update_rate: 1.0
+#     near_clipping_plane_distance: 0.3
+#     padding_offset: 0.03
+#     padding_scale: 4.0
+#     point_cloud_topic: /head_mount_kinect/depth_registered/points
+#     point_subsample: 1
+#     queue_size: 5
+#     sensor_plugin: occupancy_map_monitor/DepthImageOctomapUpdater
+#     shadow_threshold: 0.2
+#   - far_clipping_plane_distance: 5.0
+#     filtered_cloud_topic: filtered_cloud
+#     image_topic: /head_mount_kinect/depth_registered/image_raw
+#     max_range: 5.0
+#     max_update_rate: 1.0
+#     near_clipping_plane_distance: 0.3
+#     padding_offset: 0.03
+#     padding_scale: 4.0
+#     point_cloud_topic: /head_mount_kinect/depth_registered/points
+#     point_subsample: 1
+#     queue_size: 5
+#     sensor_plugin: occupancy_map_monitor/DepthImageOctomapUpdater
+#     shadow_threshold: 0.2
+#   - far_clipping_plane_distance: 5.0
+#     filtered_cloud_topic: filtered_cloud
+#     image_topic: /head_mount_kinect/depth_registered/image_raw
+#     max_range: 5.0
+#     max_update_rate: 1.0
+#     near_clipping_plane_distance: 0.3
+#     padding_offset: 0.03
+#     padding_scale: 4.0
+#     point_cloud_topic: /head_mount_kinect/depth_registered/points
+#     point_subsample: 1
+#     queue_size: 5
+#     sensor_plugin: occupancy_map_monitor/DepthImageOctomapUpdater
+#     shadow_threshold: 0.2
+#   - far_clipping_plane_distance: 5.0
+#     filtered_cloud_topic: filtered_cloud
+#     image_topic: /head_mount_kinect/depth_registered/image_raw
+#     max_range: 5.0
+#     max_update_rate: 1.0
+#     near_clipping_plane_distance: 0.3
+#     padding_offset: 0.03
+#     padding_scale: 4.0
+#     point_cloud_topic: /head_mount_kinect/depth_registered/points
+#     point_subsample: 1
+#     queue_size: 5
+#     sensor_plugin: occupancy_map_monitor/DepthImageOctomapUpdater
+#     shadow_threshold: 0.2
+#   - far_clipping_plane_distance: 5.0
+#     filtered_cloud_topic: filtered_cloud
+#     image_topic: /head_mount_kinect/depth_registered/image_raw
+#     max_range: 5.0
+#     max_update_rate: 1.0
+#     near_clipping_plane_distance: 0.3
+#     padding_offset: 0.1
+#     padding_scale: 1.0
+#     point_cloud_topic: /head_mount_kinect/depth_registered/points
+#     point_subsample: 1
+#     queue_size: 5
+#     sensor_plugin: occupancy_map_monitor/PointCloudOctomapUpdater
+#     shadow_threshold: 0.2
+#   - far_clipping_plane_distance: 5.0
+#     filtered_cloud_topic: filtered_cloud
+#     image_topic: /head_mount_kinect/depth_registered/image_raw
+#     max_range: 5.0
+#     max_update_rate: 1.0
+#     near_clipping_plane_distance: 0.3
+#     padding_offset: 0.03
+#     padding_scale: 4.0
+#     point_cloud_topic: /head_mount_kinect/depth_registered/points
+#     point_subsample: 1
+#     queue_size: 5
+#     sensor_plugin: occupancy_map_monitor/DepthImageOctomapUpdater
+#     shadow_threshold: 0.2
+#   - far_clipping_plane_distance: 5.0
+#     filtered_cloud_topic: filtered_cloud
+#     image_topic: /head_mount_kinect/depth_registered/image_raw
+#     max_range: 5.0
+#     max_update_rate: 1.0
+#     near_clipping_plane_distance: 0.3
+#     padding_offset: 0.1
+#     padding_scale: 1.0
+#     point_cloud_topic: /head_mount_kinect/depth_registered/points
+#     point_subsample: 1
+#     queue_size: 5
+#     sensor_plugin: occupancy_map_monitor/PointCloudOctomapUpdater
+#     shadow_threshold: 0.2
+#   - far_clipping_plane_distance: 5.0
+#     filtered_cloud_topic: filtered_cloud
+#     image_topic: /head_mount_kinect/depth_registered/image_raw
+#     max_range: 5.0
+#     max_update_rate: 1.0
+#     near_clipping_plane_distance: 0.3
+#     padding_offset: 0.03
+#     padding_scale: 4.0
+#     point_cloud_topic: /head_mount_kinect/depth_registered/points
+#     point_subsample: 1
+#     queue_size: 5
+#     sensor_plugin: occupancy_map_monitor/DepthImageOctomapUpdater
+#     shadow_threshold: 0.2

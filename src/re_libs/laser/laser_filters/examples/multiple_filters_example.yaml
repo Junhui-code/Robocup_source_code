@@ -1,0 +1,64 @@
+scan_filter_chain:
+- type: LaserArrayFilter
+  name: laser_median_5
+  params:
+    range_filter_chain:
+      - name: median_5
+        type: MultiChannelMedianFilterFloat
+        params:
+          number_of_observations: 5
+          unused: 10
+    intensity_filter_chain:
+      - name: median_5
+        type: MultiChannelMedianFilterFloat
+        params:
+          number_of_observations: 5
+          unused: 10
+- name: intensity
+  type: LaserScanIntensityFilter
+  params:
+    lower_threshold: 10000
+    upper_threshold: 100000
+    disp_histogram: 0
+- name: shadows
+  type: ScanShadowsFilter
+  params:
+    min_angle: 90
+    max_angle: 90
+    neighbors: 1000
+    window: 1
+- name: dark_shadows
+  type: LaserScanIntensityFilter
+  params:
+    lower_threshold: 100
+    upper_threshold: 5000
+    disp_histogram: 0
+- name: box_filter
+  type: laser_filters/LaserScanBoxFilter
+  params:
+    box_frame: base_link
+    max_x: 0.39
+    max_y: 0.34
+    max_z: 0.3
+    min_x: -0.45
+    min_y: -0.34
+    min_z: -0.28
+    invert: false
+- name: footprint_filter
+  type: LaserScanFootprintFilter
+  params:
+    inscribed_radius: 0.325
+- name: box_filter
+  type: laser_filters/LaserScanRangeFilter
+  params:
+    # use_message_range_limits: false   # if not specified defaults to false
+    # lower_threshold: 0.5              # if not specified defaults to 0.0
+    # upper_threshold: 1.0              # if not specified defaults to 100000.0
+    # lower_replacement_value: -.inf    # if not specified defaults to NaN
+    # upper_replacement_value: .inf     # if not specified defaults to NaN
+
+cloud_filter_chain:
+- type: PointCloudFootprintFilter
+  name: footprint_filter
+  params:
+    inscribed_radius: 0.325

@@ -1,0 +1,24 @@
+local_costmap:
+#   publish_voxel_map: true
+    global_frame: odom
+    robot_base_frame: base_link
+    update_frequency: 15.0 #Default: 5.0 -> increased to 8 to match laser scan expected update rate. -> Decreased to 5 from 7 to eliminate the table
+    publish_frequency: 10.0 # 5.0 (15nov2018)
+    static_map: false
+    rolling_window: true
+    map_type: costmap
+    transform_tolerance: 0.2 #0.2
+
+    # Setting the "rolling_window" parameter to true means that the costmap will remain centered around the robot as the robot moves through the world.
+    #The "width," "height," and "resolution" parameters set the width (meters), height (meters), and resolution (meters/cell) of the costmap.
+    #Note that its fine for the resolution of this grid to be different than the resolution of your static map, but most of the time we tend to set them equally.
+    width: 4.0
+    height: 4.0
+    resolution: 0.0125 # 0.0125
+    origin_x: 0.0
+    origin_y: 0.0
+plugins:
+ - {name: static_map,       type: "costmap_2d::StaticLayer"} #static_map allows the local costmap to use the map
+  #as a layer in the costmap. If commented out, only the laser readings will be used for local costmap.
+ - {name: obstacle_layer,      type: "costmap_2d::ObstacleLayer"}
+ - {name: inflation_layer,     type: "costmap_2d::InflationLayer"}

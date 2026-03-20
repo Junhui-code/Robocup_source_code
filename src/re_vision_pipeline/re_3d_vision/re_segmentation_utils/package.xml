@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>re_segmentation_utils</name>
+  <version>0.0.0</version>
+  <description>The re_segmentation_utils package</description>
+
+  <author email="ariccspstk@gmail.com">ariccspstk</author>
+  <maintainer email="ariccspstk@gmail.com">ariccspstk</maintainer>  
+
+  <license>TODO</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>pcl_ros</depend>
+
+  <export>
+
+  </export>
+</package>

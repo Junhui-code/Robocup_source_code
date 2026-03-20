@@ -1,0 +1,91 @@
+DWAPlannerROS:
+
+  max_vel_x: 0.2 #0.15 #0.2
+  min_vel_x: -0.2 #-0.15 #-0.2
+ 
+  max_vel_y: 0.0 #0.25 
+  min_vel_y: 0.0 #0.2
+
+# The velocity when robot is moving in a straight line
+  max_vel_trans: 0.2 #0.15 #0.2 #old value: 0.4
+  min_vel_trans: 0.1 #0.075 #0.1 #old value:0.1  
+
+  max_vel_theta: 0.7 #0.5 #0.7 #old value: 1.0 
+  min_vel_theta: 0.3 #0.2 #0.3 #old value: 0.4 
+
+  # Rotational Velocity (used only in move_slow_and_clear recovery behavior)
+  # max_trans_vel: 0.3
+  # min_trans_vel: 0.1
+  # max_rot_vel: 0.7 #1.0
+  # min_rot_vel: 0.2 #0.4
+
+  acc_lim_x: 0.65 #0.55 #0.65 #old value: 0.8
+  acc_lim_y: 0.0 #0.0 #old value: 0.8
+  acc_lim_theta: 0.6 #0.5 #0.6 #old value: 0.8
+  acc_lim_trans: 0.6 #0.5 #0.6 #old value: 0.8
+
+# Goal Tolerance Parametes
+  xy_goal_tolerance: 0.055 #0.3 #0.05 #0.5
+  yaw_goal_tolerance: 0.1 #0.09  #3.14 #0.025
+  latch_xy_goal_tolerance: false
+
+# Forward Simulation Parameters
+  sim_time: 1.5 #1.5 #old_lab_value: 1.0 
+  sim_granularity: 0.025 #0.025
+  vx_samples: 10 #10
+  vy_samples: 10 #10
+  vtheta_samples: 20 #20 #30
+
+# Trajectory Scoring Parameters
+  goal_distance_bias: 20 #40 #the weight of reaching local goal, with whatever path (the higher the value, the more detached the local path from global path)
+  path_distance_bias: 200 #current default best value: 200 #old_lab_value: 36 #32 #the higher the value, the closer the local path to global path (leaning more towards global path than local path)
+  occdist_scale: 0.02 #0.05
+  forward_point_distance: 0.325 # 0.325
+  stop_time_buffer: 0.2 #0.2
+  scaling_speed: 0.75 #1.0
+  max_scaling_factor: 0.2 #0.2
+  trans_stopped_vel: 0.0 #Vel at which robot is considered to be stopped - xav
+  theta_stopped_vel: 0.0
+
+  #Debugging Params
+  cheat_factor: 2.0 #no idea what this does but does not really improve navi - removing it does not impact navi
+  scaled_path_factor: 0.75 #no idea what this does but it improves navi
+
+# Oscillation Prevention Parameters
+  oscillation_reset_dist: 0.03  #0.05 #0.20
+  # scaled_path_factor: 0.75
+
+  use_dwa: true
+  prune_plan: true
+
+
+GlobalPlanner:
+  old_navfn_behavior: false
+  use_quadratic: true #true
+  use_dijkstra: true
+  use_grid_path: false
+
+  allow_unknown: true # Allow planner to plan through unknown space, default true #Needs to be true
+  planner_window_x: 0.0
+  planner_window_y: 0.0
+  default_tolerance: 0.0
+  #publish_scale: 100
+  planner_costmap_publish_frequency: 0.0
+  lethal_cost: 253 #254
+  neutral_cost: 66 #20 #50
+  cost_factor: 0.55 #3
+  publish_potential: false
+  orientation_mode: 0  # (None=0, Forward=1, Interpolate=2, ForwardThenInterpolate=3, Backward=4, Leftward=5, Rightward=6) (dynamic reconfigure)
+  orientation_window_size: 1
+
+# GlobalPlannerWithOrientations:
+#     use_grid_path: False
+#     use_dijkstra: True
+#     allow_unknown: False
+#     default_tolerance: 0.0          #previous value: 0.2
+#     visualize_potential: True
+#     use_quadratic: True
+#     old_navfn_behavior: False
+#     # Only for global planner with orientations:
+#     min_pose_distance: 0.05             # Minimum distance between poses
+#     max_omni_poses: 20                  # Maximum omni poses to drive (2 times start and end, so max. poses in omni will be 40)
